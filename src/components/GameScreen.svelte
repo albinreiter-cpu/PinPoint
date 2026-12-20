@@ -1,0 +1,405 @@
+<script lang="ts">
+  import MapView, { type Marker } from './MapView.svelte';
+  import { roundWinner, type Game } from '../lib/game.svelte';
+  import { formatKm, MAX_ROUND_SCORE } from '../lib/scoring';
+  import { addHighscore } from '../lib/storage';
+
+  let { game, onrestart, onquit }: { game: Game; onrestart: () => void; onquit: () => void } = $props();
+
+  let map: MapView;
+  let highscoreRank = $state<number | null>(null);
+  let savedHighscore = false;
+
+  const player = $derived(game.players[game.playerIndex]);
+  const target = $derived(game.round.target);
+
+  const markers = $derived.by<Marker[]>(() => {
+    if (game.phase === 'guess') {
+      return game.pending ? [{ point: game.pending, color: player.color, kind: 'pin' }] : [];
+    }
+    if (game.phase === 'reveal') {
+      const list: Marker[] = game.round.guesses.flatMap((g, i) =>
+        g ? [{ point: g.point, color: game.players[i].color, kind: 'pin' as const }] : [],
+      );
+      list.push({ point: target, color: '#ffd23f', kind: 'target', label: target.name });
+      return list;
+    }
+    return [];
+  });
+
+  const lines = $derived(
+    game.phase === 'reveal'
+      ? game.round.guesses.flatMap((g, i) =>
+          g && g.distanceKm > 0 ? [{ from: g.point, to: target, color: game.players[i].color }] : [],
+        )
+      : [],
+  );
+
+  const fitKey = $derived(game.phase === 'reveal' ? `reveal-${game.roundIndex}` : null);
+  const resetKey = $derived(game.phase === 'handover' || game.phase === 'guess' ? `${game.roundIndex}-${game.playerIndex}-${game.phase}` : null);
+
+  const winner = $derived(game.phase === 'reveal' ? roundWinner(game.round) : null);
+  const totals = $derived(game.totals());
+  const overall = $derived(game.phase === 'finished' ? game.winner() : null);
+
+  $effect(() => {
+    if (game.phase === 'finished' && !game.isMultiplayer && !savedHighscore) {
+      savedHighscore = true;
+      highscoreRank = addHighscore(game.mode.id, {
+        name: game.players[0].name,
+        score: game.totals()[0].score,
+        date: new Date().toISOString(),
+      });
+    }
+  });
+
+  function onKey(e: KeyboardEvent) {
+    if (e.key !== 'Enter') return;
+    if (game.phase === 'guess') game.confirm();
+    else if (game.phase === 'handover') game.ready();
+    else if (game.phase === 'reveal') game.next();
+  }
+</script>
+
+<svelte:window onkeydown={onKey} />
+
+<div class="screen">
+  <div class="map">
+    <MapView
+      bind:this={map}
+      interactive={game.phase === 'guess'}
+      onplace={(p) => game.place(p)}
+      {markers}
+      {lines}
+      {fitKey}
+      {resetKey}
+    />
+  </div>
+
+  <div class="top">
+    <button class="icon" onclick={onquit} aria-label="Spiel beenden">✕</button>
+    {#if game.phase !== 'finished'}
+      <div class="prompt">
+        <div class="meta">
+          <span>Runde {game.roundIndex + 1}/{game.rounds.length}</span>
+          {#if game.isMultiplayer}
+            <span class="who" style="--c: {player.color}">
+              {game.phase === 'reveal' ? 'Auflösung' : player.name}
+            </span>
+          {:else}
+            <span>{totals[0].score.toLocaleString('de-AT')} Punkte</span>
+          {/if}
+        </div>
+        {#if game.phase !== 'handover'}
+          <div class="target">{target.name}</div>
+          {#if target.hint}<div class="hint">{target.hint}</div>{/if}
+        {/if}
+      </div>
+    {/if}
+  </div>
+
+  <div class="zoom">
+    <button class="icon" onclick={() => map.zoomBy(2)} aria-label="Hineinzoomen">+</button>
+    <button class="icon" onclick={() => map.zoomBy(0.5)} aria-label="Herauszoomen">−</button>
+  </div>
+
+  {#if game.phase === 'guess'}
+    <div class="bottom">
+      {#if !game.pending}
+        <p class="help">Tippe auf die Karte, um deinen Pin zu setzen.</p>
+      {/if}
+      <button class="primary wide" disabled={!game.pending} onclick={() => game.confirm()}>
+        {game.pending ? 'Pin bestätigen' : 'Noch kein Pin gesetzt'}
+      </button>
+    </div>
+  {:else if game.phase === 'handover'}
+    <div class="overlay">
+      <div class="card center">
+        <p class="small">Runde {game.roundIndex + 1}/{game.rounds.length}</p>
+        <h2 style="color: {player.color}">{player.name} ist dran</h2>
+        <p>Gib das Gerät an {player.name} weiter. Die anderen schauen bitte weg.</p>
+        <button class="primary wide" style="background: {player.color}" onclick={() => game.ready()}>Bereit</button>
+      </div>
+    </div>
+  {:else if game.phase === 'reveal'}
+    <div class="bottom sheet">
+      {#if game.isMultiplayer}
+        <p class="headline">
+          {winner === null ? 'Unentschieden!' : `${game.players[winner].name} gewinnt die Runde!`}
+        </p>
+      {/if}
+      <ul class="results">
+        {#each game.round.guesses as g, i (i)}
+          {#if g}
+            <li style="--c: {game.players[i].color}">
+              <span class="dot"></span>
+              <span class="name">{game.players[i].name}</span>
+              <span class="km">{formatKm(g.distanceKm)}</span>
+              <span class="pts">+{g.score}</span>
+              {#if game.isMultiplayer}<span class="wins">{totals[i].wins} 🏆</span>{/if}
+            </li>
+          {/if}
+        {/each}
+      </ul>
+      <button class="primary wide" onclick={() => game.next()}>
+        {game.isLastRound ? 'Ergebnis anzeigen' : 'Nächste Runde'}
+      </button>
+    </div>
+  {:else if game.phase === 'finished'}
+    <div class="overlay">
+      <div class="card">
+        <h2 class="center">
+          {#if game.isMultiplayer}
+            {overall === null ? 'Unentschieden!' : `${game.players[overall].name} gewinnt!`}
+          {:else}
+            {totals[0].score.toLocaleString('de-AT')} Punkte
+          {/if}
+        </h2>
+        {#if !game.isMultiplayer}
+          <p class="center small">
+            von {(MAX_ROUND_SCORE * game.rounds.length).toLocaleString('de-AT')} möglichen
+            {#if highscoreRank}· Platz {highscoreRank} in deinen Highscores{/if}
+          </p>
+        {:else}
+          <ul class="results">
+            {#each game.players as p, i (i)}
+              <li style="--c: {p.color}">
+                <span class="dot"></span>
+                <span class="name">{p.name}</span>
+                <span class="km">{totals[i].wins} Siege</span>
+                <span class="pts">{formatKm(totals[i].km)}</span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+        <ol class="rounds">
+          {#each game.rounds as r, ri (ri)}
+            <li>
+              <div class="rline">
+                <span class="rname">{r.target.name}</span>
+                {#each r.guesses as g, i (i)}
+                  {#if g}<span class="rkm" style="color: {game.players[i].color}">{formatKm(g.distanceKm)}</span>{/if}
+                {/each}
+              </div>
+            </li>
+          {/each}
+        </ol>
+        <div class="row">
+          <button onclick={onquit}>Menü</button>
+          <button class="primary" onclick={onrestart}>Nochmal</button>
+        </div>
+      </div>
+    </div>
+  {/if}
+</div>
+
+<style>
+  .screen {
+    position: relative;
+    height: 100%;
+    background: var(--bg);
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+  }
+  .top {
+    position: absolute;
+    top: max(0.6rem, env(safe-area-inset-top));
+    left: 0.6rem;
+    right: 0.6rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  .top > * {
+    pointer-events: auto;
+  }
+  .prompt {
+    flex: 1;
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 0.6rem 0.9rem 0.7rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .who {
+    color: var(--c);
+    font-weight: 700;
+  }
+  .target {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-top: 0.15rem;
+  }
+  .hint {
+    color: var(--muted);
+  }
+  .icon {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--panel);
+    font-size: 1.2rem;
+    flex: none;
+  }
+  .zoom {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .bottom {
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .sheet {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 0.9rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  .help {
+    margin: 0;
+    text-align: center;
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .wide {
+    width: 100%;
+    font-size: 1.05rem;
+    padding: 0.95rem;
+  }
+  .headline {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.15rem;
+    text-align: center;
+  }
+  .results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .results li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--c);
+    flex: none;
+  }
+  .name {
+    flex: 1;
+    font-weight: 600;
+  }
+  .km {
+    font-variant-numeric: tabular-nums;
+  }
+  .pts,
+  .wins {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 3.5rem;
+    text-align: right;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 20, 30, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .card {
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 1.3rem;
+    width: 100%;
+    max-width: 440px;
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .card p {
+    margin: 0;
+  }
+  .center {
+    text-align: center;
+  }
+  .small {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .rounds {
+    margin: 0;
+    padding-left: 1.5rem;
+    font-size: 0.9rem;
+  }
+  .rounds li {
+    padding: 0.15rem 0;
+  }
+  .rounds li::marker {
+    color: var(--muted);
+  }
+  .rline {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .rname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rkm {
+    flex: none;
+    width: 5.2rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .row {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .row button {
+    flex: 1;
+  }
+</style>
