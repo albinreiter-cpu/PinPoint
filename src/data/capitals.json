@@ -1,0 +1,1757 @@
+[
+ {
+  "id": "cap-AFG",
+  "name": "Kabul",
+  "country": "Afghanistan",
+  "countryId": "AFG",
+  "continent": "Asia",
+  "lat": 34.5186,
+  "lon": 69.1813
+ },
+ {
+  "id": "cap-EGY",
+  "name": "Kairo",
+  "country": "Ägypten",
+  "countryId": "EGY",
+  "continent": "Africa",
+  "lat": 30.0519,
+  "lon": 31.248
+ },
+ {
+  "id": "cap-ALB",
+  "name": "Tirana",
+  "country": "Albanien",
+  "countryId": "ALB",
+  "continent": "Europe",
+  "lat": 41.3275,
+  "lon": 19.8189
+ },
+ {
+  "id": "cap-DZA",
+  "name": "Algier",
+  "country": "Algerien",
+  "countryId": "DZA",
+  "continent": "Africa",
+  "lat": 36.765,
+  "lon": 3.0486
+ },
+ {
+  "id": "cap-AND",
+  "name": "Andorra la Vella",
+  "country": "Andorra",
+  "countryId": "AND",
+  "continent": "Europe",
+  "lat": 42.5,
+  "lon": 1.5165
+ },
+ {
+  "id": "cap-AGO",
+  "name": "Luanda",
+  "country": "Angola",
+  "countryId": "AGO",
+  "continent": "Africa",
+  "lat": -8.8363,
+  "lon": 13.2325
+ },
+ {
+  "id": "cap-ATG",
+  "name": "Saint John’s",
+  "country": "Antigua und Barbuda",
+  "countryId": "ATG",
+  "continent": "North America",
+  "lat": 17.118,
+  "lon": -61.85
+ },
+ {
+  "id": "cap-GNQ",
+  "name": "Malabo",
+  "country": "Äquatorialguinea",
+  "countryId": "GNQ",
+  "continent": "Africa",
+  "lat": 3.75,
+  "lon": 8.7833
+ },
+ {
+  "id": "cap-ARG",
+  "name": "Buenos Aires",
+  "country": "Argentinien",
+  "countryId": "ARG",
+  "continent": "South America",
+  "lat": -34.6006,
+  "lon": -58.3995
+ },
+ {
+  "id": "cap-ARM",
+  "name": "Jerewan",
+  "country": "Armenien",
+  "countryId": "ARM",
+  "continent": "Asia",
+  "lat": 40.1831,
+  "lon": 44.5116
+ },
+ {
+  "id": "cap-AZE",
+  "name": "Baku",
+  "country": "Aserbaidschan",
+  "countryId": "AZE",
+  "continent": "Asia",
+  "lat": 40.3972,
+  "lon": 49.8603
+ },
+ {
+  "id": "cap-ETH",
+  "name": "Addis Abeba",
+  "country": "Äthiopien",
+  "countryId": "ETH",
+  "continent": "Africa",
+  "lat": 9.0353,
+  "lon": 38.6981
+ },
+ {
+  "id": "cap-AUS",
+  "name": "Canberra",
+  "country": "Australien",
+  "countryId": "AUS",
+  "continent": "Oceania",
+  "lat": -35.283,
+  "lon": 149.129
+ },
+ {
+  "id": "cap-BHS",
+  "name": "Nassau",
+  "country": "Bahamas",
+  "countryId": "BHS",
+  "continent": "North America",
+  "lat": 25.0834,
+  "lon": -77.35
+ },
+ {
+  "id": "cap-BHR",
+  "name": "Manama",
+  "country": "Bahrain",
+  "countryId": "BHR",
+  "continent": "Asia",
+  "lat": 26.2361,
+  "lon": 50.5831
+ },
+ {
+  "id": "cap-BGD",
+  "name": "Dhaka",
+  "country": "Bangladesch",
+  "countryId": "BGD",
+  "continent": "Asia",
+  "lat": 23.725,
+  "lon": 90.4066
+ },
+ {
+  "id": "cap-BRB",
+  "name": "Bridgetown",
+  "country": "Barbados",
+  "countryId": "BRB",
+  "continent": "North America",
+  "lat": 13.102,
+  "lon": -59.6165
+ },
+ {
+  "id": "cap-BLR",
+  "name": "Minsk",
+  "country": "Belarus",
+  "countryId": "BLR",
+  "continent": "Europe",
+  "lat": 53.9019,
+  "lon": 27.5647
+ },
+ {
+  "id": "cap-BEL",
+  "name": "Brüssel",
+  "country": "Belgien",
+  "countryId": "BEL",
+  "continent": "Europe",
+  "lat": 50.8353,
+  "lon": 4.3314
+ },
+ {
+  "id": "cap-BLZ",
+  "name": "Belmopan",
+  "country": "Belize",
+  "countryId": "BLZ",
+  "continent": "North America",
+  "lat": 17.252,
+  "lon": -88.7671
+ },
+ {
+  "id": "cap-BEN",
+  "name": "Porto-Novo",
+  "country": "Benin",
+  "countryId": "BEN",
+  "continent": "Africa",
+  "lat": 6.4833,
+  "lon": 2.6166
+ },
+ {
+  "id": "cap-BTN",
+  "name": "Thimphu",
+  "country": "Bhutan",
+  "countryId": "BTN",
+  "continent": "Asia",
+  "lat": 27.473,
+  "lon": 89.639
+ },
+ {
+  "id": "cap-BOL",
+  "name": "Sucre",
+  "country": "Bolivien",
+  "countryId": "BOL",
+  "continent": "South America",
+  "lat": -19.041,
+  "lon": -65.2595
+ },
+ {
+  "id": "cap-BIH",
+  "name": "Sarajevo",
+  "country": "Bosnien und Herzegowina",
+  "countryId": "BIH",
+  "continent": "Europe",
+  "lat": 43.85,
+  "lon": 18.383
+ },
+ {
+  "id": "cap-BWA",
+  "name": "Gaborone",
+  "country": "Botswana",
+  "countryId": "BWA",
+  "continent": "Africa",
+  "lat": -24.6463,
+  "lon": 25.9119
+ },
+ {
+  "id": "cap-BRA",
+  "name": "Brasília",
+  "country": "Brasilien",
+  "countryId": "BRA",
+  "continent": "South America",
+  "lat": -15.7814,
+  "lon": -47.918
+ },
+ {
+  "id": "cap-BRN",
+  "name": "Bandar Seri Begawan",
+  "country": "Brunei",
+  "countryId": "BRN",
+  "continent": "Asia",
+  "lat": 4.8833,
+  "lon": 114.9333
+ },
+ {
+  "id": "cap-BGR",
+  "name": "Sofia",
+  "country": "Bulgarien",
+  "countryId": "BGR",
+  "continent": "Europe",
+  "lat": 42.6853,
+  "lon": 23.3147
+ },
+ {
+  "id": "cap-BFA",
+  "name": "Ouagadougou",
+  "country": "Burkina Faso",
+  "countryId": "BFA",
+  "continent": "Africa",
+  "lat": 12.3723,
+  "lon": -1.5267
+ },
+ {
+  "id": "cap-BDI",
+  "name": "Bujumbura",
+  "country": "Burundi",
+  "countryId": "BDI",
+  "continent": "Africa",
+  "lat": -3.3761,
+  "lon": 29.36
+ },
+ {
+  "id": "cap-CHL",
+  "name": "Santiago de Chile",
+  "country": "Chile",
+  "countryId": "CHL",
+  "continent": "South America",
+  "lat": -33.4481,
+  "lon": -70.669
+ },
+ {
+  "id": "cap-CHN",
+  "name": "Peking",
+  "country": "China",
+  "countryId": "CHN",
+  "continent": "Asia",
+  "lat": 39.9308,
+  "lon": 116.3863
+ },
+ {
+  "id": "cap-CRI",
+  "name": "San José",
+  "country": "Costa Rica",
+  "countryId": "CRI",
+  "continent": "North America",
+  "lat": 9.937,
+  "lon": -84.086
+ },
+ {
+  "id": "cap-DNK",
+  "name": "Kopenhagen",
+  "country": "Dänemark",
+  "countryId": "DNK",
+  "continent": "Europe",
+  "lat": 55.6805,
+  "lon": 12.5615
+ },
+ {
+  "id": "cap-COD",
+  "name": "Kinshasa",
+  "country": "Demokratische Republik Kongo",
+  "countryId": "COD",
+  "continent": "Africa",
+  "lat": -4.3278,
+  "lon": 15.313
+ },
+ {
+  "id": "cap-DEU",
+  "name": "Berlin",
+  "country": "Deutschland",
+  "countryId": "DEU",
+  "continent": "Europe",
+  "lat": 52.5238,
+  "lon": 13.3996
+ },
+ {
+  "id": "cap-DMA",
+  "name": "Roseau",
+  "country": "Dominica",
+  "countryId": "DMA",
+  "continent": "North America",
+  "lat": 15.301,
+  "lon": -61.387
+ },
+ {
+  "id": "cap-DOM",
+  "name": "Santo Domingo",
+  "country": "Dominikanische Republik",
+  "countryId": "DOM",
+  "continent": "North America",
+  "lat": 18.472,
+  "lon": -69.902
+ },
+ {
+  "id": "cap-DJI",
+  "name": "Dschibuti",
+  "country": "Dschibuti",
+  "countryId": "DJI",
+  "continent": "Africa",
+  "lat": 11.595,
+  "lon": 43.148
+ },
+ {
+  "id": "cap-ECU",
+  "name": "Quito",
+  "country": "Ecuador",
+  "countryId": "ECU",
+  "continent": "South America",
+  "lat": -0.213,
+  "lon": -78.502
+ },
+ {
+  "id": "cap-SLV",
+  "name": "San Salvador",
+  "country": "El Salvador",
+  "countryId": "SLV",
+  "continent": "North America",
+  "lat": 13.7119,
+  "lon": -89.205
+ },
+ {
+  "id": "cap-CIV",
+  "name": "Yamoussoukro",
+  "country": "Elfenbeinküste",
+  "countryId": "CIV",
+  "continent": "Africa",
+  "lat": 6.8184,
+  "lon": -5.2755
+ },
+ {
+  "id": "cap-ERI",
+  "name": "Asmara",
+  "country": "Eritrea",
+  "countryId": "ERI",
+  "continent": "Africa",
+  "lat": 15.3333,
+  "lon": 38.9333
+ },
+ {
+  "id": "cap-EST",
+  "name": "Tallinn",
+  "country": "Estland",
+  "countryId": "EST",
+  "continent": "Europe",
+  "lat": 59.4339,
+  "lon": 24.728
+ },
+ {
+  "id": "cap-SWZ",
+  "name": "Mbabane",
+  "country": "Eswatini",
+  "countryId": "SWZ",
+  "continent": "Africa",
+  "lat": -26.3167,
+  "lon": 31.1333
+ },
+ {
+  "id": "cap-FJI",
+  "name": "Suva",
+  "country": "Fidschi",
+  "countryId": "FJI",
+  "continent": "Oceania",
+  "lat": -18.133,
+  "lon": 178.4417
+ },
+ {
+  "id": "cap-FIN",
+  "name": "Helsinki",
+  "country": "Finnland",
+  "countryId": "FIN",
+  "continent": "Europe",
+  "lat": 60.1775,
+  "lon": 24.9322
+ },
+ {
+  "id": "cap-FSM",
+  "name": "Palikir",
+  "country": "Föderierte Staaten von Mikronesien",
+  "countryId": "FSM",
+  "continent": "Oceania",
+  "lat": 6.9166,
+  "lon": 158.15
+ },
+ {
+  "id": "cap-FRA",
+  "name": "Paris",
+  "country": "Frankreich",
+  "countryId": "FRA",
+  "continent": "Europe",
+  "lat": 48.8686,
+  "lon": 2.3314
+ },
+ {
+  "id": "cap-GAB",
+  "name": "Libreville",
+  "country": "Gabun",
+  "countryId": "GAB",
+  "continent": "Africa",
+  "lat": 0.3854,
+  "lon": 9.458
+ },
+ {
+  "id": "cap-GMB",
+  "name": "Banjul",
+  "country": "Gambia",
+  "countryId": "GMB",
+  "continent": "Africa",
+  "lat": 13.4539,
+  "lon": -16.5917
+ },
+ {
+  "id": "cap-GEO",
+  "name": "Tiflis",
+  "country": "Georgien",
+  "countryId": "GEO",
+  "continent": "Asia",
+  "lat": 41.727,
+  "lon": 44.7888
+ },
+ {
+  "id": "cap-GHA",
+  "name": "Accra",
+  "country": "Ghana",
+  "countryId": "GHA",
+  "continent": "Africa",
+  "lat": 5.552,
+  "lon": -0.2187
+ },
+ {
+  "id": "cap-GRD",
+  "name": "St. George’s",
+  "country": "Grenada",
+  "countryId": "GRD",
+  "continent": "North America",
+  "lat": 12.0526,
+  "lon": -61.7416
+ },
+ {
+  "id": "cap-GRC",
+  "name": "Athen",
+  "country": "Griechenland",
+  "countryId": "GRC",
+  "continent": "Europe",
+  "lat": 37.9853,
+  "lon": 23.7314
+ },
+ {
+  "id": "cap-GTM",
+  "name": "Guatemala-Stadt",
+  "country": "Guatemala",
+  "countryId": "GTM",
+  "continent": "North America",
+  "lat": 14.6231,
+  "lon": -90.5289
+ },
+ {
+  "id": "cap-GIN",
+  "name": "Conakry",
+  "country": "Guinea",
+  "countryId": "GIN",
+  "continent": "Africa",
+  "lat": 9.5335,
+  "lon": -13.6822
+ },
+ {
+  "id": "cap-GNB",
+  "name": "Bissau",
+  "country": "Guinea-Bissau",
+  "countryId": "GNB",
+  "continent": "Africa",
+  "lat": 11.865,
+  "lon": -15.5984
+ },
+ {
+  "id": "cap-GUY",
+  "name": "Georgetown",
+  "country": "Guyana",
+  "countryId": "GUY",
+  "continent": "South America",
+  "lat": 6.802,
+  "lon": -58.167
+ },
+ {
+  "id": "cap-HTI",
+  "name": "Port-au-Prince",
+  "country": "Haiti",
+  "countryId": "HTI",
+  "continent": "North America",
+  "lat": 18.543,
+  "lon": -72.338
+ },
+ {
+  "id": "cap-HND",
+  "name": "Tegucigalpa",
+  "country": "Honduras",
+  "countryId": "HND",
+  "continent": "North America",
+  "lat": 14.104,
+  "lon": -87.2195
+ },
+ {
+  "id": "cap-IND",
+  "name": "Neu-Delhi",
+  "country": "Indien",
+  "countryId": "IND",
+  "continent": "Asia",
+  "lat": 28.6,
+  "lon": 77.2
+ },
+ {
+  "id": "cap-IDN",
+  "name": "Jakarta",
+  "country": "Indonesien",
+  "countryId": "IDN",
+  "continent": "Asia",
+  "lat": -6.1725,
+  "lon": 106.8275
+ },
+ {
+  "id": "cap-IRQ",
+  "name": "Bagdad",
+  "country": "Irak",
+  "countryId": "IRQ",
+  "continent": "Asia",
+  "lat": 33.3406,
+  "lon": 44.3919
+ },
+ {
+  "id": "cap-IRN",
+  "name": "Teheran",
+  "country": "Iran",
+  "countryId": "IRN",
+  "continent": "Asia",
+  "lat": 35.6739,
+  "lon": 51.4224
+ },
+ {
+  "id": "cap-IRL",
+  "name": "Dublin",
+  "country": "Irland",
+  "countryId": "IRL",
+  "continent": "Europe",
+  "lat": 53.335,
+  "lon": -6.2509
+ },
+ {
+  "id": "cap-ISL",
+  "name": "Reykjavík",
+  "country": "Island",
+  "countryId": "ISL",
+  "continent": "Europe",
+  "lat": 64.15,
+  "lon": -21.95
+ },
+ {
+  "id": "cap-ISR",
+  "name": "Jerusalem",
+  "country": "Israel",
+  "countryId": "ISR",
+  "continent": "Asia",
+  "lat": 31.7784,
+  "lon": 35.2066
+ },
+ {
+  "id": "cap-ITA",
+  "name": "Rom",
+  "country": "Italien",
+  "countryId": "ITA",
+  "continent": "Europe",
+  "lat": 41.8979,
+  "lon": 12.4813
+ },
+ {
+  "id": "cap-JAM",
+  "name": "Kingston",
+  "country": "Jamaika",
+  "countryId": "JAM",
+  "continent": "North America",
+  "lat": 17.9771,
+  "lon": -76.7674
+ },
+ {
+  "id": "cap-JPN",
+  "name": "Tokio",
+  "country": "Japan",
+  "countryId": "JPN",
+  "continent": "Asia",
+  "lat": 35.687,
+  "lon": 139.7495
+ },
+ {
+  "id": "cap-YEM",
+  "name": "Sanaa",
+  "country": "Jemen",
+  "countryId": "YEM",
+  "continent": "Asia",
+  "lat": 15.3567,
+  "lon": 44.2046
+ },
+ {
+  "id": "cap-JOR",
+  "name": "Amman",
+  "country": "Jordanien",
+  "countryId": "JOR",
+  "continent": "Asia",
+  "lat": 31.952,
+  "lon": 35.9314
+ },
+ {
+  "id": "cap-KHM",
+  "name": "Phnom Penh",
+  "country": "Kambodscha",
+  "countryId": "KHM",
+  "continent": "Asia",
+  "lat": 11.552,
+  "lon": 104.9147
+ },
+ {
+  "id": "cap-CMR",
+  "name": "Yaoundé",
+  "country": "Kamerun",
+  "countryId": "CMR",
+  "continent": "Africa",
+  "lat": 3.8686,
+  "lon": 11.5147
+ },
+ {
+  "id": "cap-CAN",
+  "name": "Ottawa",
+  "country": "Kanada",
+  "countryId": "CAN",
+  "continent": "North America",
+  "lat": 45.4186,
+  "lon": -75.702
+ },
+ {
+  "id": "cap-CPV",
+  "name": "Praia",
+  "country": "Kap Verde",
+  "countryId": "CPV",
+  "continent": "Africa",
+  "lat": 14.9167,
+  "lon": -23.5167
+ },
+ {
+  "id": "cap-KAZ",
+  "name": "Astana",
+  "country": "Kasachstan",
+  "countryId": "KAZ",
+  "continent": "Asia",
+  "lat": 51.1811,
+  "lon": 71.4278
+ },
+ {
+  "id": "cap-QAT",
+  "name": "Doha",
+  "country": "Katar",
+  "countryId": "QAT",
+  "continent": "Asia",
+  "lat": 25.2866,
+  "lon": 51.533
+ },
+ {
+  "id": "cap-KEN",
+  "name": "Nairobi",
+  "country": "Kenia",
+  "countryId": "KEN",
+  "continent": "Africa",
+  "lat": -1.2814,
+  "lon": 36.8147
+ },
+ {
+  "id": "cap-KGZ",
+  "name": "Bischkek",
+  "country": "Kirgisistan",
+  "countryId": "KGZ",
+  "continent": "Asia",
+  "lat": 42.875,
+  "lon": 74.5833
+ },
+ {
+  "id": "cap-KIR",
+  "name": "South Tarawa",
+  "country": "Kiribati",
+  "countryId": "KIR",
+  "continent": "Oceania",
+  "lat": 1.3382,
+  "lon": 173.0176
+ },
+ {
+  "id": "cap-COL",
+  "name": "Bogotá",
+  "country": "Kolumbien",
+  "countryId": "COL",
+  "continent": "South America",
+  "lat": 4.5984,
+  "lon": -74.0853
+ },
+ {
+  "id": "cap-COM",
+  "name": "Moroni",
+  "country": "Komoren",
+  "countryId": "COM",
+  "continent": "Africa",
+  "lat": -11.7042,
+  "lon": 43.2402
+ },
+ {
+  "id": "cap-KOS",
+  "name": "Pristina",
+  "country": "Kosovo",
+  "countryId": "KOS",
+  "continent": "Europe",
+  "lat": 42.6667,
+  "lon": 21.166
+ },
+ {
+  "id": "cap-HRV",
+  "name": "Zagreb",
+  "country": "Kroatien",
+  "countryId": "HRV",
+  "continent": "Europe",
+  "lat": 45.8,
+  "lon": 16
+ },
+ {
+  "id": "cap-CUB",
+  "name": "Havanna",
+  "country": "Kuba",
+  "countryId": "CUB",
+  "continent": "North America",
+  "lat": 23.1339,
+  "lon": -82.3661
+ },
+ {
+  "id": "cap-KWT",
+  "name": "Kuwait-Stadt",
+  "country": "Kuwait",
+  "countryId": "KWT",
+  "continent": "Asia",
+  "lat": 29.3717,
+  "lon": 47.9764
+ },
+ {
+  "id": "cap-LAO",
+  "name": "Vientiane",
+  "country": "Laos",
+  "countryId": "LAO",
+  "continent": "Asia",
+  "lat": 17.9667,
+  "lon": 102.6
+ },
+ {
+  "id": "cap-LSO",
+  "name": "Maseru",
+  "country": "Lesotho",
+  "countryId": "LSO",
+  "continent": "Africa",
+  "lat": -29.3167,
+  "lon": 27.4833
+ },
+ {
+  "id": "cap-LVA",
+  "name": "Riga",
+  "country": "Lettland",
+  "countryId": "LVA",
+  "continent": "Europe",
+  "lat": 56.95,
+  "lon": 24.1
+ },
+ {
+  "id": "cap-LBN",
+  "name": "Beirut",
+  "country": "Libanon",
+  "countryId": "LBN",
+  "continent": "Asia",
+  "lat": 33.8739,
+  "lon": 35.5078
+ },
+ {
+  "id": "cap-LBR",
+  "name": "Monrovia",
+  "country": "Liberia",
+  "countryId": "LBR",
+  "continent": "Africa",
+  "lat": 6.3146,
+  "lon": -10.7997
+ },
+ {
+  "id": "cap-LBY",
+  "name": "Tripolis",
+  "country": "Libyen",
+  "countryId": "LBY",
+  "continent": "Africa",
+  "lat": 32.8925,
+  "lon": 13.18
+ },
+ {
+  "id": "cap-LIE",
+  "name": "Vaduz",
+  "country": "Liechtenstein",
+  "countryId": "LIE",
+  "continent": "Europe",
+  "lat": 47.1337,
+  "lon": 9.5167
+ },
+ {
+  "id": "cap-LTU",
+  "name": "Vilnius",
+  "country": "Litauen",
+  "countryId": "LTU",
+  "continent": "Europe",
+  "lat": 54.6834,
+  "lon": 25.3166
+ },
+ {
+  "id": "cap-LUX",
+  "name": "Luxemburg",
+  "country": "Luxemburg",
+  "countryId": "LUX",
+  "continent": "Europe",
+  "lat": 49.6117,
+  "lon": 6.13
+ },
+ {
+  "id": "cap-MDG",
+  "name": "Antananarivo",
+  "country": "Madagaskar",
+  "countryId": "MDG",
+  "continent": "Africa",
+  "lat": -18.9147,
+  "lon": 47.5147
+ },
+ {
+  "id": "cap-MWI",
+  "name": "Lilongwe",
+  "country": "Malawi",
+  "countryId": "MWI",
+  "continent": "Africa",
+  "lat": -13.9833,
+  "lon": 33.7833
+ },
+ {
+  "id": "cap-MYS",
+  "name": "Kuala Lumpur",
+  "country": "Malaysia",
+  "countryId": "MYS",
+  "continent": "Asia",
+  "lat": 3.1686,
+  "lon": 101.698
+ },
+ {
+  "id": "cap-MDV",
+  "name": "Malé",
+  "country": "Malediven",
+  "countryId": "MDV",
+  "continent": "Asia",
+  "lat": 4.1667,
+  "lon": 73.4999
+ },
+ {
+  "id": "cap-MLI",
+  "name": "Bamako",
+  "country": "Mali",
+  "countryId": "MLI",
+  "continent": "Africa",
+  "lat": 12.652,
+  "lon": -8.002
+ },
+ {
+  "id": "cap-MLT",
+  "name": "Valletta",
+  "country": "Malta",
+  "countryId": "MLT",
+  "continent": "Europe",
+  "lat": 35.8997,
+  "lon": 14.5147
+ },
+ {
+  "id": "cap-MAR",
+  "name": "Rabat",
+  "country": "Marokko",
+  "countryId": "MAR",
+  "continent": "Africa",
+  "lat": 34.0253,
+  "lon": -6.8364
+ },
+ {
+  "id": "cap-MHL",
+  "name": "Majuro",
+  "country": "Marshallinseln",
+  "countryId": "MHL",
+  "continent": "Oceania",
+  "lat": 7.103,
+  "lon": 171.38
+ },
+ {
+  "id": "cap-MRT",
+  "name": "Nouakchott",
+  "country": "Mauretanien",
+  "countryId": "MRT",
+  "continent": "Africa",
+  "lat": 18.0864,
+  "lon": -15.9753
+ },
+ {
+  "id": "cap-MUS",
+  "name": "Port Louis",
+  "country": "Mauritius",
+  "countryId": "MUS",
+  "continent": "Africa",
+  "lat": -20.1666,
+  "lon": 57.5
+ },
+ {
+  "id": "cap-MEX",
+  "name": "Mexiko-Stadt",
+  "country": "Mexiko",
+  "countryId": "MEX",
+  "continent": "North America",
+  "lat": 19.4444,
+  "lon": -99.1329
+ },
+ {
+  "id": "cap-MCO",
+  "name": "Monaco",
+  "country": "Monaco",
+  "countryId": "MCO",
+  "continent": "Europe",
+  "lat": 43.7396,
+  "lon": 7.4069
+ },
+ {
+  "id": "cap-MNG",
+  "name": "Ulaanbaatar",
+  "country": "Mongolei",
+  "countryId": "MNG",
+  "continent": "Asia",
+  "lat": 47.9186,
+  "lon": 106.9147
+ },
+ {
+  "id": "cap-MNE",
+  "name": "Podgorica",
+  "country": "Montenegro",
+  "countryId": "MNE",
+  "continent": "Europe",
+  "lat": 42.466,
+  "lon": 19.2663
+ },
+ {
+  "id": "cap-MOZ",
+  "name": "Maputo",
+  "country": "Mosambik",
+  "countryId": "MOZ",
+  "continent": "Africa",
+  "lat": -25.9533,
+  "lon": 32.5872
+ },
+ {
+  "id": "cap-MMR",
+  "name": "Naypyidaw",
+  "country": "Myanmar",
+  "countryId": "MMR",
+  "continent": "Asia",
+  "lat": 19.7685,
+  "lon": 96.1167
+ },
+ {
+  "id": "cap-NAM",
+  "name": "Windhoek",
+  "country": "Namibia",
+  "countryId": "NAM",
+  "continent": "Africa",
+  "lat": -22.57,
+  "lon": 17.0835
+ },
+ {
+  "id": "cap-NPL",
+  "name": "Kathmandu",
+  "country": "Nepal",
+  "countryId": "NPL",
+  "continent": "Asia",
+  "lat": 27.7186,
+  "lon": 85.3147
+ },
+ {
+  "id": "cap-NZL",
+  "name": "Wellington",
+  "country": "Neuseeland",
+  "countryId": "NZL",
+  "continent": "Oceania",
+  "lat": -41.3,
+  "lon": 174.7833
+ },
+ {
+  "id": "cap-NIC",
+  "name": "Managua",
+  "country": "Nicaragua",
+  "countryId": "NIC",
+  "continent": "North America",
+  "lat": 12.155,
+  "lon": -86.2704
+ },
+ {
+  "id": "cap-NLD",
+  "name": "Amsterdam",
+  "country": "Niederlande",
+  "countryId": "NLD",
+  "continent": "Europe",
+  "lat": 52.3519,
+  "lon": 4.9147
+ },
+ {
+  "id": "cap-NER",
+  "name": "Niamey",
+  "country": "Niger",
+  "countryId": "NER",
+  "continent": "Africa",
+  "lat": 13.5187,
+  "lon": 2.1147
+ },
+ {
+  "id": "cap-NGA",
+  "name": "Abuja",
+  "country": "Nigeria",
+  "countryId": "NGA",
+  "continent": "Africa",
+  "lat": 9.0853,
+  "lon": 7.5314
+ },
+ {
+  "id": "cap-PRK",
+  "name": "Pjöngjang",
+  "country": "Nordkorea",
+  "countryId": "PRK",
+  "continent": "Asia",
+  "lat": 39.0214,
+  "lon": 125.7527
+ },
+ {
+  "id": "cap-MKD",
+  "name": "Skopje",
+  "country": "Nordmazedonien",
+  "countryId": "MKD",
+  "continent": "Europe",
+  "lat": 42,
+  "lon": 21.4335
+ },
+ {
+  "id": "cap-NOR",
+  "name": "Oslo",
+  "country": "Norwegen",
+  "countryId": "NOR",
+  "continent": "Europe",
+  "lat": 59.9186,
+  "lon": 10.748
+ },
+ {
+  "id": "cap-OMN",
+  "name": "Maskat",
+  "country": "Oman",
+  "countryId": "OMN",
+  "continent": "Asia",
+  "lat": 23.6133,
+  "lon": 58.5933
+ },
+ {
+  "id": "cap-AUT",
+  "name": "Wien",
+  "country": "Österreich",
+  "countryId": "AUT",
+  "continent": "Europe",
+  "lat": 48.202,
+  "lon": 16.3647
+ },
+ {
+  "id": "cap-TLS",
+  "name": "Dili",
+  "country": "Osttimor",
+  "countryId": "TLS",
+  "continent": "Asia",
+  "lat": -8.5594,
+  "lon": 125.5795
+ },
+ {
+  "id": "cap-PAK",
+  "name": "Islamabad",
+  "country": "Pakistan",
+  "countryId": "PAK",
+  "continent": "Asia",
+  "lat": 33.7019,
+  "lon": 73.1647
+ },
+ {
+  "id": "cap-PLW",
+  "name": "Melekeok",
+  "country": "Palau",
+  "countryId": "PLW",
+  "continent": "Oceania",
+  "lat": 7.4874,
+  "lon": 134.6265
+ },
+ {
+  "id": "cap-PAN",
+  "name": "Panama-Stadt",
+  "country": "Panama",
+  "countryId": "PAN",
+  "continent": "North America",
+  "lat": 8.97,
+  "lon": -79.535
+ },
+ {
+  "id": "cap-PNG",
+  "name": "Port Moresby",
+  "country": "Papua-Neuguinea",
+  "countryId": "PNG",
+  "continent": "Oceania",
+  "lat": -9.4647,
+  "lon": 147.1925
+ },
+ {
+  "id": "cap-PRY",
+  "name": "Asunción",
+  "country": "Paraguay",
+  "countryId": "PRY",
+  "continent": "South America",
+  "lat": -25.2945,
+  "lon": -57.6435
+ },
+ {
+  "id": "cap-PER",
+  "name": "Lima",
+  "country": "Peru",
+  "countryId": "PER",
+  "continent": "South America",
+  "lat": -12.0461,
+  "lon": -77.052
+ },
+ {
+  "id": "cap-PHL",
+  "name": "Manila",
+  "country": "Philippinen",
+  "countryId": "PHL",
+  "continent": "Asia",
+  "lat": 14.6061,
+  "lon": 120.9803
+ },
+ {
+  "id": "cap-POL",
+  "name": "Warschau",
+  "country": "Polen",
+  "countryId": "POL",
+  "continent": "Europe",
+  "lat": 52.2519,
+  "lon": 20.9981
+ },
+ {
+  "id": "cap-PRT",
+  "name": "Lissabon",
+  "country": "Portugal",
+  "countryId": "PRT",
+  "continent": "Europe",
+  "lat": 38.7247,
+  "lon": -9.1468
+ },
+ {
+  "id": "cap-COG",
+  "name": "Brazzaville",
+  "country": "Republik Kongo",
+  "countryId": "COG",
+  "continent": "Africa",
+  "lat": -4.2572,
+  "lon": 15.2827
+ },
+ {
+  "id": "cap-MDA",
+  "name": "Chișinău",
+  "country": "Republik Moldau",
+  "countryId": "MDA",
+  "continent": "Europe",
+  "lat": 47.005,
+  "lon": 28.8577
+ },
+ {
+  "id": "cap-RWA",
+  "name": "Kigali",
+  "country": "Ruanda",
+  "countryId": "RWA",
+  "continent": "Africa",
+  "lat": -1.9516,
+  "lon": 30.0586
+ },
+ {
+  "id": "cap-ROU",
+  "name": "Bukarest",
+  "country": "Rumänien",
+  "countryId": "ROU",
+  "continent": "Europe",
+  "lat": 44.4353,
+  "lon": 26.098
+ },
+ {
+  "id": "cap-RUS",
+  "name": "Moskau",
+  "country": "Russland",
+  "countryId": "RUS",
+  "continent": "Europe",
+  "lat": 55.7541,
+  "lon": 37.6136
+ },
+ {
+  "id": "cap-SLB",
+  "name": "Honiara",
+  "country": "Salomonen",
+  "countryId": "SLB",
+  "continent": "Oceania",
+  "lat": -9.438,
+  "lon": 159.9498
+ },
+ {
+  "id": "cap-ZMB",
+  "name": "Lusaka",
+  "country": "Sambia",
+  "countryId": "ZMB",
+  "continent": "Africa",
+  "lat": -15.4147,
+  "lon": 28.2814
+ },
+ {
+  "id": "cap-WSM",
+  "name": "Apia",
+  "country": "Samoa",
+  "countryId": "WSM",
+  "continent": "Oceania",
+  "lat": -13.8415,
+  "lon": -171.7386
+ },
+ {
+  "id": "cap-SMR",
+  "name": "San Marino",
+  "country": "San Marino",
+  "countryId": "SMR",
+  "continent": "Europe",
+  "lat": 43.9361,
+  "lon": 12.4418
+ },
+ {
+  "id": "cap-STP",
+  "name": "São Tomé",
+  "country": "São Tomé und Príncipe",
+  "countryId": "STP",
+  "continent": "Africa",
+  "lat": 0.3334,
+  "lon": 6.7333
+ },
+ {
+  "id": "cap-SAU",
+  "name": "Riad",
+  "country": "Saudi-Arabien",
+  "countryId": "SAU",
+  "continent": "Asia",
+  "lat": 24.6428,
+  "lon": 46.7708
+ },
+ {
+  "id": "cap-SWE",
+  "name": "Stockholm",
+  "country": "Schweden",
+  "countryId": "SWE",
+  "continent": "Europe",
+  "lat": 59.3527,
+  "lon": 18.0954
+ },
+ {
+  "id": "cap-CHE",
+  "name": "Bern",
+  "country": "Schweiz",
+  "countryId": "CHE",
+  "continent": "Europe",
+  "lat": 46.9167,
+  "lon": 7.467
+ },
+ {
+  "id": "cap-SEN",
+  "name": "Dakar",
+  "country": "Senegal",
+  "countryId": "SEN",
+  "continent": "Africa",
+  "lat": 14.7178,
+  "lon": -17.4751
+ },
+ {
+  "id": "cap-SRB",
+  "name": "Belgrad",
+  "country": "Serbien",
+  "countryId": "SRB",
+  "continent": "Europe",
+  "lat": 44.8206,
+  "lon": 20.466
+ },
+ {
+  "id": "cap-SYC",
+  "name": "Victoria",
+  "country": "Seychellen",
+  "countryId": "SYC",
+  "continent": "Africa",
+  "lat": -4.6166,
+  "lon": 55.45
+ },
+ {
+  "id": "cap-SLE",
+  "name": "Freetown",
+  "country": "Sierra Leone",
+  "countryId": "SLE",
+  "continent": "Africa",
+  "lat": 8.472,
+  "lon": -13.2362
+ },
+ {
+  "id": "cap-ZWE",
+  "name": "Harare",
+  "country": "Simbabwe",
+  "countryId": "ZWE",
+  "continent": "Africa",
+  "lat": -17.8158,
+  "lon": 31.0428
+ },
+ {
+  "id": "cap-SGP",
+  "name": "Singapur",
+  "country": "Singapur",
+  "countryId": "SGP",
+  "continent": "Asia",
+  "lat": 1.295,
+  "lon": 103.8539
+ },
+ {
+  "id": "cap-SVK",
+  "name": "Bratislava",
+  "country": "Slowakei",
+  "countryId": "SVK",
+  "continent": "Europe",
+  "lat": 48.15,
+  "lon": 17.117
+ },
+ {
+  "id": "cap-SVN",
+  "name": "Ljubljana",
+  "country": "Slowenien",
+  "countryId": "SVN",
+  "continent": "Europe",
+  "lat": 46.0553,
+  "lon": 14.515
+ },
+ {
+  "id": "cap-SOM",
+  "name": "Mogadischu",
+  "country": "Somalia",
+  "countryId": "SOM",
+  "continent": "Africa",
+  "lat": 2.0686,
+  "lon": 45.3647
+ },
+ {
+  "id": "cap-ESP",
+  "name": "Madrid",
+  "country": "Spanien",
+  "countryId": "ESP",
+  "continent": "Europe",
+  "lat": 40.402,
+  "lon": -3.6853
+ },
+ {
+  "id": "cap-LKA",
+  "name": "Sri Jayewardenepura Kotte",
+  "country": "Sri Lanka",
+  "countryId": "LKA",
+  "continent": "Asia",
+  "lat": 6.9,
+  "lon": 79.95
+ },
+ {
+  "id": "cap-KNA",
+  "name": "Basseterre",
+  "country": "St. Kitts und Nevis",
+  "countryId": "KNA",
+  "continent": "North America",
+  "lat": 17.302,
+  "lon": -62.717
+ },
+ {
+  "id": "cap-LCA",
+  "name": "Castries",
+  "country": "St. Lucia",
+  "countryId": "LCA",
+  "continent": "North America",
+  "lat": 14.002,
+  "lon": -61
+ },
+ {
+  "id": "cap-VCT",
+  "name": "Kingstown",
+  "country": "St. Vincent und die Grenadinen",
+  "countryId": "VCT",
+  "continent": "North America",
+  "lat": 13.1483,
+  "lon": -61.2121
+ },
+ {
+  "id": "cap-ZAF",
+  "name": "Pretoria",
+  "country": "Südafrika",
+  "countryId": "ZAF",
+  "continent": "Africa",
+  "lat": -25.705,
+  "lon": 28.2275
+ },
+ {
+  "id": "cap-SDN",
+  "name": "Khartum",
+  "country": "Sudan",
+  "countryId": "SDN",
+  "continent": "Africa",
+  "lat": 15.59,
+  "lon": 32.5322
+ },
+ {
+  "id": "cap-KOR",
+  "name": "Seoul",
+  "country": "Südkorea",
+  "countryId": "KOR",
+  "continent": "Asia",
+  "lat": 37.5683,
+  "lon": 126.9978
+ },
+ {
+  "id": "cap-SSD",
+  "name": "Juba",
+  "country": "Südsudan",
+  "countryId": "SDS",
+  "continent": "Africa",
+  "lat": 4.83,
+  "lon": 31.58
+ },
+ {
+  "id": "cap-SUR",
+  "name": "Paramaribo",
+  "country": "Suriname",
+  "countryId": "SUR",
+  "continent": "South America",
+  "lat": 5.835,
+  "lon": -55.167
+ },
+ {
+  "id": "cap-SYR",
+  "name": "Damaskus",
+  "country": "Syrien",
+  "countryId": "SYR",
+  "continent": "Asia",
+  "lat": 33.502,
+  "lon": 36.2981
+ },
+ {
+  "id": "cap-TJK",
+  "name": "Duschanbe",
+  "country": "Tadschikistan",
+  "countryId": "TJK",
+  "continent": "Asia",
+  "lat": 38.56,
+  "lon": 68.7739
+ },
+ {
+  "id": "cap-TWN",
+  "name": "Taipeh",
+  "country": "Taiwan",
+  "countryId": "TWN",
+  "continent": "Asia",
+  "lat": 25.0358,
+  "lon": 121.5683
+ },
+ {
+  "id": "cap-TZA",
+  "name": "Dodoma",
+  "country": "Tansania",
+  "countryId": "TZA",
+  "continent": "Africa",
+  "lat": -6.1833,
+  "lon": 35.75
+ },
+ {
+  "id": "cap-THA",
+  "name": "Bangkok",
+  "country": "Thailand",
+  "countryId": "THA",
+  "continent": "Asia",
+  "lat": 13.7519,
+  "lon": 100.5147
+ },
+ {
+  "id": "cap-TGO",
+  "name": "Lomé",
+  "country": "Togo",
+  "countryId": "TGO",
+  "continent": "Africa",
+  "lat": 6.1339,
+  "lon": 1.2208
+ },
+ {
+  "id": "cap-TON",
+  "name": "Nukuʻalofa",
+  "country": "Tonga",
+  "countryId": "TON",
+  "continent": "Oceania",
+  "lat": -21.1385,
+  "lon": -175.2206
+ },
+ {
+  "id": "cap-TTO",
+  "name": "Port of Spain",
+  "country": "Trinidad und Tobago",
+  "countryId": "TTO",
+  "continent": "North America",
+  "lat": 10.652,
+  "lon": -61.517
+ },
+ {
+  "id": "cap-TCD",
+  "name": "N’Djamena",
+  "country": "Tschad",
+  "countryId": "TCD",
+  "continent": "Africa",
+  "lat": 12.115,
+  "lon": 15.0472
+ },
+ {
+  "id": "cap-CZE",
+  "name": "Prag",
+  "country": "Tschechien",
+  "countryId": "CZE",
+  "continent": "Europe",
+  "lat": 50.0853,
+  "lon": 14.464
+ },
+ {
+  "id": "cap-TUN",
+  "name": "Tunis",
+  "country": "Tunesien",
+  "countryId": "TUN",
+  "continent": "Africa",
+  "lat": 36.8028,
+  "lon": 10.1797
+ },
+ {
+  "id": "cap-TUR",
+  "name": "Ankara",
+  "country": "Türkei",
+  "countryId": "TUR",
+  "continent": "Asia",
+  "lat": 39.9292,
+  "lon": 32.8624
+ },
+ {
+  "id": "cap-TKM",
+  "name": "Aschgabat",
+  "country": "Turkmenistan",
+  "countryId": "TKM",
+  "continent": "Asia",
+  "lat": 37.95,
+  "lon": 58.3833
+ },
+ {
+  "id": "cap-TUV",
+  "name": "Funafuti",
+  "country": "Tuvalu",
+  "countryId": "TUV",
+  "continent": "Oceania",
+  "lat": -8.5167,
+  "lon": 179.2166
+ },
+ {
+  "id": "cap-UGA",
+  "name": "Kampala",
+  "country": "Uganda",
+  "countryId": "UGA",
+  "continent": "Africa",
+  "lat": 0.3186,
+  "lon": 32.5814
+ },
+ {
+  "id": "cap-UKR",
+  "name": "Kiew",
+  "country": "Ukraine",
+  "countryId": "UKR",
+  "continent": "Europe",
+  "lat": 50.4353,
+  "lon": 30.5147
+ },
+ {
+  "id": "cap-HUN",
+  "name": "Budapest",
+  "country": "Ungarn",
+  "countryId": "HUN",
+  "continent": "Europe",
+  "lat": 47.502,
+  "lon": 19.0814
+ },
+ {
+  "id": "cap-URY",
+  "name": "Montevideo",
+  "country": "Uruguay",
+  "countryId": "URY",
+  "continent": "South America",
+  "lat": -34.8561,
+  "lon": -56.173
+ },
+ {
+  "id": "cap-UZB",
+  "name": "Taschkent",
+  "country": "Usbekistan",
+  "countryId": "UZB",
+  "continent": "Asia",
+  "lat": 41.3136,
+  "lon": 69.293
+ },
+ {
+  "id": "cap-VUT",
+  "name": "Port Vila",
+  "country": "Vanuatu",
+  "countryId": "VUT",
+  "continent": "Oceania",
+  "lat": -17.7334,
+  "lon": 168.3166
+ },
+ {
+  "id": "cap-VAT",
+  "name": "Vatikanstadt",
+  "country": "Vatikanstadt",
+  "countryId": "VAT",
+  "continent": "Europe",
+  "lat": 41.9033,
+  "lon": 12.4534
+ },
+ {
+  "id": "cap-VEN",
+  "name": "Caracas",
+  "country": "Venezuela",
+  "countryId": "VEN",
+  "continent": "South America",
+  "lat": 10.5029,
+  "lon": -66.919
+ },
+ {
+  "id": "cap-ARE",
+  "name": "Abu Dhabi",
+  "country": "Vereinigte Arabische Emirate",
+  "countryId": "ARE",
+  "continent": "Asia",
+  "lat": 24.4667,
+  "lon": 54.3666
+ },
+ {
+  "id": "cap-USA",
+  "name": "Washington, D.C.",
+  "country": "Vereinigte Staaten",
+  "countryId": "USA",
+  "continent": "North America",
+  "lat": 38.9015,
+  "lon": -77.0114
+ },
+ {
+  "id": "cap-GBR",
+  "name": "London",
+  "country": "Vereinigtes Königreich",
+  "countryId": "GBR",
+  "continent": "Europe",
+  "lat": 51.5019,
+  "lon": -0.1187
+ },
+ {
+  "id": "cap-VNM",
+  "name": "Hanoi",
+  "country": "Vietnam",
+  "countryId": "VNM",
+  "continent": "Asia",
+  "lat": 21.0353,
+  "lon": 105.8481
+ },
+ {
+  "id": "cap-CAF",
+  "name": "Bangui",
+  "country": "Zentralafrikanische Republik",
+  "countryId": "CAF",
+  "continent": "Africa",
+  "lat": 4.3666,
+  "lon": 18.5583
+ },
+ {
+  "id": "cap-CYP",
+  "name": "Nikosia",
+  "country": "Zypern",
+  "countryId": "CYP",
+  "continent": "Europe",
+  "lat": 35.1667,
+  "lon": 33.3666
+ }
+]
