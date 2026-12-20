@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import MapView, { type Marker } from './MapView.svelte';
   import { roundWinner, type Game } from '../lib/game.svelte';
-  import { formatKm, MAX_ROUND_SCORE } from '../lib/scoring';
+  import { formatKm, MAX_ROUND_SCORE, AREA_BONUS } from '../lib/scoring';
   import { addHighscore } from '../lib/storage';
 
   let { game, onrestart, onquit }: { game: Game; onrestart: () => void; onquit: () => void } = $props();
@@ -12,40 +13,69 @@
 
   const player = $derived(game.players[game.playerIndex]);
   const target = $derived(game.round.target);
+  const timeLimit = $derived(game.difficulty.timeLimit);
 
   const markers = $derived.by<Marker[]>(() => {
     if (game.phase === 'guess') {
       return game.pending ? [{ point: game.pending, color: player.color, kind: 'pin' }] : [];
     }
     if (game.phase === 'reveal') {
-      const list: Marker[] = game.round.guesses.flatMap((g, i) =>
-        g ? [{ point: g.point, color: game.players[i].color, kind: 'pin' as const }] : [],
-      );
-      list.push({ point: target, color: '#ffd23f', kind: 'target', label: target.name });
+      const list: Marker[] = [];
+      list.push({ point: target, color: '#ffd23f', kind: target.area ? 'label' : 'target', label: target.name });
+      game.round.guesses.forEach((g, i) => {
+        if (g?.point) list.push({ point: g.point, color: game.players[i].color, kind: 'pin' });
+      });
       return list;
     }
     return [];
   });
 
   const lines = $derived(
-    game.phase === 'reveal'
+    game.phase === 'reveal' && !target.area
       ? game.round.guesses.flatMap((g, i) =>
-          g && g.distanceKm > 0 ? [{ from: g.point, to: target, color: game.players[i].color }] : [],
+          g?.point && g.distanceKm > 0 ? [{ from: g.point, to: target, color: game.players[i].color }] : [],
         )
       : [],
   );
 
+  const highlight = $derived(game.phase === 'reveal' ? (target.area ?? null) : null);
   const fitKey = $derived(game.phase === 'reveal' ? `reveal-${game.roundIndex}` : null);
-  const resetKey = $derived(game.phase === 'handover' || game.phase === 'guess' ? `${game.roundIndex}-${game.playerIndex}-${game.phase}` : null);
+  const resetKey = $derived(
+    game.phase === 'handover' || game.phase === 'guess' ? `${game.roundIndex}-${game.playerIndex}-${game.phase}` : null,
+  );
 
   const winner = $derived(game.phase === 'reveal' ? roundWinner(game.round) : null);
   const totals = $derived(game.totals());
   const overall = $derived(game.phase === 'finished' ? game.winner() : null);
+  const maxScore = $derived(
+    game.rounds.reduce((sum, r) => sum + MAX_ROUND_SCORE + (r.target.bonusArea ? AREA_BONUS : 0), 0),
+  );
+
+  // Zeitlimit (Schwer): läuft, solange der aktuelle Spieler rät.
+  let remaining = $state<number | null>(null);
+  let timer: ReturnType<typeof setInterval> | undefined;
+  $effect(() => {
+    const key = `${game.roundIndex}-${game.playerIndex}`;
+    void key;
+    clearInterval(timer);
+    remaining = null;
+    if (!timeLimit || game.phase !== 'guess') return;
+    const deadline = performance.now() + timeLimit * 1000;
+    remaining = timeLimit;
+    timer = setInterval(() => {
+      remaining = Math.max(0, (deadline - performance.now()) / 1000);
+      if (remaining <= 0) {
+        clearInterval(timer);
+        game.timeout();
+      }
+    }, 100);
+  });
+  onDestroy(() => clearInterval(timer));
 
   $effect(() => {
     if (game.phase === 'finished' && !game.isMultiplayer && !savedHighscore) {
       savedHighscore = true;
-      highscoreRank = addHighscore(game.mode.id, {
+      highscoreRank = addHighscore(game.key, {
         name: game.players[0].name,
         score: game.totals()[0].score,
         date: new Date().toISOString(),
@@ -67,6 +97,9 @@
   <div class="map">
     <MapView
       bind:this={map}
+      view={game.region.view}
+      showBorders={game.difficulty.showBorders}
+      {highlight}
       interactive={game.phase === 'guess'}
       onplace={(p) => game.place(p)}
       {markers}
@@ -93,6 +126,11 @@
         {#if game.phase !== 'handover'}
           <div class="target">{target.name}</div>
           {#if target.hint}<div class="hint">{target.hint}</div>{/if}
+        {/if}
+        {#if remaining !== null}
+          <div class={['timer', { low: remaining < 5 }]}>
+            <div class="bar" style="width: {(remaining / (timeLimit ?? 1)) * 100}%"></div>
+          </div>
         {/if}
       </div>
     {/if}
@@ -134,7 +172,10 @@
             <li style="--c: {game.players[i].color}">
               <span class="dot"></span>
               <span class="name">{game.players[i].name}</span>
-              <span class="km">{formatKm(g.distanceKm)}</span>
+              <span class="km">
+                {#if !g.point}Zeit abgelaufen{:else if target.area && g.distanceKm === 0}Getroffen!{:else}{formatKm(g.distanceKm)}{/if}
+                {#if g.bonus}<span class="bonus">+{g.bonus} {target.bonusArea?.label}</span>{/if}
+              </span>
               <span class="pts">+{g.score}</span>
               {#if game.isMultiplayer}<span class="wins">{totals[i].wins} 🏆</span>{/if}
             </li>
@@ -148,6 +189,7 @@
   {:else if game.phase === 'finished'}
     <div class="overlay">
       <div class="card">
+        <p class="center small">{game.title} · {game.difficulty.title}</p>
         <h2 class="center">
           {#if game.isMultiplayer}
             {overall === null ? 'Unentschieden!' : `${game.players[overall].name} gewinnt!`}
@@ -157,7 +199,7 @@
         </h2>
         {#if !game.isMultiplayer}
           <p class="center small">
-            von {(MAX_ROUND_SCORE * game.rounds.length).toLocaleString('de-AT')} möglichen
+            von {maxScore.toLocaleString('de-AT')} möglichen
             {#if highscoreRank}· Platz {highscoreRank} in deinen Highscores{/if}
           </p>
         {:else}
@@ -178,7 +220,7 @@
               <div class="rline">
                 <span class="rname">{r.target.name}</span>
                 {#each r.guesses as g, i (i)}
-                  {#if g}<span class="rkm" style="color: {game.players[i].color}">{formatKm(g.distanceKm)}</span>{/if}
+                  {#if g}<span class="rkm" style="color: {game.players[i].color}">{g.point ? formatKm(g.distanceKm) : '–'}</span>{/if}
                 {/each}
               </div>
             </li>
@@ -244,6 +286,27 @@
   }
   .hint {
     color: var(--muted);
+  }
+  .timer {
+    margin-top: 0.45rem;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .timer .bar {
+    height: 100%;
+    background: var(--ok);
+    transition: width 0.1s linear;
+  }
+  .timer.low .bar {
+    background: var(--accent);
+  }
+  .bonus {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ok);
+    font-weight: 700;
   }
   .icon {
     width: 44px;

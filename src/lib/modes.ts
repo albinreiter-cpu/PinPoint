@@ -1,54 +1,222 @@
 import capitals from '../data/capitals.json';
-import type { GameMode, Target } from './types';
+import countries from '../data/countries.json';
+import states from '../data/states.json';
+import usCapitals from '../data/us-capitals.json';
+import type { Category, Difficulty, DifficultyId, Region, RegionId, Target } from './types';
 
-export interface CapitalRecord {
+interface CountryRecord {
   id: string;
   name: string;
+  continent: string;
+  pop: number;
+  lat: number;
+  lon: number;
+}
+interface CapitalRecord extends CountryRecord {
   country: string;
   countryId: string;
-  continent: string;
+}
+interface StateRecord {
+  id: string;
+  name: string;
+  rank: number;
+  lat: number;
+  lon: number;
+}
+interface UsCapitalRecord {
+  id: string;
+  name: string;
+  state: string;
+  stateId: string;
   lat: number;
   lon: number;
 }
 
+const COUNTRIES = countries as CountryRecord[];
 const CAPITALS = capitals as CapitalRecord[];
+const STATES = states as StateRecord[];
+const US_CAPITALS = usCapitals as UsCapitalRecord[];
 
-function capitalTargets(filter: (c: CapitalRecord) => boolean = () => true): Target[] {
-  return CAPITALS.filter(filter).map((c) => ({
+export const REGIONS: Region[] = [
+  { id: 'world', title: 'Welt', areaLabel: 'Länder', decayKm: 1500, view: { layer: 'countries', projection: 'naturalEarth' } },
+  {
+    id: 'europe',
+    title: 'Europa',
+    areaLabel: 'Länder',
+    decayKm: 400,
+    view: { layer: 'countries', projection: 'naturalEarth', rotate: -15, bounds: [[-25, 34], [45, 71]] },
+  },
+  {
+    id: 'africa',
+    title: 'Afrika',
+    areaLabel: 'Länder',
+    decayKm: 700,
+    view: { layer: 'countries', projection: 'naturalEarth', rotate: -20, bounds: [[-26, -36], [58, 38]] },
+  },
+  {
+    id: 'asia',
+    title: 'Asien',
+    areaLabel: 'Länder',
+    decayKm: 900,
+    view: { layer: 'countries', projection: 'naturalEarth', rotate: -90, bounds: [[25, -11], [150, 56]] },
+  },
+  {
+    id: 'oceania',
+    title: 'Australien & Ozeanien',
+    areaLabel: 'Länder',
+    decayKm: 900,
+    view: { layer: 'countries', projection: 'naturalEarth', rotate: -165, bounds: [[110, -48], [-168, 12]] },
+  },
+  { id: 'usa', title: 'USA', areaLabel: 'Bundesstaaten', decayKm: 350, view: { layer: 'states', projection: 'albersUsa' } },
+];
+
+export const CATEGORIES: { id: Category; title: (r: Region) => string }[] = [
+  { id: 'capitals', title: () => 'Hauptstädte' },
+  { id: 'areas', title: (r) => r.areaLabel },
+  { id: 'mixed', title: () => 'Gemischt' },
+];
+
+export const DIFFICULTIES: Difficulty[] = [
+  {
+    id: 'easy',
+    title: 'Leicht',
+    description: 'Nur bekannte Ziele, Grenzen sichtbar, ohne Zeitlimit',
+    poolShare: 0.4,
+    showBorders: true,
+    timeLimit: null,
+  },
+  {
+    id: 'medium',
+    title: 'Mittel',
+    description: 'Alle Ziele, Grenzen sichtbar, ohne Zeitlimit',
+    poolShare: 1,
+    showBorders: true,
+    timeLimit: null,
+  },
+  {
+    id: 'hard',
+    title: 'Schwer',
+    description: 'Alle Ziele, keine Grenzen, 15 Sekunden pro Zug',
+    poolShare: 1,
+    showBorders: false,
+    timeLimit: 15,
+  },
+];
+
+/** „Leicht“ enthält mindestens so viele Ziele (sofern vorhanden). */
+const MIN_POOL = 15;
+
+const CONTINENT: Partial<Record<RegionId, string>> = {
+  europe: 'Europe',
+  africa: 'Africa',
+  asia: 'Asia',
+  oceania: 'Oceania',
+};
+
+const continentHint: Record<string, string> = {
+  Europe: 'Land in Europa',
+  Africa: 'Land in Afrika',
+  Asia: 'Land in Asien',
+  Oceania: 'Land in Ozeanien',
+  'North America': 'Land in Nord- und Mittelamerika',
+  'South America': 'Land in Südamerika',
+};
+
+function rankBy<T>(list: T[], value: (t: T) => number): Map<T, number> {
+  const sorted = [...list].sort((a, b) => value(b) - value(a));
+  return new Map(sorted.map((t, i) => [t, i + 1]));
+}
+
+function areaTargets(region: Region): Target[] {
+  if (region.id === 'usa') {
+    return STATES.map((s) => ({
+      id: `state-${s.id}`,
+      name: s.name,
+      hint: 'US-Bundesstaat',
+      lat: s.lat,
+      lon: s.lon,
+      area: { layer: 'states', id: s.id },
+      rank: s.rank,
+    }));
+  }
+  const continent = CONTINENT[region.id];
+  const list = COUNTRIES.filter((c) => !continent || c.continent === continent);
+  const ranks = rankBy(list, (c) => c.pop);
+  return list.map((c) => ({
+    id: `country-${c.id}`,
+    name: c.name,
+    hint: continentHint[c.continent] ?? 'Land',
+    lat: c.lat,
+    lon: c.lon,
+    area: { layer: 'countries', id: c.id },
+    rank: ranks.get(c)!,
+  }));
+}
+
+function capitalTargets(region: Region): Target[] {
+  if (region.id === 'usa') {
+    const stateRank = new Map(STATES.map((s) => [s.id, s.rank]));
+    return US_CAPITALS.map((c) => ({
+      id: c.id,
+      name: c.name,
+      hint: `Hauptstadt von ${c.state}`,
+      lat: c.lat,
+      lon: c.lon,
+      bonusArea: { layer: 'states', id: c.stateId, label: 'Bundesstaat getroffen' },
+      rank: stateRank.get(c.stateId) ?? 99,
+    }));
+  }
+  const continent = CONTINENT[region.id];
+  const list = CAPITALS.filter((c) => !continent || c.continent === continent);
+  const ranks = rankBy(list, (c) => c.pop);
+  return list.map((c) => ({
     id: c.id,
     name: c.name,
     hint: `Hauptstadt von ${c.country}`,
     lat: c.lat,
     lon: c.lon,
+    bonusArea: { layer: 'countries', id: c.countryId, label: 'Land getroffen' },
+    rank: ranks.get(c)!,
   }));
 }
 
-/**
- * Alle Spielmodi. Neue Modi brauchen nur Ziele (targets) und eine Kartenansicht (view);
- * Gebiets-Ziele (Länder, Bundesstaaten) setzen areaId und werden mit 0 km gewertet,
- * wenn der Pin im Gebiet liegt.
- */
-export const MODES: GameMode[] = [
-  {
-    id: 'capitals-world',
-    title: 'Hauptstädte international',
-    description: `${CAPITALS.length} Hauptstädte der ganzen Welt`,
-    available: true,
-    view: 'world',
-    targets: () => capitalTargets(),
-  },
-  { id: 'countries-world', title: 'Länder international', description: 'Alle Länder der Welt', available: false, view: 'world', targets: () => [] },
-  { id: 'usa', title: 'USA: Bundesstaaten & Hauptstädte', description: '50 Bundesstaaten', available: false, view: 'world', targets: () => [] },
-  { id: 'europe', title: 'Europa', description: 'Länder & Hauptstädte', available: false, view: 'world', targets: () => [] },
-  { id: 'africa', title: 'Afrika', description: 'Länder & Hauptstädte', available: false, view: 'world', targets: () => [] },
-  { id: 'asia', title: 'Asien', description: 'Länder & Hauptstädte', available: false, view: 'world', targets: () => [] },
-  { id: 'oceania', title: 'Australien & Ozeanien', description: 'Länder & Hauptstädte', available: false, view: 'world', targets: () => [] },
-];
+export function getRegion(id: RegionId): Region {
+  const r = REGIONS.find((x) => x.id === id);
+  if (!r) throw new Error(`Unbekannte Region: ${id}`);
+  return r;
+}
 
-export function getMode(id: string): GameMode {
-  const mode = MODES.find((m) => m.id === id);
-  if (!mode) throw new Error(`Unbekannter Modus: ${id}`);
-  return mode;
+export function getDifficulty(id: DifficultyId): Difficulty {
+  const d = DIFFICULTIES.find((x) => x.id === id);
+  if (!d) throw new Error(`Unbekannte Schwierigkeit: ${id}`);
+  return d;
+}
+
+function limitPool(list: Target[], share: number): Target[] {
+  if (share >= 1) return list;
+  const n = Math.min(list.length, Math.max(MIN_POOL, Math.ceil(list.length * share)));
+  return [...list].sort((a, b) => a.rank - b.rank).slice(0, n);
+}
+
+/** Alle möglichen Ziele für eine Kombination aus Region, Kategorie und Schwierigkeit. */
+export function targetPool(regionId: RegionId, category: Category, difficultyId: DifficultyId): Target[] {
+  const region = getRegion(regionId);
+  const { poolShare } = getDifficulty(difficultyId);
+  if (category === 'areas') return limitPool(areaTargets(region), poolShare);
+  if (category === 'capitals') return limitPool(capitalTargets(region), poolShare);
+  return [...limitPool(areaTargets(region), poolShare), ...limitPool(capitalTargets(region), poolShare)];
+}
+
+/** Schlüssel für Highscores. Welt/Hauptstädte/Mittel behält den Schlüssel aus Version 1. */
+export function modeKey(regionId: RegionId, category: Category, difficultyId: DifficultyId): string {
+  if (regionId === 'world' && category === 'capitals' && difficultyId === 'medium') return 'capitals-world';
+  return `${regionId}-${category}-${difficultyId}`;
+}
+
+export function modeTitle(regionId: RegionId, category: Category): string {
+  const region = getRegion(regionId);
+  const cat = CATEGORIES.find((c) => c.id === category)!;
+  return `${region.title}: ${cat.title(region)}`;
 }
 
 /** Zieht n zufällige, verschiedene Ziele (Fisher-Yates). */

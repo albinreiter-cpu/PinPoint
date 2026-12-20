@@ -45,7 +45,12 @@ for (const f of countriesGeo.features) {
     name: COUNTRY_NAME_FIX[id] ?? p.NAME_DE ?? p.NAME,
     continent: CONTINENT_FIX[id] ?? continentOf(p.CONTINENT),
   };
-  countryInfo.set(id, info);
+  countryInfo.set(id, {
+    ...info,
+    pop: p.POP_EST,
+    lat: Math.round(p.LABEL_Y * 1e4) / 1e4,
+    lon: Math.round(p.LABEL_X * 1e4) / 1e4,
+  });
   f.properties = info;
 }
 const countries = countriesGeo.features;
@@ -81,10 +86,76 @@ for (const p of candidates) {
     country: country.name,
     countryId: country.id,
     continent: country.continent,
+    pop: country.pop,
     lat: Math.round(p.LATITUDE * 1e4) / 1e4,
     lon: Math.round(p.LONGITUDE * 1e4) / 1e4,
   });
 }
 capitals.sort((a, b) => a.country.localeCompare(b.country, 'de'));
 await writeFile('src/data/capitals.json', JSON.stringify(capitals, null, 1) + '\n');
+// Länder = alle Staaten mit Hauptstadt im Datensatz (international anerkannte Staaten + wenige Sonderfälle).
+const countryList = capitals
+  .map((c) => countryInfo.get(c.countryId))
+  .map(({ id, name, continent, pop, lat, lon }) => ({ id, name, continent, pop, lat, lon }));
+await writeFile('src/data/countries.json', JSON.stringify(countryList, null, 1) + '\n');
+
+// USA: Bundesstaaten (Geometrie) und deren Hauptstädte.
+// Reihenfolge nach Einwohnerzahl (US Census 2020) – bestimmt, was „bekannt“ (leicht) ist.
+const US_BY_POPULATION = [
+  'CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA', 'NC', 'MI', 'NJ', 'VA', 'WA', 'AZ', 'MA', 'TN', 'IN',
+  'MD', 'MO', 'WI', 'CO', 'MN', 'SC', 'AL', 'LA', 'KY', 'OR', 'OK', 'CT', 'UT', 'IA', 'NV', 'AR', 'MS',
+  'KS', 'NM', 'NE', 'ID', 'WV', 'HI', 'NH', 'ME', 'RI', 'MT', 'DE', 'SD', 'ND', 'AK', 'VT', 'WY',
+];
+const admin1 = await load('ne_50m_admin_1_states_provinces');
+const stateFeatures = admin1.features
+  .filter((f) => f.properties.adm0_a3 === 'USA')
+  .map((f) => {
+    const p = f.properties;
+    return {
+      ...f,
+      properties: { id: p.postal, name: p.name_de ?? p.name, en: p.name, lat: p.latitude, lon: p.longitude },
+    };
+  });
+const stateByEn = new Map(stateFeatures.map((f) => [f.properties.en, f.properties]));
+const states = stateFeatures
+  .filter((f) => f.properties.id !== 'DC')
+  .map(({ properties: { id, name, lat, lon } }) => ({
+    id,
+    name,
+    rank: US_BY_POPULATION.indexOf(id) + 1,
+    lat: Math.round(lat * 1e4) / 1e4,
+    lon: Math.round(lon * 1e4) / 1e4,
+  }));
+let usTopo = presimplify(
+  topology({
+    states: {
+      type: 'FeatureCollection',
+      features: stateFeatures.map((f) => ({ ...f, properties: { id: f.properties.id, name: f.properties.name } })),
+    },
+  }),
+);
+usTopo = simplify(usTopo, quantile(usTopo, 0.5));
+usTopo = { ...usTopo, arcs: usTopo.arcs.map((arc) => arc.map(([x, y]) => [x, y])) };
+usTopo = quantize(usTopo, 1e5);
+await writeFile('src/data/usa.json', JSON.stringify(usTopo));
+
+const usCapitals = [];
+for (const f of places.features) {
+  const p = f.properties;
+  if (p.ADM0_A3 !== 'USA' || p.FEATURECLA !== 'Admin-1 capital') continue;
+  const st = stateByEn.get(p.ADM1NAME);
+  if (!st || st.id === 'DC') continue;
+  usCapitals.push({
+    id: `uscap-${st.id}`,
+    name: p.NAME.replace(/\s+/g, ' '),
+    state: st.name,
+    stateId: st.id,
+    lat: Math.round(p.LATITUDE * 1e4) / 1e4,
+    lon: Math.round(p.LONGITUDE * 1e4) / 1e4,
+  });
+}
+await writeFile('src/data/states.json', JSON.stringify(states, null, 1) + '\n');
+await writeFile('src/data/us-capitals.json', JSON.stringify(usCapitals, null, 1) + '\n');
+if (states.some((s) => s.rank === 0) || usCapitals.length !== 50) throw new Error('USA-Daten unvollständig');
+
 console.log(`world.json: ${countries.length} Länder, capitals.json: ${capitals.length} Hauptstädte`);

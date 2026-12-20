@@ -1,3 +1,5 @@
+import type { Category, DifficultyId, RegionId } from './types';
+
 export interface HighscoreEntry {
   name: string;
   score: number;
@@ -50,6 +52,32 @@ export function loadPlayerNames(): string[] {
 export function savePlayerNames(names: string[]) {
   try {
     localStorage.setItem(NAMES_KEY, JSON.stringify(names));
+  } catch {
+    /* egal */
+  }
+}
+
+const SETTINGS_KEY = 'pinpoint.settings.v1';
+
+export interface Settings {
+  region?: RegionId;
+  category?: Category;
+  difficulty?: DifficultyId;
+  players?: 1 | 2;
+  rounds?: number;
+}
+
+export function loadSettings(): Settings {
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as Settings;
+  } catch {
+    return {};
+  }
+}
+
+export function saveSettings(s: Settings) {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
   } catch {
     /* egal */
   }

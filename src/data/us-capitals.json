@@ -1,0 +1,402 @@
+[
+ {
+  "id": "uscap-VT",
+  "name": "Montpelier",
+  "state": "Vermont",
+  "stateId": "VT",
+  "lat": 44.26,
+  "lon": -72.5758
+ },
+ {
+  "id": "uscap-DE",
+  "name": "Dover",
+  "state": "Delaware",
+  "stateId": "DE",
+  "lat": 39.1581,
+  "lon": -75.5247
+ },
+ {
+  "id": "uscap-MD",
+  "name": "Annapolis",
+  "state": "Maryland",
+  "stateId": "MD",
+  "lat": 38.9783,
+  "lon": -76.4925
+ },
+ {
+  "id": "uscap-NV",
+  "name": "Carson City",
+  "state": "Nevada",
+  "stateId": "NV",
+  "lat": 39.1638,
+  "lon": -119.7664
+ },
+ {
+  "id": "uscap-AR",
+  "name": "Little Rock",
+  "state": "Arkansas",
+  "stateId": "AR",
+  "lat": 34.7361,
+  "lon": -92.3311
+ },
+ {
+  "id": "uscap-MO",
+  "name": "Jefferson City",
+  "state": "Missouri",
+  "stateId": "MO",
+  "lat": 38.5766,
+  "lon": -92.1733
+ },
+ {
+  "id": "uscap-CT",
+  "name": "Hartford",
+  "state": "Connecticut",
+  "stateId": "CT",
+  "lat": 41.772,
+  "lon": -72.6819
+ },
+ {
+  "id": "uscap-RI",
+  "name": "Providence",
+  "state": "Rhode Island",
+  "stateId": "RI",
+  "lat": 41.823,
+  "lon": -71.4169
+ },
+ {
+  "id": "uscap-IL",
+  "name": "Springfield",
+  "state": "Illinois",
+  "stateId": "IL",
+  "lat": 39.82,
+  "lon": -89.65
+ },
+ {
+  "id": "uscap-KY",
+  "name": "Frankfort",
+  "state": "Kentucky",
+  "stateId": "KY",
+  "lat": 38.2008,
+  "lon": -84.8734
+ },
+ {
+  "id": "uscap-WI",
+  "name": "Madison",
+  "state": "Wisconsin",
+  "stateId": "WI",
+  "lat": 43.073,
+  "lon": -89.4011
+ },
+ {
+  "id": "uscap-NJ",
+  "name": "Trenton",
+  "state": "New Jersey",
+  "stateId": "NJ",
+  "lat": 40.217,
+  "lon": -74.7434
+ },
+ {
+  "id": "uscap-MI",
+  "name": "Lansing",
+  "state": "Michigan",
+  "stateId": "MI",
+  "lat": 42.7335,
+  "lon": -84.5467
+ },
+ {
+  "id": "uscap-NE",
+  "name": "Lincoln",
+  "state": "Nebraska",
+  "stateId": "NE",
+  "lat": 40.82,
+  "lon": -96.68
+ },
+ {
+  "id": "uscap-NH",
+  "name": "Concord",
+  "state": "New Hampshire",
+  "stateId": "NH",
+  "lat": 43.2081,
+  "lon": -71.538
+ },
+ {
+  "id": "uscap-OH",
+  "name": "Columbus",
+  "state": "Ohio",
+  "stateId": "OH",
+  "lat": 39.9819,
+  "lon": -82.992
+ },
+ {
+  "id": "uscap-NY",
+  "name": "Albany",
+  "state": "New York",
+  "stateId": "NY",
+  "lat": 42.67,
+  "lon": -73.8199
+ },
+ {
+  "id": "uscap-PA",
+  "name": "Harrisburg",
+  "state": "Pennsylvania",
+  "stateId": "PA",
+  "lat": 40.2736,
+  "lon": -76.8847
+ },
+ {
+  "id": "uscap-MN",
+  "name": "St. Paul",
+  "state": "Minnesota",
+  "stateId": "MN",
+  "lat": 44.944,
+  "lon": -93.085
+ },
+ {
+  "id": "uscap-WA",
+  "name": "Olympia",
+  "state": "Washington",
+  "stateId": "WA",
+  "lat": 47.038,
+  "lon": -122.8994
+ },
+ {
+  "id": "uscap-OR",
+  "name": "Salem",
+  "state": "Oregon",
+  "stateId": "OR",
+  "lat": 44.9281,
+  "lon": -123.0239
+ },
+ {
+  "id": "uscap-KS",
+  "name": "Topeka",
+  "state": "Kansas",
+  "stateId": "KS",
+  "lat": 39.05,
+  "lon": -95.67
+ },
+ {
+  "id": "uscap-LA",
+  "name": "Baton Rouge",
+  "state": "Louisiana",
+  "stateId": "LA",
+  "lat": 30.4579,
+  "lon": -91.1402
+ },
+ {
+  "id": "uscap-TX",
+  "name": "Austin",
+  "state": "Texas",
+  "stateId": "TX",
+  "lat": 30.2689,
+  "lon": -97.7447
+ },
+ {
+  "id": "uscap-AL",
+  "name": "Montgomery",
+  "state": "Alabama",
+  "stateId": "AL",
+  "lat": 32.3616,
+  "lon": -86.2792
+ },
+ {
+  "id": "uscap-FL",
+  "name": "Tallahassee",
+  "state": "Florida",
+  "stateId": "FL",
+  "lat": 30.45,
+  "lon": -84.28
+ },
+ {
+  "id": "uscap-SC",
+  "name": "Columbia",
+  "state": "South Carolina",
+  "stateId": "SC",
+  "lat": 34.04,
+  "lon": -80.9
+ },
+ {
+  "id": "uscap-IN",
+  "name": "Indianapolis",
+  "state": "Indiana",
+  "stateId": "IN",
+  "lat": 39.7519,
+  "lon": -86.172
+ },
+ {
+  "id": "uscap-VA",
+  "name": "Richmond",
+  "state": "Virginia",
+  "stateId": "VA",
+  "lat": 37.552,
+  "lon": -77.4519
+ },
+ {
+  "id": "uscap-WV",
+  "name": "Charleston",
+  "state": "West Virginia",
+  "stateId": "WV",
+  "lat": 38.3497,
+  "lon": -81.6327
+ },
+ {
+  "id": "uscap-ME",
+  "name": "Augusta",
+  "state": "Maine",
+  "stateId": "ME",
+  "lat": 44.3106,
+  "lon": -69.78
+ },
+ {
+  "id": "uscap-MT",
+  "name": "Helena",
+  "state": "Montana",
+  "stateId": "MT",
+  "lat": 46.5927,
+  "lon": -112.0353
+ },
+ {
+  "id": "uscap-ND",
+  "name": "Bismarck",
+  "state": "North Dakota",
+  "stateId": "ND",
+  "lat": 46.8083,
+  "lon": -100.7833
+ },
+ {
+  "id": "uscap-ID",
+  "name": "Boise",
+  "state": "Idaho",
+  "stateId": "ID",
+  "lat": 43.6086,
+  "lon": -116.2275
+ },
+ {
+  "id": "uscap-CA",
+  "name": "Sacramento",
+  "state": "Kalifornien",
+  "stateId": "CA",
+  "lat": 38.577,
+  "lon": -121.472
+ },
+ {
+  "id": "uscap-NM",
+  "name": "Santa Fe",
+  "state": "New Mexico",
+  "stateId": "NM",
+  "lat": 35.6869,
+  "lon": -105.9372
+ },
+ {
+  "id": "uscap-UT",
+  "name": "Salt Lake City",
+  "state": "Utah",
+  "stateId": "UT",
+  "lat": 40.777,
+  "lon": -111.932
+ },
+ {
+  "id": "uscap-WY",
+  "name": "Cheyenne",
+  "state": "Wyoming",
+  "stateId": "WY",
+  "lat": 41.14,
+  "lon": -104.8197
+ },
+ {
+  "id": "uscap-IA",
+  "name": "Des Moines",
+  "state": "Iowa",
+  "stateId": "IA",
+  "lat": 41.58,
+  "lon": -93.62
+ },
+ {
+  "id": "uscap-OK",
+  "name": "Oklahoma City",
+  "state": "Oklahoma",
+  "stateId": "OK",
+  "lat": 35.472,
+  "lon": -97.5206
+ },
+ {
+  "id": "uscap-SD",
+  "name": "Pierre",
+  "state": "South Dakota",
+  "stateId": "SD",
+  "lat": 44.3683,
+  "lon": -100.3506
+ },
+ {
+  "id": "uscap-MS",
+  "name": "Jackson",
+  "state": "Mississippi",
+  "stateId": "MS",
+  "lat": 32.2988,
+  "lon": -90.185
+ },
+ {
+  "id": "uscap-NC",
+  "name": "Raleigh",
+  "state": "North Carolina",
+  "stateId": "NC",
+  "lat": 35.8188,
+  "lon": -78.6447
+ },
+ {
+  "id": "uscap-TN",
+  "name": "Nashville",
+  "state": "Tennessee",
+  "stateId": "TN",
+  "lat": 36.1719,
+  "lon": -86.7819
+ },
+ {
+  "id": "uscap-AK",
+  "name": "Juneau",
+  "state": "Alaska",
+  "stateId": "AK",
+  "lat": 58.3141,
+  "lon": -134.42
+ },
+ {
+  "id": "uscap-HI",
+  "name": "Honolulu",
+  "state": "Hawaii",
+  "stateId": "HI",
+  "lat": 21.3088,
+  "lon": -157.8599
+ },
+ {
+  "id": "uscap-AZ",
+  "name": "Phoenix",
+  "state": "Arizona",
+  "stateId": "AZ",
+  "lat": 33.5419,
+  "lon": -112.0719
+ },
+ {
+  "id": "uscap-MA",
+  "name": "Boston",
+  "state": "Massachusetts",
+  "stateId": "MA",
+  "lat": 42.3319,
+  "lon": -71.072
+ },
+ {
+  "id": "uscap-CO",
+  "name": "Denver",
+  "state": "Colorado",
+  "stateId": "CO",
+  "lat": 39.7411,
+  "lon": -104.986
+ },
+ {
+  "id": "uscap-GA",
+  "name": "Atlanta",
+  "state": "Georgia",
+  "stateId": "GA",
+  "lat": 33.832,
+  "lon": -84.4019
+ }
+]

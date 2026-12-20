@@ -1,17 +1,26 @@
 <script lang="ts">
-  import { MODES } from '../lib/modes';
+  import { CATEGORIES, DIFFICULTIES, getRegion, modeKey, REGIONS, targetPool } from '../lib/modes';
   import { PLAYER_COLORS, type GameConfig } from '../lib/game.svelte';
-  import { getHighscores, loadPlayerNames, savePlayerNames } from '../lib/storage';
+  import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
+  import type { Category, DifficultyId, RegionId } from '../lib/types';
 
   let { onstart }: { onstart: (c: GameConfig) => void } = $props();
 
   const saved = loadPlayerNames();
-  let modeId = $state(MODES.find((m) => m.available)!.id);
-  let playerCount = $state<1 | 2>(1);
+  const settings = loadSettings();
+  let region = $state<RegionId>(REGIONS.some((r) => r.id === settings.region) ? settings.region! : 'world');
+  let category = $state<Category>(CATEGORIES.some((c) => c.id === settings.category) ? settings.category! : 'capitals');
+  let difficulty = $state<DifficultyId>(
+    DIFFICULTIES.some((d) => d.id === settings.difficulty) ? settings.difficulty! : 'medium',
+  );
+  let playerCount = $state<1 | 2>(settings.players ?? 1);
+  let rounds = $state(settings.rounds ?? 10);
   let names = $state([saved[0] ?? 'Spieler 1', saved[1] ?? 'Spieler 2']);
-  let rounds = $state(10);
 
-  const highscores = $derived(getHighscores(modeId).slice(0, 5));
+  const regionObj = $derived(getRegion(region));
+  const poolSize = $derived(targetPool(region, category, difficulty).length);
+  const difficultyObj = $derived(DIFFICULTIES.find((d) => d.id === difficulty)!);
+  const highscores = $derived(getHighscores(modeKey(region, category, difficulty)).slice(0, 5));
 
   function go() {
     const players = names.slice(0, playerCount).map((n, i) => ({
@@ -19,7 +28,8 @@
       color: PLAYER_COLORS[i],
     }));
     savePlayerNames(names);
-    onstart({ modeId, players, rounds });
+    saveSettings({ region, category, difficulty, players: playerCount, rounds });
+    onstart({ region, category, difficulty, players, rounds });
   }
 </script>
 
@@ -33,20 +43,31 @@
   </header>
 
   <section>
-    <h2>Spielmodus</h2>
-    <div class="modes">
-      {#each MODES.filter((m) => m.available) as m (m.id)}
-        <button class={['mode', { selected: modeId === m.id }]} onclick={() => (modeId = m.id)}>
-          <strong>{m.title}</strong>
-          <span>{m.description}</span>
-        </button>
+    <h2>Region</h2>
+    <div class="chips">
+      {#each REGIONS as r (r.id)}
+        <button class={{ selected: region === r.id }} onclick={() => (region = r.id)}>{r.title}</button>
       {/each}
     </div>
-    <p class="soon">
-      Bald: {MODES.filter((m) => !m.available)
-        .map((m) => m.title)
-        .join(' · ')}
-    </p>
+  </section>
+
+  <section>
+    <h2>Was wird gesucht?</h2>
+    <div class="seg">
+      {#each CATEGORIES as c (c.id)}
+        <button class={{ selected: category === c.id }} onclick={() => (category = c.id)}>{c.title(regionObj)}</button>
+      {/each}
+    </div>
+  </section>
+
+  <section>
+    <h2>Schwierigkeit</h2>
+    <div class="seg">
+      {#each DIFFICULTIES as d (d.id)}
+        <button class={{ selected: difficulty === d.id }} onclick={() => (difficulty = d.id)}>{d.title}</button>
+      {/each}
+    </div>
+    <p class="note">{difficultyObj.description} · {poolSize} Ziele</p>
   </section>
 
   <section>
@@ -76,16 +97,18 @@
 
   <button class="primary start" onclick={go}>Spiel starten</button>
 
-  {#if highscores.length}
-    <section>
-      <h2>Highscores (Einzelspieler)</h2>
+  <section>
+    <h2>Highscores · {regionObj.title}, {CATEGORIES.find((c) => c.id === category)!.title(regionObj)}, {difficultyObj.title}</h2>
+    {#if highscores.length}
       <ol class="scores">
         {#each highscores as h, i (i)}
           <li><span>{h.name}</span><span>{h.score.toLocaleString('de-AT')}</span></li>
         {/each}
       </ol>
-    </section>
-  {/if}
+    {:else}
+      <p class="note">Noch keine Einträge. Highscores zählen im Einzelspieler-Modus.</p>
+    {/if}
+  </section>
 </main>
 
 <style>
@@ -97,7 +120,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.3rem;
+    gap: 1.2rem;
   }
   header {
     display: flex;
@@ -114,32 +137,20 @@
     color: var(--muted);
   }
   h2 {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--muted);
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.55rem;
   }
-  .modes {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .mode {
-    text-align: left;
+  .chips {
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .chips button {
+    padding: 0.6rem 0.9rem;
     border: 2px solid transparent;
-  }
-  .mode span {
-    font-weight: 400;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .soon {
-    margin: 0.5rem 0 0;
-    font-size: 0.85rem;
-    color: var(--muted);
   }
   .selected {
     border-color: var(--accent) !important;
@@ -147,11 +158,17 @@
   }
   .seg {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
   .seg button {
     flex: 1;
     border: 2px solid transparent;
+    padding: 0.75rem 0.5rem;
+  }
+  .note {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
   .names {
     display: grid;

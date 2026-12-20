@@ -10,13 +10,21 @@ Geographie-Spiel für 1–2 Spieler: Setz deinen Pin auf der Karte – wer nähe
 
 ## Spielmodi
 
-| Modus | Status |
-| --- | --- |
-| Hauptstädte international | ✅ |
-| Länder international (Pin im Land = 0 km) | geplant |
-| USA: Bundesstaaten & Hauptstädte | geplant |
-| Europa, Afrika, Asien, Australien & Ozeanien | geplant |
-| Online-Duell mit Raumcode | geplant |
+Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, USA**. Gesucht werden jeweils
+**Hauptstädte**, **Länder** (in den USA: **Bundesstaaten**) oder beides **gemischt**.
+
+- Länder und Bundesstaaten: Pin im Gebiet = 0 km und volle Punkte, sonst zählt die Distanz zur Grenze.
+- Hauptstädte: Distanz zur Stadt, plus **200 Bonuspunkte**, wenn der Pin im richtigen Land bzw. Bundesstaat liegt.
+
+| Schwierigkeit | Ziele | Grenzen | Zeit |
+| --- | --- | --- | --- |
+| Leicht | nur die bekanntesten (nach Einwohnern) | sichtbar | ohne Limit |
+| Mittel | alle | sichtbar | ohne Limit |
+| Schwer | alle | nur Küsten | 15 Sekunden pro Zug |
+
+Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal gespeichert.
+
+Geplant: Online-Duell mit Raumcode.
 
 ## Entwicklung
 
@@ -31,7 +39,7 @@ npm run data     # Kartendaten neu aus Natural Earth erzeugen
 
 Technik: Vite, Svelte 5, TypeScript, D3-geo, vite-plugin-pwa. Karten- und Städtedaten stammen von [Natural Earth](https://www.naturalearthdata.com/) (Public Domain) und liegen gebündelt in `src/data/`.
 
-Neue Spielmodi werden in `src/lib/modes.ts` eingetragen: ein Modus liefert eine Liste von Zielen (`targets`). Gebiets-Ziele setzen `areaId` und werden mit 0 km gewertet, wenn der Pin im Gebiet liegt.
+Regionen, Kategorien und Schwierigkeiten stehen in `src/lib/modes.ts`. Ziele sind Punkte (Städte) oder Gebiete (`area`); Städte können über `bonusArea` Bonuspunkte für das richtige Land vergeben.
 
 ## Deployment
 
