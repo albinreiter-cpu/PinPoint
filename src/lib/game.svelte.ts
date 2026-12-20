@@ -1,8 +1,9 @@
+import { geoContains } from 'd3-geo';
+import { areaById } from './areas';
 import { distanceToAreaKm, haversineKm } from './geo';
-import { getMode, pickTargets } from './modes';
-import { scoreForDistance } from './scoring';
-import type { GameMode, Guess, LatLon, Player, Round, Target } from './types';
-import { countryById } from './world';
+import { getDifficulty, getRegion, modeKey, modeTitle, pickTargets, targetPool } from './modes';
+import { AREA_BONUS, scoreForDistance, TIMEOUT_KM } from './scoring';
+import type { Category, Difficulty, DifficultyId, Guess, LatLon, Player, Region, RegionId, Round, Target } from './types';
 
 /**
  * guess:    aktueller Spieler setzt seinen Pin
@@ -13,18 +14,26 @@ import { countryById } from './world';
 export type Phase = 'guess' | 'handover' | 'reveal' | 'finished';
 
 export interface GameConfig {
-  modeId: string;
+  region: RegionId;
+  category: Category;
+  difficulty: DifficultyId;
   players: Player[];
   rounds: number;
 }
 
 export const PLAYER_COLORS = ['#ff5a4e', '#3fa7ff'];
 
-export function measureGuess(point: LatLon, target: Target): Guess {
-  let distanceKm: number;
-  const area = target.areaId ? countryById(target.areaId) : undefined;
-  distanceKm = area ? distanceToAreaKm(point, area) : haversineKm(point, target);
-  return { point, distanceKm, score: scoreForDistance(distanceKm) };
+function inArea(point: LatLon, area: { layer: 'countries' | 'states'; id: string }): boolean {
+  const f = areaById(area.layer, area.id);
+  return !!f && geoContains(f, [point.lon, point.lat]);
+}
+
+export function measureGuess(point: LatLon | null, target: Target, decayKm = 1500): Guess {
+  if (!point) return { point: null, distanceKm: TIMEOUT_KM, score: 0, bonus: 0 };
+  const area = target.area ? areaById(target.area.layer, target.area.id) : undefined;
+  const distanceKm = area ? distanceToAreaKm(point, area) : haversineKm(point, target);
+  const bonus = target.bonusArea && inArea(point, target.bonusArea) ? AREA_BONUS : 0;
+  return { point, distanceKm, score: scoreForDistance(distanceKm, decayKm) + bonus, bonus };
 }
 
 /** Index des Rundensiegers, oder null bei Gleichstand bzw. Einzelspieler. */
@@ -37,8 +46,12 @@ export function roundWinner(round: Round): number | null {
 }
 
 export class Game {
-  readonly mode: GameMode;
+  readonly config: GameConfig;
+  readonly region: Region;
+  readonly difficulty: Difficulty;
   readonly players: Player[];
+  readonly key: string;
+  readonly title: string;
   rounds = $state<Round[]>([]);
   roundIndex = $state(0);
   playerIndex = $state(0);
@@ -47,9 +60,13 @@ export class Game {
   pending = $state<LatLon | null>(null);
 
   constructor(config: GameConfig, random: () => number = Math.random) {
-    this.mode = getMode(config.modeId);
+    this.config = config;
+    this.region = getRegion(config.region);
+    this.difficulty = getDifficulty(config.difficulty);
     this.players = config.players;
-    const targets = pickTargets(this.mode.targets(), config.rounds, random);
+    this.key = modeKey(config.region, config.category, config.difficulty);
+    this.title = modeTitle(config.region, config.category);
+    const targets = pickTargets(targetPool(config.region, config.category, config.difficulty), config.rounds, random);
     this.rounds = targets.map((target) => ({ target, guesses: config.players.map(() => null) }));
   }
 
@@ -69,7 +86,17 @@ export class Game {
 
   confirm() {
     if (this.phase !== 'guess' || !this.pending) return;
-    this.round.guesses[this.playerIndex] = measureGuess(this.pending, this.round.target);
+    this.commit(this.pending);
+  }
+
+  /** Zeit abgelaufen: ein bereits gesetzter Pin zählt, sonst 0 Punkte. */
+  timeout() {
+    if (this.phase !== 'guess') return;
+    this.commit(this.pending);
+  }
+
+  private commit(point: LatLon | null) {
+    this.round.guesses[this.playerIndex] = measureGuess(point, this.round.target, this.region.decayKm);
     this.pending = null;
     if (this.playerIndex < this.players.length - 1) {
       this.playerIndex += 1;

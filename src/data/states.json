@@ -1,0 +1,352 @@
+[
+ {
+  "id": "AK",
+  "name": "Alaska",
+  "rank": 48,
+  "lat": 65.3609,
+  "lon": -151.604
+ },
+ {
+  "id": "AL",
+  "name": "Alabama",
+  "rank": 24,
+  "lat": 32.8551,
+  "lon": -86.7184
+ },
+ {
+  "id": "AR",
+  "name": "Arkansas",
+  "rank": 33,
+  "lat": 34.7563,
+  "lon": -92.1428
+ },
+ {
+  "id": "AZ",
+  "name": "Arizona",
+  "rank": 14,
+  "lat": 34.3046,
+  "lon": -111.935
+ },
+ {
+  "id": "CA",
+  "name": "Kalifornien",
+  "rank": 1,
+  "lat": 36.7496,
+  "lon": -119.591
+ },
+ {
+  "id": "CO",
+  "name": "Colorado",
+  "rank": 21,
+  "lat": 38.9998,
+  "lon": -105.543
+ },
+ {
+  "id": "CT",
+  "name": "Connecticut",
+  "rank": 29,
+  "lat": 41.6486,
+  "lon": -72.7594
+ },
+ {
+  "id": "DE",
+  "name": "Delaware",
+  "rank": 45,
+  "lat": 38.8657,
+  "lon": -75.4112
+ },
+ {
+  "id": "FL",
+  "name": "Florida",
+  "rank": 3,
+  "lat": 28.1568,
+  "lon": -81.6228
+ },
+ {
+  "id": "GA",
+  "name": "Georgia",
+  "rank": 8,
+  "lat": 32.8547,
+  "lon": -83.4078
+ },
+ {
+  "id": "HI",
+  "name": "Hawaii",
+  "rank": 40,
+  "lat": 21.4919,
+  "lon": -157.999
+ },
+ {
+  "id": "IA",
+  "name": "Iowa",
+  "rank": 31,
+  "lat": 42.0423,
+  "lon": -93.3891
+ },
+ {
+  "id": "ID",
+  "name": "Idaho",
+  "rank": 38,
+  "lat": 43.7825,
+  "lon": -114.133
+ },
+ {
+  "id": "IL",
+  "name": "Illinois",
+  "rank": 6,
+  "lat": 39.946,
+  "lon": -89.1991
+ },
+ {
+  "id": "IN",
+  "name": "Indiana",
+  "rank": 17,
+  "lat": 39.8874,
+  "lon": -86.1396
+ },
+ {
+  "id": "KS",
+  "name": "Kansas",
+  "rank": 35,
+  "lat": 38.5,
+  "lon": -98.3309
+ },
+ {
+  "id": "KY",
+  "name": "Kentucky",
+  "rank": 26,
+  "lat": 37.3994,
+  "lon": -85.5729
+ },
+ {
+  "id": "LA",
+  "name": "Louisiana",
+  "rank": 25,
+  "lat": 30.5274,
+  "lon": -91.9991
+ },
+ {
+  "id": "MA",
+  "name": "Massachusetts",
+  "rank": 15,
+  "lat": 42.3739,
+  "lon": -71.9993
+ },
+ {
+  "id": "MD",
+  "name": "Maryland",
+  "rank": 18,
+  "lat": 39.3874,
+  "lon": -77.0454
+ },
+ {
+  "id": "ME",
+  "name": "Maine",
+  "rank": 42,
+  "lat": 45.148,
+  "lon": -69.1973
+ },
+ {
+  "id": "MI",
+  "name": "Michigan",
+  "rank": 10,
+  "lat": 43.4343,
+  "lon": -84.9479
+ },
+ {
+  "id": "MN",
+  "name": "Minnesota",
+  "rank": 22,
+  "lat": 46.0592,
+  "lon": -93.364
+ },
+ {
+  "id": "MO",
+  "name": "Missouri",
+  "rank": 19,
+  "lat": 38.5487,
+  "lon": -92.446
+ },
+ {
+  "id": "MS",
+  "name": "Mississippi",
+  "rank": 34,
+  "lat": 32.8657,
+  "lon": -89.7189
+ },
+ {
+  "id": "MT",
+  "name": "Montana",
+  "rank": 44,
+  "lat": 46.9965,
+  "lon": -110.044
+ },
+ {
+  "id": "NC",
+  "name": "North Carolina",
+  "rank": 9,
+  "lat": 35.6152,
+  "lon": -78.866
+ },
+ {
+  "id": "ND",
+  "name": "North Dakota",
+  "rank": 47,
+  "lat": 47.4675,
+  "lon": -100.302
+ },
+ {
+  "id": "NE",
+  "name": "Nebraska",
+  "rank": 37,
+  "lat": 41.5002,
+  "lon": -99.6855
+ },
+ {
+  "id": "NH",
+  "name": "New Hampshire",
+  "rank": 41,
+  "lat": 43.5993,
+  "lon": -71.6301
+ },
+ {
+  "id": "NJ",
+  "name": "New Jersey",
+  "rank": 11,
+  "lat": 40.0449,
+  "lon": -74.4653
+ },
+ {
+  "id": "NM",
+  "name": "New Mexico",
+  "rank": 36,
+  "lat": 34.5002,
+  "lon": -106.024
+ },
+ {
+  "id": "NV",
+  "name": "Nevada",
+  "rank": 32,
+  "lat": 39.4299,
+  "lon": -117.02
+ },
+ {
+  "id": "NY",
+  "name": "New York",
+  "rank": 4,
+  "lat": 43.1988,
+  "lon": -75.3242
+ },
+ {
+  "id": "OH",
+  "name": "Ohio",
+  "rank": 7,
+  "lat": 40.0924,
+  "lon": -82.6719
+ },
+ {
+  "id": "OK",
+  "name": "Oklahoma",
+  "rank": 28,
+  "lat": 35.452,
+  "lon": -97.1309
+ },
+ {
+  "id": "OR",
+  "name": "Oregon",
+  "rank": 27,
+  "lat": 43.8333,
+  "lon": -120.386
+ },
+ {
+  "id": "PA",
+  "name": "Pennsylvania",
+  "rank": 5,
+  "lat": 40.8601,
+  "lon": -77.6094
+ },
+ {
+  "id": "RI",
+  "name": "Rhode Island",
+  "rank": 43,
+  "lat": 41.6242,
+  "lon": -71.5082
+ },
+ {
+  "id": "SC",
+  "name": "South Carolina",
+  "rank": 23,
+  "lat": 33.8578,
+  "lon": -80.6471
+ },
+ {
+  "id": "SD",
+  "name": "South Dakota",
+  "rank": 46,
+  "lat": 44.4711,
+  "lon": -100.255
+ },
+ {
+  "id": "TN",
+  "name": "Tennessee",
+  "rank": 16,
+  "lat": 35.7514,
+  "lon": -86.3415
+ },
+ {
+  "id": "TX",
+  "name": "Texas",
+  "rank": 2,
+  "lat": 31.131,
+  "lon": -98.7607
+ },
+ {
+  "id": "UT",
+  "name": "Utah",
+  "rank": 30,
+  "lat": 39.5007,
+  "lon": -111.544
+ },
+ {
+  "id": "VA",
+  "name": "Virginia",
+  "rank": 12,
+  "lat": 37.7403,
+  "lon": -78.2431
+ },
+ {
+  "id": "VT",
+  "name": "Vermont",
+  "rank": 49,
+  "lat": 44.0886,
+  "lon": -72.7317
+ },
+ {
+  "id": "WA",
+  "name": "Washington",
+  "rank": 13,
+  "lat": 47.4865,
+  "lon": -120.361
+ },
+ {
+  "id": "WI",
+  "name": "Wisconsin",
+  "rank": 20,
+  "lat": 44.3709,
+  "lon": -89.5831
+ },
+ {
+  "id": "WV",
+  "name": "West Virginia",
+  "rank": 39,
+  "lat": 38.6422,
+  "lon": -80.7128
+ },
+ {
+  "id": "WY",
+  "name": "Wyoming",
+  "rank": 50,
+  "lat": 42.9999,
+  "lon": -107.552
+ }
+]

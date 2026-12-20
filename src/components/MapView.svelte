@@ -1,45 +1,96 @@
 <script lang="ts">
-  import { geoNaturalEarth1, geoPath, geoGraticule10 } from 'd3-geo';
+  import { geoAlbersUsa, geoNaturalEarth1, geoPath, geoGraticule10, type GeoProjection } from 'd3-geo';
   import { select } from 'd3-selection';
   import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
   import 'd3-transition';
   import { onMount } from 'svelte';
-  import { countries } from '../lib/world';
-  import type { LatLon } from '../lib/types';
+  import type { MultiPoint } from 'geojson';
+  import { getLayer } from '../lib/areas';
+  import type { AreaLayer, LatLon, MapView } from '../lib/types';
 
   export interface Marker {
     point: LatLon;
     color: string;
     label?: string;
-    kind: 'pin' | 'target';
+    kind: 'pin' | 'target' | 'label';
   }
 
   interface Props {
+    view: MapView;
+    showBorders?: boolean;
     /** Klick auf die Karte setzt einen Punkt (nur wenn interactive). */
     interactive?: boolean;
     onplace?: (p: LatLon) => void;
     markers?: Marker[];
     /** Linien vom Pin zum Ziel. */
     lines?: { from: LatLon; to: LatLon; color: string }[];
+    /** Hervorgehobenes Gebiet (Auflösung bei Ländern/Bundesstaaten). */
+    highlight?: { layer: AreaLayer; id: string } | null;
     /** Ändert sich der Schlüssel, zoomt die Karte auf alle Marker. */
     fitKey?: string | null;
-    /** Ändert sich der Schlüssel, wird auf die ganze Welt zurückgezoomt. */
+    /** Ändert sich der Schlüssel, wird auf die Ausgangsansicht zurückgezoomt. */
     resetKey?: string | null;
   }
 
-  let { interactive = false, onplace, markers = [], lines = [], fitKey = null, resetKey = null }: Props = $props();
+  let {
+    view,
+    showBorders = true,
+    interactive = false,
+    onplace,
+    markers = [],
+    lines = [],
+    highlight = null,
+    fitKey = null,
+    resetKey = null,
+  }: Props = $props();
 
   const WIDTH = 1000;
   const sphere = { type: 'Sphere' } as const;
-  const projection = geoNaturalEarth1().fitWidth(WIDTH, sphere);
-  const path = geoPath(projection);
-  const [[, y0], [, y1]] = path.bounds(sphere);
-  const HEIGHT = Math.ceil(y1 - y0);
-  projection.translate([projection.translate()[0], projection.translate()[1] - y0]);
 
-  const spherePath = path(sphere) ?? '';
-  const graticulePath = path(geoGraticule10()) ?? '';
-  const countryPaths = countries.features.map((f) => ({ id: f.properties.id, d: path(f) ?? '' }));
+  // Projektion einmal pro Karte aufbauen (Region ändert sich während eines Spiels nicht).
+  function setup(v: MapView) {
+    const layer = getLayer(v.layer);
+    let projection: GeoProjection;
+    let fitObject: Parameters<GeoProjection['fitWidth']>[1];
+    if (v.projection === 'albersUsa') {
+      projection = geoAlbersUsa() as unknown as GeoProjection;
+      fitObject = { type: 'FeatureCollection', features: layer.features };
+    } else {
+      projection = geoNaturalEarth1().rotate([v.rotate ?? 0, 0]);
+      if (v.bounds) {
+        const [[w, s], [e0, n]] = v.bounds;
+        const e = e0 < w ? e0 + 360 : e0;
+        const coordinates: [number, number][] = [];
+        for (let i = 0; i <= 12; i++)
+          for (let j = 0; j <= 12; j++) coordinates.push([w + ((e - w) * i) / 12, s + ((n - s) * j) / 12]);
+        fitObject = { type: 'MultiPoint', coordinates } satisfies MultiPoint;
+      } else {
+        fitObject = sphere;
+      }
+    }
+    projection.fitWidth(WIDTH, fitObject);
+    const path = geoPath(projection);
+    const [[, y0], [, y1]] = path.bounds(fitObject);
+    const height = Math.ceil(y1 - y0);
+    const [tx, ty] = projection.translate();
+    projection.translate([tx, ty - y0]);
+    const isWorld = v.projection === 'naturalEarth' && !v.bounds;
+    return {
+      projection,
+      path,
+      height,
+      isWorld,
+      spherePath: v.projection === 'naturalEarth' ? (path(sphere) ?? '') : '',
+      graticulePath: v.projection === 'naturalEarth' ? (path(geoGraticule10()) ?? '') : '',
+      areaPaths: layer.features.map((f) => ({ id: f.properties.id, d: path(f) ?? '' })),
+      borderPath: path(layer.borders) ?? '',
+      coastPath: path(layer.coast) ?? '',
+    };
+  }
+
+  // svelte-ignore state_referenced_locally
+  const map = setup(view);
+  const { projection, path, height: HEIGHT } = map;
 
   // Sichtfenster in Karten-Einheiten, passend zum Seitenverhältnis des Containers.
   let clientWidth = $state(0);
@@ -60,12 +111,25 @@
   let transform = $state<ZoomTransform>(zoomIdentity);
   let zoomBehavior: ZoomBehavior<SVGSVGElement, unknown>;
 
-  const project = (p: LatLon) => projection([p.lon, p.lat]) ?? [0, 0];
+  const project = (p: LatLon): [number, number] => projection([p.lon, p.lat]) ?? [NaN, NaN];
   const projectedMarkers = $derived(
-    markers.map((m) => {
-      const [x, y] = project(m.point);
-      return { m, x, y };
-    }),
+    markers
+      .map((m) => {
+        const [x, y] = project(m.point);
+        return { m, x, y };
+      })
+      .filter((p) => isFinite(p.x) && isFinite(p.y)),
+  );
+  const highlightPath = $derived.by(() => {
+    if (!highlight) return '';
+    const f = getLayer(highlight.layer).byId.get(highlight.id);
+    return f ? (path(f) ?? '') : '';
+  });
+  const linePaths = $derived(
+    lines.map((l) => ({
+      color: l.color,
+      d: path({ type: 'LineString', coordinates: [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]] }) ?? '',
+    })),
   );
 
   onMount(() => {
@@ -75,6 +139,24 @@
       .tapDistance(12)
       .on('zoom', (e) => (transform = e.transform));
     select(svg).call(zoomBehavior).on('dblclick.zoom', null);
+  });
+
+  // Zoom-Grenzen an das aktuelle Sichtfenster anpassen.
+  $effect(() => {
+    const { x, y, w, h } = vb;
+    if (!zoomBehavior) return;
+    const mx = map.isWorld ? 0 : WIDTH * 0.25;
+    const my = map.isWorld ? 0 : HEIGHT * 0.25;
+    zoomBehavior
+      .extent([
+        [x, y],
+        [x + w, y + h],
+      ])
+      .translateExtent([
+        [Math.min(-mx, x), Math.min(-my, y)],
+        [Math.max(WIDTH + mx, x + w), Math.max(HEIGHT + my, y + h)],
+      ]);
+    select(svg).call(zoomBehavior.translateBy, 0, 0);
   });
 
   function handleClick(e: MouseEvent) {
@@ -88,27 +170,39 @@
     const ll = projection.invert?.([local.x, local.y]);
     if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return;
     if (Math.abs(ll[0]) > 180 || Math.abs(ll[1]) > 90) return;
+    // Nur Punkte, die wirklich auf der Karte liegen (Rückprojektion muss passen).
+    const back = projection(ll);
+    if (!back || Math.hypot(back[0] - local.x, back[1] - local.y) > 1) return;
     onplace({ lon: ll[0], lat: ll[1] });
   }
 
-  function zoomTo(points: LatLon[]) {
-    if (!zoomBehavior || points.length === 0) return;
-    const xy = points.map(project);
+  function zoomTo() {
+    if (!zoomBehavior) return;
+    const xy = projectedMarkers.map((p) => [p.x, p.y]);
+    if (highlight) {
+      const f = getLayer(highlight.layer).byId.get(highlight.id);
+      if (f) {
+        const [[a, b], [c, d]] = path.bounds(f);
+        // Sehr große Gebiete (z. B. Russland) nicht zu stark gewichten
+        if (isFinite(a) && c - a < WIDTH * 0.6) xy.push([a, b], [c, d]);
+      }
+    }
+    if (xy.length === 0) return;
     const xs = xy.map((p) => p[0]);
     const ys = xy.map((p) => p[1]);
     const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     // Oben (Frage) und unten (Ergebnis) liegen Bedienelemente über der Karte.
-    const view = vb;
-    const top = view.h * 0.2;
-    const bottom = view.h * 0.32;
-    const side = view.w * 0.1;
+    const v = vb;
+    const top = v.h * 0.2;
+    const bottom = v.h * 0.32;
+    const side = v.w * 0.1;
     const w = Math.max(maxX - minX, 1);
     const h = Math.max(maxY - minY, 1);
-    const k = Math.max(1, Math.min(12, Math.min((view.w - side * 2) / w, (view.h - top - bottom) / h)));
+    const k = Math.max(1, Math.min(12, Math.min((v.w - side * 2) / w, (v.h - top - bottom) / h)));
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
-    const sx = view.x + view.w / 2;
-    const sy = view.y + top + (view.h - top - bottom) / 2;
+    const sx = v.x + v.w / 2;
+    const sy = v.y + top + (v.h - top - bottom) / 2;
     const t = zoomIdentity.translate(sx - k * cx, sy - k * cy).scale(k);
     select(svg).transition().duration(900).call(zoomBehavior.transform, t);
   }
@@ -121,74 +215,72 @@
     if (zoomBehavior) select(svg).transition().duration(250).call(zoomBehavior.scaleBy, factor);
   }
 
-  // Zoom-Grenzen an das aktuelle Sichtfenster anpassen.
   $effect(() => {
-    const { x, y, w, h } = vb;
-    if (!zoomBehavior) return;
-    zoomBehavior
-      .extent([
-        [x, y],
-        [x + w, y + h],
-      ])
-      .translateExtent([
-        [Math.min(0, x), Math.min(0, y)],
-        [Math.max(WIDTH, x + w), Math.max(HEIGHT, y + h)],
-      ]);
-    select(svg).call(zoomBehavior.translateBy, 0, 0);
-  });
-
-  $effect(() => {
-    if (fitKey) zoomTo(markers.map((m) => m.point));
+    if (fitKey) zoomTo();
   });
   $effect(() => {
     if (resetKey) resetZoom();
   });
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="wrap" bind:clientWidth bind:clientHeight>
-<svg
-  bind:this={svg}
-  viewBox="{vb.x} {vb.y} {vb.w} {vb.h}"
-  preserveAspectRatio="xMidYMid meet"
-  class={{ interactive }}
-  onclick={handleClick}
-  role="img"
-  aria-label="Weltkarte"
->
-  <g bind:this={layer} transform={transform.toString()}>
-    <path d={spherePath} class="ocean" />
-    <path d={graticulePath} class="graticule" />
-    {#each countryPaths as c (c.id)}
-      <path d={c.d} class="country" />
-    {/each}
-    <path d={spherePath} class="outline" />
-    {#each lines as l, i (i)}
-      <path d={path({ type: 'LineString', coordinates: [[l.from.lon, l.from.lat], [l.to.lon, l.to.lat]] })} class="line" stroke={l.color} />
-    {/each}
-    {#each projectedMarkers as { m, x, y }, i (i)}
-      <g transform="translate({x},{y}) scale({1 / transform.k})" class="marker">
-        {#if m.kind === 'target'}
-          <circle r="9" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2.5" />
-          <circle r="3" fill="#1b1b1b" />
-        {:else}
-          <path d="M0 0 C -4 -10 -12 -14 -12 -22 A 12 12 0 1 1 12 -22 C 12 -14 4 -10 0 0 Z" fill={m.color} stroke="#fff" stroke-width="2" />
-          <circle cy="-22" r="4.5" fill="#fff" />
-        {/if}
-        {#if m.label}
-          <text y={m.kind === 'target' ? 26 : 16} text-anchor="middle">{m.label}</text>
-        {/if}
-      </g>
-    {/each}
-  </g>
-</svg>
+  <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <svg
+    bind:this={svg}
+    viewBox="{vb.x} {vb.y} {vb.w} {vb.h}"
+    preserveAspectRatio="xMidYMid meet"
+    class={{ interactive }}
+    onclick={handleClick}
+    role="img"
+    aria-label="Karte"
+  >
+    <g bind:this={layer} transform={transform.toString()}>
+      {#if map.spherePath}
+        <path d={map.spherePath} class="ocean" />
+        <path d={map.graticulePath} class="graticule" />
+      {/if}
+      {#each map.areaPaths as a (a.id)}
+        <path d={a.d} class="area" />
+      {/each}
+      {#if highlightPath}
+        <path d={highlightPath} class="highlight" />
+      {/if}
+      {#if showBorders}
+        <path d={map.borderPath} class="borders" />
+      {/if}
+      <path d={map.coastPath} class="coast" />
+      {#each linePaths as l, i (i)}
+        <path d={l.d} class="line" stroke={l.color} />
+      {/each}
+      {#each projectedMarkers as { m, x, y }, i (i)}
+        <g transform="translate({x},{y}) scale({1 / transform.k})" class="marker">
+          {#if m.kind === 'target'}
+            <circle r="9" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2.5" />
+            <circle r="3" fill="#1b1b1b" />
+          {:else if m.kind === 'pin'}
+            <path
+              d="M0 0 C -4 -10 -12 -14 -12 -22 A 12 12 0 1 1 12 -22 C 12 -14 4 -10 0 0 Z"
+              fill={m.color}
+              stroke="#fff"
+              stroke-width="2"
+            />
+            <circle cy="-22" r="4.5" fill="#fff" />
+          {/if}
+          {#if m.label}
+            <text y={m.kind === 'target' ? 26 : m.kind === 'label' ? 5 : 16} text-anchor="middle">{m.label}</text>
+          {/if}
+        </g>
+      {/each}
+    </g>
+  </svg>
 </div>
 
 <style>
   .wrap {
     width: 100%;
     height: 100%;
+    background: var(--ocean);
   }
   svg {
     width: 100%;
@@ -211,18 +303,32 @@
     stroke-width: 0.6;
     vector-effect: non-scaling-stroke;
   }
-  .country {
+  .area {
     fill: var(--land);
+    /* gleiche Farbe als Kontur, damit zwischen Nachbargebieten keine Haarlinien entstehen */
+    stroke: var(--land);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .highlight {
+    fill: #ffd23f;
+    stroke: #1b1b1b;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .borders {
+    fill: none;
     stroke: var(--border);
     stroke-width: 0.6;
     vector-effect: non-scaling-stroke;
     stroke-linejoin: round;
   }
-  .outline {
+  .coast {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.25);
-    stroke-width: 1;
+    stroke: var(--border);
+    stroke-width: 0.8;
     vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
   }
   .line {
     fill: none;

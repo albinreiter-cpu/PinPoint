@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { distanceToAreaKm, haversineKm } from './geo';
-import { scoreForDistance } from './scoring';
+import { AREA_BONUS, scoreForDistance } from './scoring';
 import { Game, measureGuess } from './game.svelte';
-import { MODES, pickTargets } from './modes';
-import { countryById } from './world';
+import { CATEGORIES, DIFFICULTIES, pickTargets, REGIONS, targetPool } from './modes';
+import { areaById } from './areas';
+import type { Target } from './types';
 
 const VIENNA = { lat: 48.2082, lon: 16.3738 };
 const GRAZ = { lat: 47.0707, lon: 15.4395 };
+const BRATISLAVA = { lat: 48.1486, lon: 17.1077 };
 
 describe('geo', () => {
   it('berechnet Wien–Graz ungefähr richtig', () => {
@@ -14,7 +16,7 @@ describe('geo', () => {
     expect(haversineKm(VIENNA, GRAZ)).toBeLessThan(150);
   });
   it('gibt 0 km, wenn der Pin im Land liegt', () => {
-    const austria = countryById('AUT')!;
+    const austria = areaById('countries', 'AUT')!;
     expect(distanceToAreaKm(GRAZ, austria)).toBe(0);
     const munich = { lat: 48.137, lon: 11.575 };
     expect(distanceToAreaKm(munich, austria)).toBeGreaterThan(20);
@@ -28,29 +30,75 @@ describe('scoring', () => {
     expect(scoreForDistance(500)).toBeLessThan(1000);
     expect(scoreForDistance(5000)).toBeLessThan(scoreForDistance(500));
   });
+  it('ist in kleinen Regionen strenger', () => {
+    expect(scoreForDistance(300, 400)).toBeLessThan(scoreForDistance(300, 1500));
+  });
+});
+
+describe('Bonus', () => {
+  const wien = targetPool('world', 'capitals', 'medium').find((t) => t.name === 'Wien')!;
+  it('gibt Bonus, wenn der Pin im richtigen Land liegt', () => {
+    const g = measureGuess(GRAZ, wien);
+    expect(g.bonus).toBe(AREA_BONUS);
+    expect(g.score).toBe(scoreForDistance(g.distanceKm) + AREA_BONUS);
+  });
+  it('gibt keinen Bonus im Nachbarland, auch wenn es näher ist', () => {
+    const g = measureGuess(BRATISLAVA, wien);
+    expect(g.bonus).toBe(0);
+  });
+  it('gibt Bonus für den richtigen US-Bundesstaat', () => {
+    const sac = targetPool('usa', 'capitals', 'medium').find((t) => t.name === 'Sacramento')!;
+    const la = { lat: 34.05, lon: -118.24 };
+    expect(measureGuess(la, sac).bonus).toBe(AREA_BONUS);
+  });
+  it('wertet abgelaufene Zeit mit 0 Punkten', () => {
+    expect(measureGuess(null, wien).score).toBe(0);
+  });
 });
 
 describe('modes', () => {
-  it('hat Hauptstädte mit Koordinaten', () => {
-    const t = MODES[0].targets();
-    expect(t.length).toBeGreaterThan(180);
-    const wien = t.find((x) => x.name === 'Wien')!;
-    expect(haversineKm(wien, VIENNA)).toBeLessThan(10);
-    for (const x of t) {
-      expect(Math.abs(x.lat)).toBeLessThanOrEqual(90);
-      expect(Math.abs(x.lon)).toBeLessThanOrEqual(180);
-    }
+  it('liefert für jede Kombination Ziele mit gültigen Koordinaten und Gebieten', () => {
+    for (const r of REGIONS)
+      for (const c of CATEGORIES)
+        for (const d of DIFFICULTIES) {
+          const pool = targetPool(r.id, c.id, d.id);
+          expect(pool.length, `${r.id}/${c.id}/${d.id}`).toBeGreaterThanOrEqual(13);
+          expect(new Set(pool.map((t) => t.id)).size).toBe(pool.length);
+          for (const t of pool) {
+            expect(Math.abs(t.lat)).toBeLessThanOrEqual(90);
+            expect(Math.abs(t.lon)).toBeLessThanOrEqual(180);
+            if (t.area) expect(areaById(t.area.layer, t.area.id), t.name).toBeTruthy();
+            if (t.bonusArea) expect(areaById(t.bonusArea.layer, t.bonusArea.id), t.name).toBeTruthy();
+          }
+        }
+  });
+  it('hat bei Leicht nur bekannte Ziele', () => {
+    const easy = targetPool('europe', 'areas', 'easy').map((t) => t.name);
+    const all = targetPool('europe', 'areas', 'medium');
+    expect(easy.length).toBeLessThan(all.length);
+    expect(easy).toContain('Deutschland');
+    expect(easy).not.toContain('Liechtenstein');
+  });
+  it('hat 50 Bundesstaaten und 50 Hauptstädte', () => {
+    expect(targetPool('usa', 'areas', 'medium')).toHaveLength(50);
+    expect(targetPool('usa', 'capitals', 'medium')).toHaveLength(50);
   });
   it('zieht verschiedene Ziele', () => {
-    const picked = pickTargets(MODES[0].targets(), 10);
+    const picked = pickTargets(targetPool('world', 'capitals', 'medium'), 10);
     expect(new Set(picked.map((p) => p.id)).size).toBe(10);
+  });
+  it('liegt der Referenzpunkt eines Landes im Land', () => {
+    const t = targetPool('world', 'areas', 'medium').find((x) => x.name === 'Österreich')!;
+    expect(measureGuess({ lat: t.lat, lon: t.lon }, t).distanceKm).toBe(0);
   });
 });
 
 describe('Game', () => {
   it('spielt eine Hot-Seat-Runde durch', () => {
     const game = new Game({
-      modeId: 'capitals-world',
+      region: 'world',
+      category: 'capitals',
+      difficulty: 'medium',
       rounds: 2,
       players: [
         { name: 'A', color: 'red' },
@@ -62,8 +110,7 @@ describe('Game', () => {
     game.confirm();
     expect(game.phase).toBe('handover');
     game.ready();
-    game.place({ lat: target.lat + 10, lon: target.lon });
-    game.confirm();
+    game.timeout();
     expect(game.phase).toBe('reveal');
     expect(game.totals()[0].wins).toBe(1);
     game.next();
@@ -79,8 +126,18 @@ describe('Game', () => {
     expect(game.phase).toBe('finished');
     expect(game.winner()).toBe(0);
   });
-  it('misst einen perfekten Treffer mit voller Punktzahl', () => {
-    const g = measureGuess(VIENNA, { id: 'x', name: 'Wien', lat: VIENNA.lat, lon: VIENNA.lon });
-    expect(g.score).toBe(1000);
+  it('begrenzt die Runden auf die Anzahl der Ziele', () => {
+    const game = new Game({
+      region: 'oceania',
+      category: 'areas',
+      difficulty: 'easy',
+      rounds: 50,
+      players: [{ name: 'A', color: 'red' }],
+    });
+    expect(game.rounds.length).toBe(13);
+  });
+  it('wertet Gebiets-Ziele mit 0 km, wenn der Pin drin ist', () => {
+    const t: Target = { id: 'x', name: 'Österreich', lat: 47.5, lon: 14.5, rank: 1, area: { layer: 'countries', id: 'AUT' } };
+    expect(measureGuess(GRAZ, t).score).toBe(1000);
   });
 });

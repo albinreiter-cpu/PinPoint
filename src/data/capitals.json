@@ -5,6 +5,7 @@
   "country": "Afghanistan",
   "countryId": "AFG",
   "continent": "Asia",
+  "pop": 38041754,
   "lat": 34.5186,
   "lon": 69.1813
  },
@@ -14,6 +15,7 @@
   "country": "Ägypten",
   "countryId": "EGY",
   "continent": "Africa",
+  "pop": 100388073,
   "lat": 30.0519,
   "lon": 31.248
  },
@@ -23,6 +25,7 @@
   "country": "Albanien",
   "countryId": "ALB",
   "continent": "Europe",
+  "pop": 2854191,
   "lat": 41.3275,
   "lon": 19.8189
  },
@@ -32,6 +35,7 @@
   "country": "Algerien",
   "countryId": "DZA",
   "continent": "Africa",
+  "pop": 43053054,
   "lat": 36.765,
   "lon": 3.0486
  },
@@ -41,6 +45,7 @@
   "country": "Andorra",
   "countryId": "AND",
   "continent": "Europe",
+  "pop": 77142,
   "lat": 42.5,
   "lon": 1.5165
  },
@@ -50,6 +55,7 @@
   "country": "Angola",
   "countryId": "AGO",
   "continent": "Africa",
+  "pop": 31825295,
   "lat": -8.8363,
   "lon": 13.2325
  },
@@ -59,6 +65,7 @@
   "country": "Antigua und Barbuda",
   "countryId": "ATG",
   "continent": "North America",
+  "pop": 97118,
   "lat": 17.118,
   "lon": -61.85
  },
@@ -68,6 +75,7 @@
   "country": "Äquatorialguinea",
   "countryId": "GNQ",
   "continent": "Africa",
+  "pop": 1355986,
   "lat": 3.75,
   "lon": 8.7833
  },
@@ -77,6 +85,7 @@
   "country": "Argentinien",
   "countryId": "ARG",
   "continent": "South America",
+  "pop": 44938712,
   "lat": -34.6006,
   "lon": -58.3995
  },
@@ -86,6 +95,7 @@
   "country": "Armenien",
   "countryId": "ARM",
   "continent": "Asia",
+  "pop": 2957731,
   "lat": 40.1831,
   "lon": 44.5116
  },
@@ -95,6 +105,7 @@
   "country": "Aserbaidschan",
   "countryId": "AZE",
   "continent": "Asia",
+  "pop": 10023318,
   "lat": 40.3972,
   "lon": 49.8603
  },
@@ -104,6 +115,7 @@
   "country": "Äthiopien",
   "countryId": "ETH",
   "continent": "Africa",
+  "pop": 112078730,
   "lat": 9.0353,
   "lon": 38.6981
  },
@@ -113,6 +125,7 @@
   "country": "Australien",
   "countryId": "AUS",
   "continent": "Oceania",
+  "pop": 25364307,
   "lat": -35.283,
   "lon": 149.129
  },
@@ -122,6 +135,7 @@
   "country": "Bahamas",
   "countryId": "BHS",
   "continent": "North America",
+  "pop": 389482,
   "lat": 25.0834,
   "lon": -77.35
  },
@@ -131,6 +145,7 @@
   "country": "Bahrain",
   "countryId": "BHR",
   "continent": "Asia",
+  "pop": 1641172,
   "lat": 26.2361,
   "lon": 50.5831
  },
@@ -140,6 +155,7 @@
   "country": "Bangladesch",
   "countryId": "BGD",
   "continent": "Asia",
+  "pop": 163046161,
   "lat": 23.725,
   "lon": 90.4066
  },
@@ -149,6 +165,7 @@
   "country": "Barbados",
   "countryId": "BRB",
   "continent": "North America",
+  "pop": 287025,
   "lat": 13.102,
   "lon": -59.6165
  },
@@ -158,6 +175,7 @@
   "country": "Belarus",
   "countryId": "BLR",
   "continent": "Europe",
+  "pop": 9466856,
   "lat": 53.9019,
   "lon": 27.5647
  },
@@ -167,6 +185,7 @@
   "country": "Belgien",
   "countryId": "BEL",
   "continent": "Europe",
+  "pop": 11484055,
   "lat": 50.8353,
   "lon": 4.3314
  },
@@ -176,6 +195,7 @@
   "country": "Belize",
   "countryId": "BLZ",
   "continent": "North America",
+  "pop": 390353,
   "lat": 17.252,
   "lon": -88.7671
  },
@@ -185,6 +205,7 @@
   "country": "Benin",
   "countryId": "BEN",
   "continent": "Africa",
+  "pop": 11801151,
   "lat": 6.4833,
   "lon": 2.6166
  },
@@ -194,6 +215,7 @@
   "country": "Bhutan",
   "countryId": "BTN",
   "continent": "Asia",
+  "pop": 763092,
   "lat": 27.473,
   "lon": 89.639
  },
@@ -203,6 +225,7 @@
   "country": "Bolivien",
   "countryId": "BOL",
   "continent": "South America",
+  "pop": 11513100,
   "lat": -19.041,
   "lon": -65.2595
  },
@@ -212,6 +235,7 @@
   "country": "Bosnien und Herzegowina",
   "countryId": "BIH",
   "continent": "Europe",
+  "pop": 3301000,
   "lat": 43.85,
   "lon": 18.383
  },
@@ -221,6 +245,7 @@
   "country": "Botswana",
   "countryId": "BWA",
   "continent": "Africa",
+  "pop": 2303697,
   "lat": -24.6463,
   "lon": 25.9119
  },
@@ -230,6 +255,7 @@
   "country": "Brasilien",
   "countryId": "BRA",
   "continent": "South America",
+  "pop": 211049527,
   "lat": -15.7814,
   "lon": -47.918
  },
@@ -239,6 +265,7 @@
   "country": "Brunei",
   "countryId": "BRN",
   "continent": "Asia",
+  "pop": 433285,
   "lat": 4.8833,
   "lon": 114.9333
  },
@@ -248,6 +275,7 @@
   "country": "Bulgarien",
   "countryId": "BGR",
   "continent": "Europe",
+  "pop": 6975761,
   "lat": 42.6853,
   "lon": 23.3147
  },
@@ -257,6 +285,7 @@
   "country": "Burkina Faso",
   "countryId": "BFA",
   "continent": "Africa",
+  "pop": 20321378,
   "lat": 12.3723,
   "lon": -1.5267
  },
@@ -266,6 +295,7 @@
   "country": "Burundi",
   "countryId": "BDI",
   "continent": "Africa",
+  "pop": 11530580,
   "lat": -3.3761,
   "lon": 29.36
  },
@@ -275,6 +305,7 @@
   "country": "Chile",
   "countryId": "CHL",
   "continent": "South America",
+  "pop": 18952038,
   "lat": -33.4481,
   "lon": -70.669
  },
@@ -284,6 +315,7 @@
   "country": "China",
   "countryId": "CHN",
   "continent": "Asia",
+  "pop": 1397715000,
   "lat": 39.9308,
   "lon": 116.3863
  },
@@ -293,6 +325,7 @@
   "country": "Costa Rica",
   "countryId": "CRI",
   "continent": "North America",
+  "pop": 5047561,
   "lat": 9.937,
   "lon": -84.086
  },
@@ -302,6 +335,7 @@
   "country": "Dänemark",
   "countryId": "DNK",
   "continent": "Europe",
+  "pop": 5818553,
   "lat": 55.6805,
   "lon": 12.5615
  },
@@ -311,6 +345,7 @@
   "country": "Demokratische Republik Kongo",
   "countryId": "COD",
   "continent": "Africa",
+  "pop": 86790567,
   "lat": -4.3278,
   "lon": 15.313
  },
@@ -320,6 +355,7 @@
   "country": "Deutschland",
   "countryId": "DEU",
   "continent": "Europe",
+  "pop": 83132799,
   "lat": 52.5238,
   "lon": 13.3996
  },
@@ -329,6 +365,7 @@
   "country": "Dominica",
   "countryId": "DMA",
   "continent": "North America",
+  "pop": 71808,
   "lat": 15.301,
   "lon": -61.387
  },
@@ -338,6 +375,7 @@
   "country": "Dominikanische Republik",
   "countryId": "DOM",
   "continent": "North America",
+  "pop": 10738958,
   "lat": 18.472,
   "lon": -69.902
  },
@@ -347,6 +385,7 @@
   "country": "Dschibuti",
   "countryId": "DJI",
   "continent": "Africa",
+  "pop": 973560,
   "lat": 11.595,
   "lon": 43.148
  },
@@ -356,6 +395,7 @@
   "country": "Ecuador",
   "countryId": "ECU",
   "continent": "South America",
+  "pop": 17373662,
   "lat": -0.213,
   "lon": -78.502
  },
@@ -365,6 +405,7 @@
   "country": "El Salvador",
   "countryId": "SLV",
   "continent": "North America",
+  "pop": 6453553,
   "lat": 13.7119,
   "lon": -89.205
  },
@@ -374,6 +415,7 @@
   "country": "Elfenbeinküste",
   "countryId": "CIV",
   "continent": "Africa",
+  "pop": 25716544,
   "lat": 6.8184,
   "lon": -5.2755
  },
@@ -383,6 +425,7 @@
   "country": "Eritrea",
   "countryId": "ERI",
   "continent": "Africa",
+  "pop": 6081196,
   "lat": 15.3333,
   "lon": 38.9333
  },
@@ -392,6 +435,7 @@
   "country": "Estland",
   "countryId": "EST",
   "continent": "Europe",
+  "pop": 1326590,
   "lat": 59.4339,
   "lon": 24.728
  },
@@ -401,6 +445,7 @@
   "country": "Eswatini",
   "countryId": "SWZ",
   "continent": "Africa",
+  "pop": 1148130,
   "lat": -26.3167,
   "lon": 31.1333
  },
@@ -410,6 +455,7 @@
   "country": "Fidschi",
   "countryId": "FJI",
   "continent": "Oceania",
+  "pop": 889953,
   "lat": -18.133,
   "lon": 178.4417
  },
@@ -419,6 +465,7 @@
   "country": "Finnland",
   "countryId": "FIN",
   "continent": "Europe",
+  "pop": 5520314,
   "lat": 60.1775,
   "lon": 24.9322
  },
@@ -428,6 +475,7 @@
   "country": "Föderierte Staaten von Mikronesien",
   "countryId": "FSM",
   "continent": "Oceania",
+  "pop": 113815,
   "lat": 6.9166,
   "lon": 158.15
  },
@@ -437,6 +485,7 @@
   "country": "Frankreich",
   "countryId": "FRA",
   "continent": "Europe",
+  "pop": 67059887,
   "lat": 48.8686,
   "lon": 2.3314
  },
@@ -446,6 +495,7 @@
   "country": "Gabun",
   "countryId": "GAB",
   "continent": "Africa",
+  "pop": 2172579,
   "lat": 0.3854,
   "lon": 9.458
  },
@@ -455,6 +505,7 @@
   "country": "Gambia",
   "countryId": "GMB",
   "continent": "Africa",
+  "pop": 2347706,
   "lat": 13.4539,
   "lon": -16.5917
  },
@@ -464,6 +515,7 @@
   "country": "Georgien",
   "countryId": "GEO",
   "continent": "Asia",
+  "pop": 3720382,
   "lat": 41.727,
   "lon": 44.7888
  },
@@ -473,6 +525,7 @@
   "country": "Ghana",
   "countryId": "GHA",
   "continent": "Africa",
+  "pop": 30417856,
   "lat": 5.552,
   "lon": -0.2187
  },
@@ -482,6 +535,7 @@
   "country": "Grenada",
   "countryId": "GRD",
   "continent": "North America",
+  "pop": 112003,
   "lat": 12.0526,
   "lon": -61.7416
  },
@@ -491,6 +545,7 @@
   "country": "Griechenland",
   "countryId": "GRC",
   "continent": "Europe",
+  "pop": 10716322,
   "lat": 37.9853,
   "lon": 23.7314
  },
@@ -500,6 +555,7 @@
   "country": "Guatemala",
   "countryId": "GTM",
   "continent": "North America",
+  "pop": 16604026,
   "lat": 14.6231,
   "lon": -90.5289
  },
@@ -509,6 +565,7 @@
   "country": "Guinea",
   "countryId": "GIN",
   "continent": "Africa",
+  "pop": 12771246,
   "lat": 9.5335,
   "lon": -13.6822
  },
@@ -518,6 +575,7 @@
   "country": "Guinea-Bissau",
   "countryId": "GNB",
   "continent": "Africa",
+  "pop": 1920922,
   "lat": 11.865,
   "lon": -15.5984
  },
@@ -527,6 +585,7 @@
   "country": "Guyana",
   "countryId": "GUY",
   "continent": "South America",
+  "pop": 782766,
   "lat": 6.802,
   "lon": -58.167
  },
@@ -536,6 +595,7 @@
   "country": "Haiti",
   "countryId": "HTI",
   "continent": "North America",
+  "pop": 11263077,
   "lat": 18.543,
   "lon": -72.338
  },
@@ -545,6 +605,7 @@
   "country": "Honduras",
   "countryId": "HND",
   "continent": "North America",
+  "pop": 9746117,
   "lat": 14.104,
   "lon": -87.2195
  },
@@ -554,6 +615,7 @@
   "country": "Indien",
   "countryId": "IND",
   "continent": "Asia",
+  "pop": 1366417754,
   "lat": 28.6,
   "lon": 77.2
  },
@@ -563,6 +625,7 @@
   "country": "Indonesien",
   "countryId": "IDN",
   "continent": "Asia",
+  "pop": 270625568,
   "lat": -6.1725,
   "lon": 106.8275
  },
@@ -572,6 +635,7 @@
   "country": "Irak",
   "countryId": "IRQ",
   "continent": "Asia",
+  "pop": 39309783,
   "lat": 33.3406,
   "lon": 44.3919
  },
@@ -581,6 +645,7 @@
   "country": "Iran",
   "countryId": "IRN",
   "continent": "Asia",
+  "pop": 82913906,
   "lat": 35.6739,
   "lon": 51.4224
  },
@@ -590,6 +655,7 @@
   "country": "Irland",
   "countryId": "IRL",
   "continent": "Europe",
+  "pop": 4941444,
   "lat": 53.335,
   "lon": -6.2509
  },
@@ -599,6 +665,7 @@
   "country": "Island",
   "countryId": "ISL",
   "continent": "Europe",
+  "pop": 361313,
   "lat": 64.15,
   "lon": -21.95
  },
@@ -608,6 +675,7 @@
   "country": "Israel",
   "countryId": "ISR",
   "continent": "Asia",
+  "pop": 9053300,
   "lat": 31.7784,
   "lon": 35.2066
  },
@@ -617,6 +685,7 @@
   "country": "Italien",
   "countryId": "ITA",
   "continent": "Europe",
+  "pop": 60297396,
   "lat": 41.8979,
   "lon": 12.4813
  },
@@ -626,6 +695,7 @@
   "country": "Jamaika",
   "countryId": "JAM",
   "continent": "North America",
+  "pop": 2948279,
   "lat": 17.9771,
   "lon": -76.7674
  },
@@ -635,6 +705,7 @@
   "country": "Japan",
   "countryId": "JPN",
   "continent": "Asia",
+  "pop": 126264931,
   "lat": 35.687,
   "lon": 139.7495
  },
@@ -644,6 +715,7 @@
   "country": "Jemen",
   "countryId": "YEM",
   "continent": "Asia",
+  "pop": 29161922,
   "lat": 15.3567,
   "lon": 44.2046
  },
@@ -653,6 +725,7 @@
   "country": "Jordanien",
   "countryId": "JOR",
   "continent": "Asia",
+  "pop": 10101694,
   "lat": 31.952,
   "lon": 35.9314
  },
@@ -662,6 +735,7 @@
   "country": "Kambodscha",
   "countryId": "KHM",
   "continent": "Asia",
+  "pop": 16486542,
   "lat": 11.552,
   "lon": 104.9147
  },
@@ -671,6 +745,7 @@
   "country": "Kamerun",
   "countryId": "CMR",
   "continent": "Africa",
+  "pop": 25876380,
   "lat": 3.8686,
   "lon": 11.5147
  },
@@ -680,6 +755,7 @@
   "country": "Kanada",
   "countryId": "CAN",
   "continent": "North America",
+  "pop": 37589262,
   "lat": 45.4186,
   "lon": -75.702
  },
@@ -689,6 +765,7 @@
   "country": "Kap Verde",
   "countryId": "CPV",
   "continent": "Africa",
+  "pop": 549935,
   "lat": 14.9167,
   "lon": -23.5167
  },
@@ -698,6 +775,7 @@
   "country": "Kasachstan",
   "countryId": "KAZ",
   "continent": "Asia",
+  "pop": 18513930,
   "lat": 51.1811,
   "lon": 71.4278
  },
@@ -707,6 +785,7 @@
   "country": "Katar",
   "countryId": "QAT",
   "continent": "Asia",
+  "pop": 2832067,
   "lat": 25.2866,
   "lon": 51.533
  },
@@ -716,6 +795,7 @@
   "country": "Kenia",
   "countryId": "KEN",
   "continent": "Africa",
+  "pop": 52573973,
   "lat": -1.2814,
   "lon": 36.8147
  },
@@ -725,6 +805,7 @@
   "country": "Kirgisistan",
   "countryId": "KGZ",
   "continent": "Asia",
+  "pop": 6456900,
   "lat": 42.875,
   "lon": 74.5833
  },
@@ -734,6 +815,7 @@
   "country": "Kiribati",
   "countryId": "KIR",
   "continent": "Oceania",
+  "pop": 117606,
   "lat": 1.3382,
   "lon": 173.0176
  },
@@ -743,6 +825,7 @@
   "country": "Kolumbien",
   "countryId": "COL",
   "continent": "South America",
+  "pop": 50339443,
   "lat": 4.5984,
   "lon": -74.0853
  },
@@ -752,6 +835,7 @@
   "country": "Komoren",
   "countryId": "COM",
   "continent": "Africa",
+  "pop": 850886,
   "lat": -11.7042,
   "lon": 43.2402
  },
@@ -761,6 +845,7 @@
   "country": "Kosovo",
   "countryId": "KOS",
   "continent": "Europe",
+  "pop": 1794248,
   "lat": 42.6667,
   "lon": 21.166
  },
@@ -770,6 +855,7 @@
   "country": "Kroatien",
   "countryId": "HRV",
   "continent": "Europe",
+  "pop": 4067500,
   "lat": 45.8,
   "lon": 16
  },
@@ -779,6 +865,7 @@
   "country": "Kuba",
   "countryId": "CUB",
   "continent": "North America",
+  "pop": 11333483,
   "lat": 23.1339,
   "lon": -82.3661
  },
@@ -788,6 +875,7 @@
   "country": "Kuwait",
   "countryId": "KWT",
   "continent": "Asia",
+  "pop": 4207083,
   "lat": 29.3717,
   "lon": 47.9764
  },
@@ -797,6 +885,7 @@
   "country": "Laos",
   "countryId": "LAO",
   "continent": "Asia",
+  "pop": 7169455,
   "lat": 17.9667,
   "lon": 102.6
  },
@@ -806,6 +895,7 @@
   "country": "Lesotho",
   "countryId": "LSO",
   "continent": "Africa",
+  "pop": 2125268,
   "lat": -29.3167,
   "lon": 27.4833
  },
@@ -815,6 +905,7 @@
   "country": "Lettland",
   "countryId": "LVA",
   "continent": "Europe",
+  "pop": 1912789,
   "lat": 56.95,
   "lon": 24.1
  },
@@ -824,6 +915,7 @@
   "country": "Libanon",
   "countryId": "LBN",
   "continent": "Asia",
+  "pop": 6855713,
   "lat": 33.8739,
   "lon": 35.5078
  },
@@ -833,6 +925,7 @@
   "country": "Liberia",
   "countryId": "LBR",
   "continent": "Africa",
+  "pop": 4937374,
   "lat": 6.3146,
   "lon": -10.7997
  },
@@ -842,6 +935,7 @@
   "country": "Libyen",
   "countryId": "LBY",
   "continent": "Africa",
+  "pop": 6777452,
   "lat": 32.8925,
   "lon": 13.18
  },
@@ -851,6 +945,7 @@
   "country": "Liechtenstein",
   "countryId": "LIE",
   "continent": "Europe",
+  "pop": 38019,
   "lat": 47.1337,
   "lon": 9.5167
  },
@@ -860,6 +955,7 @@
   "country": "Litauen",
   "countryId": "LTU",
   "continent": "Europe",
+  "pop": 2786844,
   "lat": 54.6834,
   "lon": 25.3166
  },
@@ -869,6 +965,7 @@
   "country": "Luxemburg",
   "countryId": "LUX",
   "continent": "Europe",
+  "pop": 619896,
   "lat": 49.6117,
   "lon": 6.13
  },
@@ -878,6 +975,7 @@
   "country": "Madagaskar",
   "countryId": "MDG",
   "continent": "Africa",
+  "pop": 26969307,
   "lat": -18.9147,
   "lon": 47.5147
  },
@@ -887,6 +985,7 @@
   "country": "Malawi",
   "countryId": "MWI",
   "continent": "Africa",
+  "pop": 18628747,
   "lat": -13.9833,
   "lon": 33.7833
  },
@@ -896,6 +995,7 @@
   "country": "Malaysia",
   "countryId": "MYS",
   "continent": "Asia",
+  "pop": 31949777,
   "lat": 3.1686,
   "lon": 101.698
  },
@@ -905,6 +1005,7 @@
   "country": "Malediven",
   "countryId": "MDV",
   "continent": "Asia",
+  "pop": 530953,
   "lat": 4.1667,
   "lon": 73.4999
  },
@@ -914,6 +1015,7 @@
   "country": "Mali",
   "countryId": "MLI",
   "continent": "Africa",
+  "pop": 19658031,
   "lat": 12.652,
   "lon": -8.002
  },
@@ -923,6 +1025,7 @@
   "country": "Malta",
   "countryId": "MLT",
   "continent": "Europe",
+  "pop": 502653,
   "lat": 35.8997,
   "lon": 14.5147
  },
@@ -932,6 +1035,7 @@
   "country": "Marokko",
   "countryId": "MAR",
   "continent": "Africa",
+  "pop": 36471769,
   "lat": 34.0253,
   "lon": -6.8364
  },
@@ -941,6 +1045,7 @@
   "country": "Marshallinseln",
   "countryId": "MHL",
   "continent": "Oceania",
+  "pop": 58791,
   "lat": 7.103,
   "lon": 171.38
  },
@@ -950,6 +1055,7 @@
   "country": "Mauretanien",
   "countryId": "MRT",
   "continent": "Africa",
+  "pop": 4525696,
   "lat": 18.0864,
   "lon": -15.9753
  },
@@ -959,6 +1065,7 @@
   "country": "Mauritius",
   "countryId": "MUS",
   "continent": "Africa",
+  "pop": 1265711,
   "lat": -20.1666,
   "lon": 57.5
  },
@@ -968,6 +1075,7 @@
   "country": "Mexiko",
   "countryId": "MEX",
   "continent": "North America",
+  "pop": 127575529,
   "lat": 19.4444,
   "lon": -99.1329
  },
@@ -977,6 +1085,7 @@
   "country": "Monaco",
   "countryId": "MCO",
   "continent": "Europe",
+  "pop": 38964,
   "lat": 43.7396,
   "lon": 7.4069
  },
@@ -986,6 +1095,7 @@
   "country": "Mongolei",
   "countryId": "MNG",
   "continent": "Asia",
+  "pop": 3225167,
   "lat": 47.9186,
   "lon": 106.9147
  },
@@ -995,6 +1105,7 @@
   "country": "Montenegro",
   "countryId": "MNE",
   "continent": "Europe",
+  "pop": 622137,
   "lat": 42.466,
   "lon": 19.2663
  },
@@ -1004,6 +1115,7 @@
   "country": "Mosambik",
   "countryId": "MOZ",
   "continent": "Africa",
+  "pop": 30366036,
   "lat": -25.9533,
   "lon": 32.5872
  },
@@ -1013,6 +1125,7 @@
   "country": "Myanmar",
   "countryId": "MMR",
   "continent": "Asia",
+  "pop": 54045420,
   "lat": 19.7685,
   "lon": 96.1167
  },
@@ -1022,6 +1135,7 @@
   "country": "Namibia",
   "countryId": "NAM",
   "continent": "Africa",
+  "pop": 2494530,
   "lat": -22.57,
   "lon": 17.0835
  },
@@ -1031,6 +1145,7 @@
   "country": "Nepal",
   "countryId": "NPL",
   "continent": "Asia",
+  "pop": 28608710,
   "lat": 27.7186,
   "lon": 85.3147
  },
@@ -1040,6 +1155,7 @@
   "country": "Neuseeland",
   "countryId": "NZL",
   "continent": "Oceania",
+  "pop": 4917000,
   "lat": -41.3,
   "lon": 174.7833
  },
@@ -1049,6 +1165,7 @@
   "country": "Nicaragua",
   "countryId": "NIC",
   "continent": "North America",
+  "pop": 6545502,
   "lat": 12.155,
   "lon": -86.2704
  },
@@ -1058,6 +1175,7 @@
   "country": "Niederlande",
   "countryId": "NLD",
   "continent": "Europe",
+  "pop": 17332850,
   "lat": 52.3519,
   "lon": 4.9147
  },
@@ -1067,6 +1185,7 @@
   "country": "Niger",
   "countryId": "NER",
   "continent": "Africa",
+  "pop": 23310715,
   "lat": 13.5187,
   "lon": 2.1147
  },
@@ -1076,6 +1195,7 @@
   "country": "Nigeria",
   "countryId": "NGA",
   "continent": "Africa",
+  "pop": 200963599,
   "lat": 9.0853,
   "lon": 7.5314
  },
@@ -1085,6 +1205,7 @@
   "country": "Nordkorea",
   "countryId": "PRK",
   "continent": "Asia",
+  "pop": 25666161,
   "lat": 39.0214,
   "lon": 125.7527
  },
@@ -1094,6 +1215,7 @@
   "country": "Nordmazedonien",
   "countryId": "MKD",
   "continent": "Europe",
+  "pop": 2083459,
   "lat": 42,
   "lon": 21.4335
  },
@@ -1103,6 +1225,7 @@
   "country": "Norwegen",
   "countryId": "NOR",
   "continent": "Europe",
+  "pop": 5347896,
   "lat": 59.9186,
   "lon": 10.748
  },
@@ -1112,6 +1235,7 @@
   "country": "Oman",
   "countryId": "OMN",
   "continent": "Asia",
+  "pop": 4974986,
   "lat": 23.6133,
   "lon": 58.5933
  },
@@ -1121,6 +1245,7 @@
   "country": "Österreich",
   "countryId": "AUT",
   "continent": "Europe",
+  "pop": 8877067,
   "lat": 48.202,
   "lon": 16.3647
  },
@@ -1130,6 +1255,7 @@
   "country": "Osttimor",
   "countryId": "TLS",
   "continent": "Asia",
+  "pop": 1293119,
   "lat": -8.5594,
   "lon": 125.5795
  },
@@ -1139,6 +1265,7 @@
   "country": "Pakistan",
   "countryId": "PAK",
   "continent": "Asia",
+  "pop": 216565318,
   "lat": 33.7019,
   "lon": 73.1647
  },
@@ -1148,6 +1275,7 @@
   "country": "Palau",
   "countryId": "PLW",
   "continent": "Oceania",
+  "pop": 18008,
   "lat": 7.4874,
   "lon": 134.6265
  },
@@ -1157,6 +1285,7 @@
   "country": "Panama",
   "countryId": "PAN",
   "continent": "North America",
+  "pop": 4246439,
   "lat": 8.97,
   "lon": -79.535
  },
@@ -1166,6 +1295,7 @@
   "country": "Papua-Neuguinea",
   "countryId": "PNG",
   "continent": "Oceania",
+  "pop": 8776109,
   "lat": -9.4647,
   "lon": 147.1925
  },
@@ -1175,6 +1305,7 @@
   "country": "Paraguay",
   "countryId": "PRY",
   "continent": "South America",
+  "pop": 7044636,
   "lat": -25.2945,
   "lon": -57.6435
  },
@@ -1184,6 +1315,7 @@
   "country": "Peru",
   "countryId": "PER",
   "continent": "South America",
+  "pop": 32510453,
   "lat": -12.0461,
   "lon": -77.052
  },
@@ -1193,6 +1325,7 @@
   "country": "Philippinen",
   "countryId": "PHL",
   "continent": "Asia",
+  "pop": 108116615,
   "lat": 14.6061,
   "lon": 120.9803
  },
@@ -1202,6 +1335,7 @@
   "country": "Polen",
   "countryId": "POL",
   "continent": "Europe",
+  "pop": 37970874,
   "lat": 52.2519,
   "lon": 20.9981
  },
@@ -1211,6 +1345,7 @@
   "country": "Portugal",
   "countryId": "PRT",
   "continent": "Europe",
+  "pop": 10269417,
   "lat": 38.7247,
   "lon": -9.1468
  },
@@ -1220,6 +1355,7 @@
   "country": "Republik Kongo",
   "countryId": "COG",
   "continent": "Africa",
+  "pop": 5380508,
   "lat": -4.2572,
   "lon": 15.2827
  },
@@ -1229,6 +1365,7 @@
   "country": "Republik Moldau",
   "countryId": "MDA",
   "continent": "Europe",
+  "pop": 2657637,
   "lat": 47.005,
   "lon": 28.8577
  },
@@ -1238,6 +1375,7 @@
   "country": "Ruanda",
   "countryId": "RWA",
   "continent": "Africa",
+  "pop": 12626950,
   "lat": -1.9516,
   "lon": 30.0586
  },
@@ -1247,6 +1385,7 @@
   "country": "Rumänien",
   "countryId": "ROU",
   "continent": "Europe",
+  "pop": 19356544,
   "lat": 44.4353,
   "lon": 26.098
  },
@@ -1256,6 +1395,7 @@
   "country": "Russland",
   "countryId": "RUS",
   "continent": "Europe",
+  "pop": 144373535,
   "lat": 55.7541,
   "lon": 37.6136
  },
@@ -1265,6 +1405,7 @@
   "country": "Salomonen",
   "countryId": "SLB",
   "continent": "Oceania",
+  "pop": 669823,
   "lat": -9.438,
   "lon": 159.9498
  },
@@ -1274,6 +1415,7 @@
   "country": "Sambia",
   "countryId": "ZMB",
   "continent": "Africa",
+  "pop": 17861030,
   "lat": -15.4147,
   "lon": 28.2814
  },
@@ -1283,6 +1425,7 @@
   "country": "Samoa",
   "countryId": "WSM",
   "continent": "Oceania",
+  "pop": 197097,
   "lat": -13.8415,
   "lon": -171.7386
  },
@@ -1292,6 +1435,7 @@
   "country": "San Marino",
   "countryId": "SMR",
   "continent": "Europe",
+  "pop": 33860,
   "lat": 43.9361,
   "lon": 12.4418
  },
@@ -1301,6 +1445,7 @@
   "country": "São Tomé und Príncipe",
   "countryId": "STP",
   "continent": "Africa",
+  "pop": 215056,
   "lat": 0.3334,
   "lon": 6.7333
  },
@@ -1310,6 +1455,7 @@
   "country": "Saudi-Arabien",
   "countryId": "SAU",
   "continent": "Asia",
+  "pop": 34268528,
   "lat": 24.6428,
   "lon": 46.7708
  },
@@ -1319,6 +1465,7 @@
   "country": "Schweden",
   "countryId": "SWE",
   "continent": "Europe",
+  "pop": 10285453,
   "lat": 59.3527,
   "lon": 18.0954
  },
@@ -1328,6 +1475,7 @@
   "country": "Schweiz",
   "countryId": "CHE",
   "continent": "Europe",
+  "pop": 8574832,
   "lat": 46.9167,
   "lon": 7.467
  },
@@ -1337,6 +1485,7 @@
   "country": "Senegal",
   "countryId": "SEN",
   "continent": "Africa",
+  "pop": 16296364,
   "lat": 14.7178,
   "lon": -17.4751
  },
@@ -1346,6 +1495,7 @@
   "country": "Serbien",
   "countryId": "SRB",
   "continent": "Europe",
+  "pop": 6944975,
   "lat": 44.8206,
   "lon": 20.466
  },
@@ -1355,6 +1505,7 @@
   "country": "Seychellen",
   "countryId": "SYC",
   "continent": "Africa",
+  "pop": 97625,
   "lat": -4.6166,
   "lon": 55.45
  },
@@ -1364,6 +1515,7 @@
   "country": "Sierra Leone",
   "countryId": "SLE",
   "continent": "Africa",
+  "pop": 7813215,
   "lat": 8.472,
   "lon": -13.2362
  },
@@ -1373,6 +1525,7 @@
   "country": "Simbabwe",
   "countryId": "ZWE",
   "continent": "Africa",
+  "pop": 14645468,
   "lat": -17.8158,
   "lon": 31.0428
  },
@@ -1382,6 +1535,7 @@
   "country": "Singapur",
   "countryId": "SGP",
   "continent": "Asia",
+  "pop": 5703569,
   "lat": 1.295,
   "lon": 103.8539
  },
@@ -1391,6 +1545,7 @@
   "country": "Slowakei",
   "countryId": "SVK",
   "continent": "Europe",
+  "pop": 5454073,
   "lat": 48.15,
   "lon": 17.117
  },
@@ -1400,6 +1555,7 @@
   "country": "Slowenien",
   "countryId": "SVN",
   "continent": "Europe",
+  "pop": 2087946,
   "lat": 46.0553,
   "lon": 14.515
  },
@@ -1409,6 +1565,7 @@
   "country": "Somalia",
   "countryId": "SOM",
   "continent": "Africa",
+  "pop": 10192317.3,
   "lat": 2.0686,
   "lon": 45.3647
  },
@@ -1418,6 +1575,7 @@
   "country": "Spanien",
   "countryId": "ESP",
   "continent": "Europe",
+  "pop": 47076781,
   "lat": 40.402,
   "lon": -3.6853
  },
@@ -1427,6 +1585,7 @@
   "country": "Sri Lanka",
   "countryId": "LKA",
   "continent": "Asia",
+  "pop": 21803000,
   "lat": 6.9,
   "lon": 79.95
  },
@@ -1436,6 +1595,7 @@
   "country": "St. Kitts und Nevis",
   "countryId": "KNA",
   "continent": "North America",
+  "pop": 52834,
   "lat": 17.302,
   "lon": -62.717
  },
@@ -1445,6 +1605,7 @@
   "country": "St. Lucia",
   "countryId": "LCA",
   "continent": "North America",
+  "pop": 182790,
   "lat": 14.002,
   "lon": -61
  },
@@ -1454,6 +1615,7 @@
   "country": "St. Vincent und die Grenadinen",
   "countryId": "VCT",
   "continent": "North America",
+  "pop": 110589,
   "lat": 13.1483,
   "lon": -61.2121
  },
@@ -1463,6 +1625,7 @@
   "country": "Südafrika",
   "countryId": "ZAF",
   "continent": "Africa",
+  "pop": 58558270,
   "lat": -25.705,
   "lon": 28.2275
  },
@@ -1472,6 +1635,7 @@
   "country": "Sudan",
   "countryId": "SDN",
   "continent": "Africa",
+  "pop": 42813238,
   "lat": 15.59,
   "lon": 32.5322
  },
@@ -1481,6 +1645,7 @@
   "country": "Südkorea",
   "countryId": "KOR",
   "continent": "Asia",
+  "pop": 51709098,
   "lat": 37.5683,
   "lon": 126.9978
  },
@@ -1490,6 +1655,7 @@
   "country": "Südsudan",
   "countryId": "SDS",
   "continent": "Africa",
+  "pop": 11062113,
   "lat": 4.83,
   "lon": 31.58
  },
@@ -1499,6 +1665,7 @@
   "country": "Suriname",
   "countryId": "SUR",
   "continent": "South America",
+  "pop": 581363,
   "lat": 5.835,
   "lon": -55.167
  },
@@ -1508,6 +1675,7 @@
   "country": "Syrien",
   "countryId": "SYR",
   "continent": "Asia",
+  "pop": 17070135,
   "lat": 33.502,
   "lon": 36.2981
  },
@@ -1517,6 +1685,7 @@
   "country": "Tadschikistan",
   "countryId": "TJK",
   "continent": "Asia",
+  "pop": 9321018,
   "lat": 38.56,
   "lon": 68.7739
  },
@@ -1526,6 +1695,7 @@
   "country": "Taiwan",
   "countryId": "TWN",
   "continent": "Asia",
+  "pop": 23568378,
   "lat": 25.0358,
   "lon": 121.5683
  },
@@ -1535,6 +1705,7 @@
   "country": "Tansania",
   "countryId": "TZA",
   "continent": "Africa",
+  "pop": 58005463,
   "lat": -6.1833,
   "lon": 35.75
  },
@@ -1544,6 +1715,7 @@
   "country": "Thailand",
   "countryId": "THA",
   "continent": "Asia",
+  "pop": 69625582,
   "lat": 13.7519,
   "lon": 100.5147
  },
@@ -1553,6 +1725,7 @@
   "country": "Togo",
   "countryId": "TGO",
   "continent": "Africa",
+  "pop": 8082366,
   "lat": 6.1339,
   "lon": 1.2208
  },
@@ -1562,6 +1735,7 @@
   "country": "Tonga",
   "countryId": "TON",
   "continent": "Oceania",
+  "pop": 104494,
   "lat": -21.1385,
   "lon": -175.2206
  },
@@ -1571,6 +1745,7 @@
   "country": "Trinidad und Tobago",
   "countryId": "TTO",
   "continent": "North America",
+  "pop": 1394973,
   "lat": 10.652,
   "lon": -61.517
  },
@@ -1580,6 +1755,7 @@
   "country": "Tschad",
   "countryId": "TCD",
   "continent": "Africa",
+  "pop": 15946876,
   "lat": 12.115,
   "lon": 15.0472
  },
@@ -1589,6 +1765,7 @@
   "country": "Tschechien",
   "countryId": "CZE",
   "continent": "Europe",
+  "pop": 10669709,
   "lat": 50.0853,
   "lon": 14.464
  },
@@ -1598,6 +1775,7 @@
   "country": "Tunesien",
   "countryId": "TUN",
   "continent": "Africa",
+  "pop": 11694719,
   "lat": 36.8028,
   "lon": 10.1797
  },
@@ -1607,6 +1785,7 @@
   "country": "Türkei",
   "countryId": "TUR",
   "continent": "Asia",
+  "pop": 83429615,
   "lat": 39.9292,
   "lon": 32.8624
  },
@@ -1616,6 +1795,7 @@
   "country": "Turkmenistan",
   "countryId": "TKM",
   "continent": "Asia",
+  "pop": 5942089,
   "lat": 37.95,
   "lon": 58.3833
  },
@@ -1625,6 +1805,7 @@
   "country": "Tuvalu",
   "countryId": "TUV",
   "continent": "Oceania",
+  "pop": 11646,
   "lat": -8.5167,
   "lon": 179.2166
  },
@@ -1634,6 +1815,7 @@
   "country": "Uganda",
   "countryId": "UGA",
   "continent": "Africa",
+  "pop": 44269594,
   "lat": 0.3186,
   "lon": 32.5814
  },
@@ -1643,6 +1825,7 @@
   "country": "Ukraine",
   "countryId": "UKR",
   "continent": "Europe",
+  "pop": 44385155,
   "lat": 50.4353,
   "lon": 30.5147
  },
@@ -1652,6 +1835,7 @@
   "country": "Ungarn",
   "countryId": "HUN",
   "continent": "Europe",
+  "pop": 9769949,
   "lat": 47.502,
   "lon": 19.0814
  },
@@ -1661,6 +1845,7 @@
   "country": "Uruguay",
   "countryId": "URY",
   "continent": "South America",
+  "pop": 3461734,
   "lat": -34.8561,
   "lon": -56.173
  },
@@ -1670,6 +1855,7 @@
   "country": "Usbekistan",
   "countryId": "UZB",
   "continent": "Asia",
+  "pop": 33580650,
   "lat": 41.3136,
   "lon": 69.293
  },
@@ -1679,6 +1865,7 @@
   "country": "Vanuatu",
   "countryId": "VUT",
   "continent": "Oceania",
+  "pop": 299882,
   "lat": -17.7334,
   "lon": 168.3166
  },
@@ -1688,6 +1875,7 @@
   "country": "Vatikanstadt",
   "countryId": "VAT",
   "continent": "Europe",
+  "pop": 825,
   "lat": 41.9033,
   "lon": 12.4534
  },
@@ -1697,6 +1885,7 @@
   "country": "Venezuela",
   "countryId": "VEN",
   "continent": "South America",
+  "pop": 28515829,
   "lat": 10.5029,
   "lon": -66.919
  },
@@ -1706,6 +1895,7 @@
   "country": "Vereinigte Arabische Emirate",
   "countryId": "ARE",
   "continent": "Asia",
+  "pop": 9770529,
   "lat": 24.4667,
   "lon": 54.3666
  },
@@ -1715,6 +1905,7 @@
   "country": "Vereinigte Staaten",
   "countryId": "USA",
   "continent": "North America",
+  "pop": 328239523,
   "lat": 38.9015,
   "lon": -77.0114
  },
@@ -1724,6 +1915,7 @@
   "country": "Vereinigtes Königreich",
   "countryId": "GBR",
   "continent": "Europe",
+  "pop": 66834405,
   "lat": 51.5019,
   "lon": -0.1187
  },
@@ -1733,6 +1925,7 @@
   "country": "Vietnam",
   "countryId": "VNM",
   "continent": "Asia",
+  "pop": 96462106,
   "lat": 21.0353,
   "lon": 105.8481
  },
@@ -1742,6 +1935,7 @@
   "country": "Zentralafrikanische Republik",
   "countryId": "CAF",
   "continent": "Africa",
+  "pop": 4745185,
   "lat": 4.3666,
   "lon": 18.5583
  },
@@ -1751,6 +1945,7 @@
   "country": "Zypern",
   "countryId": "CYP",
   "continent": "Europe",
+  "pop": 1198575,
   "lat": 35.1667,
   "lon": 33.3666
  }
