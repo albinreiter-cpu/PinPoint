@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CATEGORIES, DIFFICULTIES, getRegion, modeKey, REGIONS, targetPool } from '../lib/modes';
+  import { categoriesFor, CATEGORIES, DIFFICULTIES, getRegion, modeKey, REGIONS, targetPool } from '../lib/modes';
   import { PLAYER_COLORS, type GameConfig } from '../lib/game.svelte';
   import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
   import type { Category, DifficultyId, RegionId } from '../lib/types';
@@ -8,8 +8,11 @@
 
   const saved = loadPlayerNames();
   const settings = loadSettings();
-  let region = $state<RegionId>(REGIONS.some((r) => r.id === settings.region) ? settings.region! : 'world');
-  let category = $state<Category>(CATEGORIES.some((c) => c.id === settings.category) ? settings.category! : 'capitals');
+  const initialRegion: RegionId = REGIONS.some((r) => r.id === settings.region) ? settings.region! : 'world';
+  let region = $state<RegionId>(initialRegion);
+  let category = $state<Category>(
+    settings.category && categoriesFor(initialRegion).some((c) => c.id === settings.category) ? settings.category : 'capitals',
+  );
   let difficulty = $state<DifficultyId>(
     DIFFICULTIES.some((d) => d.id === settings.difficulty) ? settings.difficulty! : 'medium',
   );
@@ -18,6 +21,12 @@
   let names = $state([saved[0] ?? 'Spieler 1', saved[1] ?? 'Spieler 2']);
 
   const regionObj = $derived(getRegion(region));
+  const categories = $derived(categoriesFor(region));
+
+  function selectRegion(id: RegionId) {
+    region = id;
+    if (!categoriesFor(id).some((c) => c.id === category)) category = 'capitals';
+  }
   const poolSize = $derived(targetPool(region, category, difficulty).length);
   const difficultyObj = $derived(DIFFICULTIES.find((d) => d.id === difficulty)!);
   const highscores = $derived(getHighscores(modeKey(region, category, difficulty)).slice(0, 5));
@@ -46,15 +55,15 @@
     <h2>Region</h2>
     <div class="chips">
       {#each REGIONS as r (r.id)}
-        <button class={{ selected: region === r.id }} onclick={() => (region = r.id)}>{r.title}</button>
+        <button class={{ selected: region === r.id }} onclick={() => selectRegion(r.id)}>{r.title}</button>
       {/each}
     </div>
   </section>
 
   <section>
     <h2>Was wird gesucht?</h2>
-    <div class="seg">
-      {#each CATEGORIES as c (c.id)}
+    <div class="chips">
+      {#each categories as c (c.id)}
         <button class={{ selected: category === c.id }} onclick={() => (category = c.id)}>{c.title(regionObj)}</button>
       {/each}
     </div>

@@ -30,6 +30,8 @@
     fitKey?: string | null;
     /** Ändert sich der Schlüssel, wird auf die Ausgangsansicht zurückgezoomt. */
     resetKey?: string | null;
+    /** Vorübergehender Mittelmeridian (nur Weltkarte), z. B. damit Pin und Ziel über die Datumsgrenze zusammen sichtbar sind. */
+    centerLon?: number | null;
   }
 
   let {
@@ -42,13 +44,14 @@
     highlight = null,
     fitKey = null,
     resetKey = null,
+    centerLon = null,
   }: Props = $props();
 
   const WIDTH = 1000;
   const sphere = { type: 'Sphere' } as const;
 
   // Projektion einmal pro Karte aufbauen (Region ändert sich während eines Spiels nicht).
-  function setup(v: MapView) {
+  function setup(v: MapView, center: number | null) {
     const layer = getLayer(v.layer);
     let projection: GeoProjection;
     let fitObject: Parameters<GeoProjection['fitWidth']>[1];
@@ -56,7 +59,8 @@
       projection = geoAlbersUsa() as unknown as GeoProjection;
       fitObject = { type: 'FeatureCollection', features: layer.features };
     } else {
-      projection = geoNaturalEarth1().rotate([v.rotate ?? 0, 0]);
+      const rotate = center !== null && !v.bounds ? -center : (v.rotate ?? 0);
+      projection = geoNaturalEarth1().rotate([rotate, 0]);
       if (v.bounds) {
         const [[w, s], [e0, n]] = v.bounds;
         const e = e0 < w ? e0 + 360 : e0;
@@ -88,9 +92,10 @@
     };
   }
 
-  // svelte-ignore state_referenced_locally
-  const map = setup(view);
-  const { projection, path, height: HEIGHT } = map;
+  const map = $derived(setup(view, centerLon));
+  const projection = $derived(map.projection);
+  const path = $derived(map.path);
+  const HEIGHT = $derived(map.height);
 
   // Sichtfenster in Karten-Einheiten, passend zum Seitenverhältnis des Containers.
   let clientWidth = $state(0);

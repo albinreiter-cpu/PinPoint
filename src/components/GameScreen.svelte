@@ -4,6 +4,7 @@
   import { roundWinner, type Game } from '../lib/game.svelte';
   import { formatKm, MAX_ROUND_SCORE, AREA_BONUS } from '../lib/scoring';
   import { addHighscore } from '../lib/storage';
+  import { recenterAcrossSeam } from '../lib/geo';
 
   let { game, onrestart, onquit }: { game: Game; onrestart: () => void; onquit: () => void } = $props();
 
@@ -37,6 +38,14 @@
         )
       : [],
   );
+
+  // Weltkarte: liegen Pins und Ziel auf beiden Seiten des Kartenrands, wird die Karte für die Auflösung gedreht.
+  const centerLon = $derived.by(() => {
+    const view = game.region.view;
+    if (game.phase !== 'reveal' || view.bounds || view.projection !== 'naturalEarth') return null;
+    const lons = [target.lon, ...game.round.guesses.flatMap((g) => (g?.point ? [g.point.lon] : []))];
+    return recenterAcrossSeam(lons, -(view.rotate ?? 0));
+  });
 
   const highlight = $derived(game.phase === 'reveal' ? (target.area ?? null) : null);
   const fitKey = $derived(game.phase === 'reveal' ? `reveal-${game.roundIndex}` : null);
@@ -100,6 +109,7 @@
       view={game.region.view}
       showBorders={game.difficulty.showBorders}
       {highlight}
+      {centerLon}
       interactive={game.phase === 'guess'}
       onplace={(p) => game.place(p)}
       {markers}

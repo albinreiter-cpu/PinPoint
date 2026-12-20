@@ -50,3 +50,32 @@ export function distanceToAreaKm(point: LatLon, area: Feature): number {
   }
   return min * EARTH_RADIUS_KM;
 }
+
+const norm = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180;
+
+/**
+ * Liegen die Punkte auf beiden Seiten der Kartennaht (dem Rand der Weltkarte),
+ * liefert die Funktion einen Mittelmeridian, bei dem alle Punkte zusammenhängend
+ * sichtbar sind; sonst null. centerLon = aktueller Mittelmeridian der Karte.
+ */
+export function recenterAcrossSeam(lons: number[], centerLon: number): number | null {
+  if (lons.length < 2) return null;
+  // Längen relativ zur Kartenmitte, sortiert im Bereich [-180, 180)
+  const rel = lons.map((l) => norm(l - centerLon)).sort((a, b) => a - b);
+  // Größte Lücke zwischen benachbarten Punkten (zirkulär) finden
+  let gapIdx = rel.length - 1;
+  let gap = rel[0] + 360 - rel[rel.length - 1];
+  for (let i = 0; i < rel.length - 1; i++) {
+    const g = rel[i + 1] - rel[i];
+    if (g > gap) {
+      gap = g;
+      gapIdx = i;
+    }
+  }
+  // Größte Lücke enthält die Naht (±180) → alles schon zusammenhängend
+  if (gapIdx === rel.length - 1) return null;
+  // Abgedeckter Bogen: von rel[gapIdx + 1] bis rel[gapIdx] (über die Naht)
+  const start = rel[gapIdx + 1];
+  const span = 360 - gap;
+  return norm(centerLon + start + span / 2);
+}

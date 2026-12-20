@@ -1,0 +1,2365 @@
+[
+ {
+  "id": "ski-0",
+  "type": "ski",
+  "name": "Kitzbühel",
+  "countryId": "AUT",
+  "lat": 47.4467,
+  "lon": 12.3918,
+  "tier": 1
+ },
+ {
+  "id": "ski-1",
+  "type": "ski",
+  "name": "St. Anton am Arlberg",
+  "countryId": "AUT",
+  "lat": 47.1297,
+  "lon": 10.2683,
+  "tier": 1
+ },
+ {
+  "id": "ski-2",
+  "type": "ski",
+  "name": "Ischgl",
+  "countryId": "AUT",
+  "lat": 46.9696,
+  "lon": 10.2925,
+  "tier": 1
+ },
+ {
+  "id": "ski-3",
+  "type": "ski",
+  "name": "Sölden",
+  "countryId": "AUT",
+  "lat": 46.9655,
+  "lon": 11.0076,
+  "tier": 1
+ },
+ {
+  "id": "ski-4",
+  "type": "ski",
+  "name": "Lech am Arlberg",
+  "countryId": "AUT",
+  "lat": 47.2083,
+  "lon": 10.1417,
+  "tier": 2
+ },
+ {
+  "id": "ski-5",
+  "type": "ski",
+  "name": "Saalbach-Hinterglemm",
+  "countryId": "AUT",
+  "lat": 47.3914,
+  "lon": 12.6364,
+  "tier": 1
+ },
+ {
+  "id": "ski-6",
+  "type": "ski",
+  "name": "Schladming",
+  "countryId": "AUT",
+  "lat": 47.3943,
+  "lon": 13.6869,
+  "tier": 1
+ },
+ {
+  "id": "ski-7",
+  "type": "ski",
+  "name": "Mayrhofen",
+  "countryId": "AUT",
+  "lat": 47.1667,
+  "lon": 11.8667,
+  "tier": 2
+ },
+ {
+  "id": "ski-8",
+  "type": "ski",
+  "name": "Obertauern",
+  "countryId": "AUT",
+  "lat": 47.25,
+  "lon": 13.5597,
+  "tier": 2
+ },
+ {
+  "id": "ski-9",
+  "type": "ski",
+  "name": "Bad Gastein",
+  "countryId": "AUT",
+  "lat": 47.1153,
+  "lon": 13.134,
+  "tier": 2
+ },
+ {
+  "id": "ski-10",
+  "type": "ski",
+  "name": "Kaprun",
+  "countryId": "AUT",
+  "lat": 47.2706,
+  "lon": 12.7592,
+  "tier": 2
+ },
+ {
+  "id": "ski-11",
+  "type": "ski",
+  "name": "Obergurgl",
+  "countryId": "AUT",
+  "lat": 46.8697,
+  "lon": 11.028,
+  "tier": 3
+ },
+ {
+  "id": "ski-12",
+  "type": "ski",
+  "name": "Serfaus",
+  "countryId": "AUT",
+  "lat": 47.0386,
+  "lon": 10.6058,
+  "tier": 3
+ },
+ {
+  "id": "ski-13",
+  "type": "ski",
+  "name": "Flachau",
+  "countryId": "AUT",
+  "lat": 47.3447,
+  "lon": 13.3917,
+  "tier": 3
+ },
+ {
+  "id": "ski-14",
+  "type": "ski",
+  "name": "Nassfeld",
+  "countryId": "AUT",
+  "lat": 46.5617,
+  "lon": 13.28,
+  "tier": 3
+ },
+ {
+  "id": "ski-15",
+  "type": "ski",
+  "name": "Hintertuxer Gletscher",
+  "countryId": "AUT",
+  "lat": 47.07,
+  "lon": 11.67,
+  "tier": 3
+ },
+ {
+  "id": "ski-16",
+  "type": "ski",
+  "name": "Kreischberg",
+  "countryId": "AUT",
+  "lat": 47.095,
+  "lon": 14.155,
+  "tier": 3
+ },
+ {
+  "id": "ski-17",
+  "type": "ski",
+  "name": "Semmering",
+  "countryId": "AUT",
+  "lat": 47.6339,
+  "lon": 15.83,
+  "tier": 3
+ },
+ {
+  "id": "ski-18",
+  "type": "ski",
+  "name": "Bad Kleinkirchheim",
+  "countryId": "AUT",
+  "lat": 46.8133,
+  "lon": 13.7975,
+  "tier": 3
+ },
+ {
+  "id": "ski-19",
+  "type": "ski",
+  "name": "Hochkar",
+  "countryId": "AUT",
+  "lat": 47.7167,
+  "lon": 14.9167,
+  "tier": 3
+ },
+ {
+  "id": "ski-20",
+  "type": "ski",
+  "name": "Turracher Höhe",
+  "countryId": "AUT",
+  "lat": 46.915,
+  "lon": 13.878,
+  "tier": 3
+ },
+ {
+  "id": "ski-21",
+  "type": "ski",
+  "name": "Schruns-Montafon",
+  "countryId": "AUT",
+  "lat": 47.08,
+  "lon": 9.9167,
+  "tier": 3
+ },
+ {
+  "id": "ski-22",
+  "type": "ski",
+  "name": "Damüls",
+  "countryId": "AUT",
+  "lat": 47.2833,
+  "lon": 9.8833,
+  "tier": 3
+ },
+ {
+  "id": "ski-23",
+  "type": "ski",
+  "name": "Stuhleck",
+  "countryId": "AUT",
+  "lat": 47.575,
+  "lon": 15.79,
+  "tier": 3
+ },
+ {
+  "id": "ski-24",
+  "type": "ski",
+  "name": "Zermatt",
+  "countryId": "CHE",
+  "lat": 46.0207,
+  "lon": 7.7491,
+  "tier": 1
+ },
+ {
+  "id": "ski-25",
+  "type": "ski",
+  "name": "Verbier",
+  "countryId": "CHE",
+  "lat": 46.0961,
+  "lon": 7.2283,
+  "tier": 2
+ },
+ {
+  "id": "ski-26",
+  "type": "ski",
+  "name": "St. Moritz",
+  "countryId": "CHE",
+  "lat": 46.4908,
+  "lon": 9.8355,
+  "tier": 1
+ },
+ {
+  "id": "ski-27",
+  "type": "ski",
+  "name": "Davos",
+  "countryId": "CHE",
+  "lat": 46.8027,
+  "lon": 9.836,
+  "tier": 1
+ },
+ {
+  "id": "ski-28",
+  "type": "ski",
+  "name": "Grindelwald",
+  "countryId": "CHE",
+  "lat": 46.6242,
+  "lon": 8.0414,
+  "tier": 2
+ },
+ {
+  "id": "ski-29",
+  "type": "ski",
+  "name": "Wengen",
+  "countryId": "CHE",
+  "lat": 46.6083,
+  "lon": 7.9225,
+  "tier": 3
+ },
+ {
+  "id": "ski-30",
+  "type": "ski",
+  "name": "Saas-Fee",
+  "countryId": "CHE",
+  "lat": 46.1083,
+  "lon": 7.9283,
+  "tier": 2
+ },
+ {
+  "id": "ski-31",
+  "type": "ski",
+  "name": "Laax",
+  "countryId": "CHE",
+  "lat": 46.8075,
+  "lon": 9.2581,
+  "tier": 3
+ },
+ {
+  "id": "ski-32",
+  "type": "ski",
+  "name": "Engelberg",
+  "countryId": "CHE",
+  "lat": 46.8197,
+  "lon": 8.4072,
+  "tier": 3
+ },
+ {
+  "id": "ski-33",
+  "type": "ski",
+  "name": "Andermatt",
+  "countryId": "CHE",
+  "lat": 46.6356,
+  "lon": 8.5936,
+  "tier": 3
+ },
+ {
+  "id": "ski-34",
+  "type": "ski",
+  "name": "Crans-Montana",
+  "countryId": "CHE",
+  "lat": 46.31,
+  "lon": 7.48,
+  "tier": 3
+ },
+ {
+  "id": "ski-35",
+  "type": "ski",
+  "name": "Arosa",
+  "countryId": "CHE",
+  "lat": 46.7783,
+  "lon": 9.6797,
+  "tier": 3
+ },
+ {
+  "id": "ski-36",
+  "type": "ski",
+  "name": "Chamonix",
+  "countryId": "FRA",
+  "lat": 45.9237,
+  "lon": 6.8694,
+  "tier": 1
+ },
+ {
+  "id": "ski-37",
+  "type": "ski",
+  "name": "Val d’Isère",
+  "countryId": "FRA",
+  "lat": 45.4481,
+  "lon": 6.9806,
+  "tier": 1
+ },
+ {
+  "id": "ski-38",
+  "type": "ski",
+  "name": "Courchevel",
+  "countryId": "FRA",
+  "lat": 45.4154,
+  "lon": 6.6347,
+  "tier": 1
+ },
+ {
+  "id": "ski-39",
+  "type": "ski",
+  "name": "Méribel",
+  "countryId": "FRA",
+  "lat": 45.3967,
+  "lon": 6.5656,
+  "tier": 2
+ },
+ {
+  "id": "ski-40",
+  "type": "ski",
+  "name": "Val Thorens",
+  "countryId": "FRA",
+  "lat": 45.2981,
+  "lon": 6.58,
+  "tier": 2
+ },
+ {
+  "id": "ski-41",
+  "type": "ski",
+  "name": "Tignes",
+  "countryId": "FRA",
+  "lat": 45.4683,
+  "lon": 6.9056,
+  "tier": 2
+ },
+ {
+  "id": "ski-42",
+  "type": "ski",
+  "name": "Les Deux Alpes",
+  "countryId": "FRA",
+  "lat": 45.0083,
+  "lon": 6.1225,
+  "tier": 3
+ },
+ {
+  "id": "ski-43",
+  "type": "ski",
+  "name": "Alpe d’Huez",
+  "countryId": "FRA",
+  "lat": 45.0922,
+  "lon": 6.07,
+  "tier": 2
+ },
+ {
+  "id": "ski-44",
+  "type": "ski",
+  "name": "La Plagne",
+  "countryId": "FRA",
+  "lat": 45.507,
+  "lon": 6.677,
+  "tier": 3
+ },
+ {
+  "id": "ski-45",
+  "type": "ski",
+  "name": "Les Arcs",
+  "countryId": "FRA",
+  "lat": 45.572,
+  "lon": 6.828,
+  "tier": 3
+ },
+ {
+  "id": "ski-46",
+  "type": "ski",
+  "name": "Megève",
+  "countryId": "FRA",
+  "lat": 45.8567,
+  "lon": 6.6175,
+  "tier": 3
+ },
+ {
+  "id": "ski-47",
+  "type": "ski",
+  "name": "Avoriaz",
+  "countryId": "FRA",
+  "lat": 46.1919,
+  "lon": 6.7744,
+  "tier": 3
+ },
+ {
+  "id": "ski-48",
+  "type": "ski",
+  "name": "Cortina d’Ampezzo",
+  "countryId": "ITA",
+  "lat": 46.5405,
+  "lon": 12.1357,
+  "tier": 1
+ },
+ {
+  "id": "ski-49",
+  "type": "ski",
+  "name": "Gröden (Wolkenstein)",
+  "countryId": "ITA",
+  "lat": 46.555,
+  "lon": 11.761,
+  "tier": 2
+ },
+ {
+  "id": "ski-50",
+  "type": "ski",
+  "name": "Madonna di Campiglio",
+  "countryId": "ITA",
+  "lat": 46.2297,
+  "lon": 10.8269,
+  "tier": 2
+ },
+ {
+  "id": "ski-51",
+  "type": "ski",
+  "name": "Livigno",
+  "countryId": "ITA",
+  "lat": 46.5386,
+  "lon": 10.1356,
+  "tier": 2
+ },
+ {
+  "id": "ski-52",
+  "type": "ski",
+  "name": "Breuil-Cervinia",
+  "countryId": "ITA",
+  "lat": 45.9333,
+  "lon": 7.6306,
+  "tier": 3
+ },
+ {
+  "id": "ski-53",
+  "type": "ski",
+  "name": "Sestriere",
+  "countryId": "ITA",
+  "lat": 44.958,
+  "lon": 6.879,
+  "tier": 3
+ },
+ {
+  "id": "ski-54",
+  "type": "ski",
+  "name": "Bormio",
+  "countryId": "ITA",
+  "lat": 46.4672,
+  "lon": 10.3708,
+  "tier": 3
+ },
+ {
+  "id": "ski-55",
+  "type": "ski",
+  "name": "Alta Badia",
+  "countryId": "ITA",
+  "lat": 46.55,
+  "lon": 11.8736,
+  "tier": 3
+ },
+ {
+  "id": "ski-56",
+  "type": "ski",
+  "name": "Kronplatz",
+  "countryId": "ITA",
+  "lat": 46.738,
+  "lon": 11.958,
+  "tier": 3
+ },
+ {
+  "id": "ski-57",
+  "type": "ski",
+  "name": "Garmisch-Partenkirchen",
+  "countryId": "DEU",
+  "lat": 47.492,
+  "lon": 11.095,
+  "tier": 1
+ },
+ {
+  "id": "ski-58",
+  "type": "ski",
+  "name": "Oberstdorf",
+  "countryId": "DEU",
+  "lat": 47.4097,
+  "lon": 10.2797,
+  "tier": 2
+ },
+ {
+  "id": "ski-59",
+  "type": "ski",
+  "name": "Berchtesgaden",
+  "countryId": "DEU",
+  "lat": 47.6314,
+  "lon": 13.0033,
+  "tier": 3
+ },
+ {
+  "id": "ski-60",
+  "type": "ski",
+  "name": "Lillehammer",
+  "countryId": "NOR",
+  "lat": 61.1153,
+  "lon": 10.4662,
+  "tier": 2
+ },
+ {
+  "id": "ski-61",
+  "type": "ski",
+  "name": "Hemsedal",
+  "countryId": "NOR",
+  "lat": 60.864,
+  "lon": 8.553,
+  "tier": 3
+ },
+ {
+  "id": "ski-62",
+  "type": "ski",
+  "name": "Trysil",
+  "countryId": "NOR",
+  "lat": 61.315,
+  "lon": 12.265,
+  "tier": 3
+ },
+ {
+  "id": "ski-63",
+  "type": "ski",
+  "name": "Åre",
+  "countryId": "SWE",
+  "lat": 63.399,
+  "lon": 13.0817,
+  "tier": 2
+ },
+ {
+  "id": "ski-64",
+  "type": "ski",
+  "name": "Levi",
+  "countryId": "FIN",
+  "lat": 67.803,
+  "lon": 24.808,
+  "tier": 3
+ },
+ {
+  "id": "ski-65",
+  "type": "ski",
+  "name": "Grandvalira (Soldeu)",
+  "countryId": "AND",
+  "lat": 42.5767,
+  "lon": 1.6672,
+  "tier": 3
+ },
+ {
+  "id": "ski-66",
+  "type": "ski",
+  "name": "Baqueira-Beret",
+  "countryId": "ESP",
+  "lat": 42.699,
+  "lon": 0.935,
+  "tier": 3
+ },
+ {
+  "id": "ski-67",
+  "type": "ski",
+  "name": "Sierra Nevada",
+  "countryId": "ESP",
+  "lat": 37.096,
+  "lon": -3.397,
+  "tier": 3
+ },
+ {
+  "id": "ski-68",
+  "type": "ski",
+  "name": "Kranjska Gora",
+  "countryId": "SVN",
+  "lat": 46.4846,
+  "lon": 13.7856,
+  "tier": 3
+ },
+ {
+  "id": "ski-69",
+  "type": "ski",
+  "name": "Zakopane",
+  "countryId": "POL",
+  "lat": 49.2992,
+  "lon": 19.9496,
+  "tier": 2
+ },
+ {
+  "id": "ski-70",
+  "type": "ski",
+  "name": "Bansko",
+  "countryId": "BGR",
+  "lat": 41.8383,
+  "lon": 23.4885,
+  "tier": 3
+ },
+ {
+  "id": "ski-71",
+  "type": "ski",
+  "name": "Jasná",
+  "countryId": "SVK",
+  "lat": 48.96,
+  "lon": 19.58,
+  "tier": 3
+ },
+ {
+  "id": "ski-72",
+  "type": "ski",
+  "name": "Špindlerův Mlýn",
+  "countryId": "CZE",
+  "lat": 50.726,
+  "lon": 15.61,
+  "tier": 3
+ },
+ {
+  "id": "ski-73",
+  "type": "ski",
+  "name": "Aspen",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 39.1911,
+  "lon": -106.8175,
+  "tier": 1
+ },
+ {
+  "id": "ski-74",
+  "type": "ski",
+  "name": "Vail",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 39.6403,
+  "lon": -106.3742,
+  "tier": 1
+ },
+ {
+  "id": "ski-75",
+  "type": "ski",
+  "name": "Breckenridge",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 39.4817,
+  "lon": -106.0384,
+  "tier": 2
+ },
+ {
+  "id": "ski-76",
+  "type": "ski",
+  "name": "Telluride",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 37.9375,
+  "lon": -107.8123,
+  "tier": 3
+ },
+ {
+  "id": "ski-77",
+  "type": "ski",
+  "name": "Steamboat Springs",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 40.485,
+  "lon": -106.8317,
+  "tier": 3
+ },
+ {
+  "id": "ski-78",
+  "type": "ski",
+  "name": "Park City",
+  "countryId": "USA",
+  "stateId": "UT",
+  "lat": 40.6461,
+  "lon": -111.498,
+  "tier": 2
+ },
+ {
+  "id": "ski-79",
+  "type": "ski",
+  "name": "Alta",
+  "countryId": "USA",
+  "stateId": "UT",
+  "lat": 40.5884,
+  "lon": -111.6386,
+  "tier": 3
+ },
+ {
+  "id": "ski-80",
+  "type": "ski",
+  "name": "Jackson Hole",
+  "countryId": "USA",
+  "stateId": "WY",
+  "lat": 43.5875,
+  "lon": -110.8279,
+  "tier": 2
+ },
+ {
+  "id": "ski-81",
+  "type": "ski",
+  "name": "Sun Valley",
+  "countryId": "USA",
+  "stateId": "ID",
+  "lat": 43.6971,
+  "lon": -114.3517,
+  "tier": 3
+ },
+ {
+  "id": "ski-82",
+  "type": "ski",
+  "name": "Mammoth Mountain",
+  "countryId": "USA",
+  "stateId": "CA",
+  "lat": 37.6308,
+  "lon": -119.0326,
+  "tier": 3
+ },
+ {
+  "id": "ski-83",
+  "type": "ski",
+  "name": "Palisades Tahoe",
+  "countryId": "USA",
+  "stateId": "CA",
+  "lat": 39.197,
+  "lon": -120.235,
+  "tier": 2
+ },
+ {
+  "id": "ski-84",
+  "type": "ski",
+  "name": "Big Sky",
+  "countryId": "USA",
+  "stateId": "MT",
+  "lat": 45.2847,
+  "lon": -111.4014,
+  "tier": 3
+ },
+ {
+  "id": "ski-85",
+  "type": "ski",
+  "name": "Stowe",
+  "countryId": "USA",
+  "stateId": "VT",
+  "lat": 44.4654,
+  "lon": -72.6874,
+  "tier": 3
+ },
+ {
+  "id": "ski-86",
+  "type": "ski",
+  "name": "Killington",
+  "countryId": "USA",
+  "stateId": "VT",
+  "lat": 43.6045,
+  "lon": -72.8201,
+  "tier": 3
+ },
+ {
+  "id": "ski-87",
+  "type": "ski",
+  "name": "Taos Ski Valley",
+  "countryId": "USA",
+  "stateId": "NM",
+  "lat": 36.596,
+  "lon": -105.4545,
+  "tier": 3
+ },
+ {
+  "id": "ski-88",
+  "type": "ski",
+  "name": "Whistler",
+  "countryId": "CAN",
+  "lat": 50.1163,
+  "lon": -122.9574,
+  "tier": 1
+ },
+ {
+  "id": "ski-89",
+  "type": "ski",
+  "name": "Lake Louise",
+  "countryId": "CAN",
+  "lat": 51.4254,
+  "lon": -116.1773,
+  "tier": 2
+ },
+ {
+  "id": "ski-90",
+  "type": "ski",
+  "name": "Mont-Tremblant",
+  "countryId": "CAN",
+  "lat": 46.21,
+  "lon": -74.585,
+  "tier": 3
+ },
+ {
+  "id": "ski-91",
+  "type": "ski",
+  "name": "Revelstoke",
+  "countryId": "CAN",
+  "lat": 50.9981,
+  "lon": -118.1957,
+  "tier": 3
+ },
+ {
+  "id": "ski-92",
+  "type": "ski",
+  "name": "Niseko",
+  "countryId": "JPN",
+  "lat": 42.8048,
+  "lon": 140.6874,
+  "tier": 2
+ },
+ {
+  "id": "ski-93",
+  "type": "ski",
+  "name": "Hakuba",
+  "countryId": "JPN",
+  "lat": 36.6983,
+  "lon": 137.8619,
+  "tier": 2
+ },
+ {
+  "id": "ski-94",
+  "type": "ski",
+  "name": "Nozawa Onsen",
+  "countryId": "JPN",
+  "lat": 36.923,
+  "lon": 138.631,
+  "tier": 3
+ },
+ {
+  "id": "ski-95",
+  "type": "ski",
+  "name": "Furano",
+  "countryId": "JPN",
+  "lat": 43.342,
+  "lon": 142.383,
+  "tier": 3
+ },
+ {
+  "id": "ski-96",
+  "type": "ski",
+  "name": "Pyeongchang (Yongpyong)",
+  "countryId": "KOR",
+  "lat": 37.644,
+  "lon": 128.68,
+  "tier": 2
+ },
+ {
+  "id": "ski-97",
+  "type": "ski",
+  "name": "Gudauri",
+  "countryId": "GEO",
+  "lat": 42.478,
+  "lon": 44.478,
+  "tier": 3
+ },
+ {
+  "id": "ski-98",
+  "type": "ski",
+  "name": "Uludağ",
+  "countryId": "TUR",
+  "lat": 40.1,
+  "lon": 29.13,
+  "tier": 3
+ },
+ {
+  "id": "ski-99",
+  "type": "ski",
+  "name": "Gulmarg",
+  "countryId": "IND",
+  "lat": 34.0484,
+  "lon": 74.3805,
+  "tier": 3
+ },
+ {
+  "id": "ski-100",
+  "type": "ski",
+  "name": "Dizin",
+  "countryId": "IRN",
+  "lat": 36.05,
+  "lon": 51.4,
+  "tier": 3
+ },
+ {
+  "id": "ski-101",
+  "type": "ski",
+  "name": "Portillo",
+  "countryId": "CHL",
+  "lat": -32.835,
+  "lon": -70.13,
+  "tier": 3
+ },
+ {
+  "id": "ski-102",
+  "type": "ski",
+  "name": "Valle Nevado",
+  "countryId": "CHL",
+  "lat": -33.357,
+  "lon": -70.249,
+  "tier": 3
+ },
+ {
+  "id": "ski-103",
+  "type": "ski",
+  "name": "Cerro Catedral (Bariloche)",
+  "countryId": "ARG",
+  "lat": -41.17,
+  "lon": -71.44,
+  "tier": 3
+ },
+ {
+  "id": "ski-104",
+  "type": "ski",
+  "name": "Queenstown",
+  "countryId": "NZL",
+  "lat": -45.0312,
+  "lon": 168.6626,
+  "tier": 2
+ },
+ {
+  "id": "ski-105",
+  "type": "ski",
+  "name": "Thredbo",
+  "countryId": "AUS",
+  "lat": -36.505,
+  "lon": 148.306,
+  "tier": 3
+ },
+ {
+  "id": "ski-106",
+  "type": "ski",
+  "name": "Perisher",
+  "countryId": "AUS",
+  "lat": -36.405,
+  "lon": 148.41,
+  "tier": 3
+ },
+ {
+  "id": "ski-107",
+  "type": "ski",
+  "name": "Oukaïmeden",
+  "countryId": "MAR",
+  "lat": 31.206,
+  "lon": -7.862,
+  "tier": 3
+ },
+ {
+  "id": "sight-0",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Eiffelturm",
+  "countryId": "FRA",
+  "lat": 48.8584,
+  "lon": 2.2945,
+  "tier": 1
+ },
+ {
+  "id": "sight-1",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Mont-Saint-Michel",
+  "countryId": "FRA",
+  "lat": 48.6361,
+  "lon": -1.5115,
+  "tier": 2
+ },
+ {
+  "id": "sight-2",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Schloss Versailles",
+  "countryId": "FRA",
+  "lat": 48.8049,
+  "lon": 2.1204,
+  "tier": 2
+ },
+ {
+  "id": "sight-3",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Pont du Gard",
+  "countryId": "FRA",
+  "lat": 43.9475,
+  "lon": 4.535,
+  "tier": 3
+ },
+ {
+  "id": "sight-4",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Höhle von Lascaux",
+  "countryId": "FRA",
+  "lat": 45.0544,
+  "lon": 1.1758,
+  "tier": 3
+ },
+ {
+  "id": "sight-5",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Kolosseum",
+  "countryId": "ITA",
+  "lat": 41.8902,
+  "lon": 12.4922,
+  "tier": 1
+ },
+ {
+  "id": "sight-6",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Schiefer Turm von Pisa",
+  "countryId": "ITA",
+  "lat": 43.723,
+  "lon": 10.3966,
+  "tier": 1
+ },
+ {
+  "id": "sight-7",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Pompeji",
+  "countryId": "ITA",
+  "lat": 40.749,
+  "lon": 14.485,
+  "tier": 1
+ },
+ {
+  "id": "sight-8",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Markusplatz in Venedig",
+  "countryId": "ITA",
+  "lat": 45.4341,
+  "lon": 12.3388,
+  "tier": 1
+ },
+ {
+  "id": "sight-9",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Cinque Terre",
+  "countryId": "ITA",
+  "lat": 44.135,
+  "lon": 9.683,
+  "tier": 3
+ },
+ {
+  "id": "sight-10",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Petersdom",
+  "countryId": "VAT",
+  "lat": 41.9022,
+  "lon": 12.4539,
+  "tier": 1
+ },
+ {
+  "id": "sight-11",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Akropolis",
+  "countryId": "GRC",
+  "lat": 37.9715,
+  "lon": 23.7257,
+  "tier": 1
+ },
+ {
+  "id": "sight-12",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Olympia",
+  "countryId": "GRC",
+  "lat": 37.6383,
+  "lon": 21.63,
+  "tier": 2
+ },
+ {
+  "id": "sight-13",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Delphi",
+  "countryId": "GRC",
+  "lat": 38.4824,
+  "lon": 22.501,
+  "tier": 3
+ },
+ {
+  "id": "sight-14",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Meteora-Klöster",
+  "countryId": "GRC",
+  "lat": 39.7217,
+  "lon": 21.6306,
+  "tier": 3
+ },
+ {
+  "id": "sight-15",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Knossos",
+  "countryId": "GRC",
+  "lat": 35.298,
+  "lon": 25.1631,
+  "tier": 3
+ },
+ {
+  "id": "sight-16",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Oia auf Santorin",
+  "countryId": "GRC",
+  "lat": 36.4618,
+  "lon": 25.3753,
+  "tier": 2
+ },
+ {
+  "id": "sight-17",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Sagrada Família",
+  "countryId": "ESP",
+  "lat": 41.4036,
+  "lon": 2.1744,
+  "tier": 1
+ },
+ {
+  "id": "sight-18",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Alhambra",
+  "countryId": "ESP",
+  "lat": 37.1761,
+  "lon": -3.5881,
+  "tier": 2
+ },
+ {
+  "id": "sight-19",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Kathedrale von Santiago de Compostela",
+  "countryId": "ESP",
+  "lat": 42.8805,
+  "lon": -8.5446,
+  "tier": 3
+ },
+ {
+  "id": "sight-20",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Torre de Belém",
+  "countryId": "PRT",
+  "lat": 38.6916,
+  "lon": -9.216,
+  "tier": 3
+ },
+ {
+  "id": "sight-21",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Stonehenge",
+  "countryId": "GBR",
+  "lat": 51.1789,
+  "lon": -1.8262,
+  "tier": 1
+ },
+ {
+  "id": "sight-22",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Tower Bridge",
+  "countryId": "GBR",
+  "lat": 51.5055,
+  "lon": -0.0754,
+  "tier": 1
+ },
+ {
+  "id": "sight-23",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Edinburgh Castle",
+  "countryId": "GBR",
+  "lat": 55.9486,
+  "lon": -3.1999,
+  "tier": 2
+ },
+ {
+  "id": "sight-24",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Brandenburger Tor",
+  "countryId": "DEU",
+  "lat": 52.5163,
+  "lon": 13.3777,
+  "tier": 1
+ },
+ {
+  "id": "sight-25",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Schloss Neuschwanstein",
+  "countryId": "DEU",
+  "lat": 47.5576,
+  "lon": 10.7498,
+  "tier": 1
+ },
+ {
+  "id": "sight-26",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Kölner Dom",
+  "countryId": "DEU",
+  "lat": 50.9413,
+  "lon": 6.9583,
+  "tier": 2
+ },
+ {
+  "id": "sight-27",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Wartburg",
+  "countryId": "DEU",
+  "lat": 50.9664,
+  "lon": 10.3067,
+  "tier": 3
+ },
+ {
+  "id": "sight-28",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Schloss Schönbrunn",
+  "countryId": "AUT",
+  "lat": 48.1845,
+  "lon": 16.3122,
+  "tier": 1
+ },
+ {
+  "id": "sight-29",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Hallstatt",
+  "countryId": "AUT",
+  "lat": 47.5622,
+  "lon": 13.6493,
+  "tier": 2
+ },
+ {
+  "id": "sight-30",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Grazer Uhrturm",
+  "countryId": "AUT",
+  "lat": 47.0739,
+  "lon": 15.4372,
+  "tier": 2
+ },
+ {
+  "id": "sight-31",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Festung Hohensalzburg",
+  "countryId": "AUT",
+  "lat": 47.7948,
+  "lon": 13.0477,
+  "tier": 2
+ },
+ {
+  "id": "sight-32",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Stift Melk",
+  "countryId": "AUT",
+  "lat": 48.2283,
+  "lon": 15.3317,
+  "tier": 3
+ },
+ {
+  "id": "sight-33",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Großglockner",
+  "countryId": "AUT",
+  "lat": 47.0742,
+  "lon": 12.6947,
+  "tier": 2
+ },
+ {
+  "id": "sight-34",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Matterhorn",
+  "countryId": "CHE",
+  "lat": 45.9763,
+  "lon": 7.6586,
+  "tier": 1
+ },
+ {
+  "id": "sight-35",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Atomium",
+  "countryId": "BEL",
+  "lat": 50.8949,
+  "lon": 4.3415,
+  "tier": 2
+ },
+ {
+  "id": "sight-36",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Altstadt von Brügge",
+  "countryId": "BEL",
+  "lat": 51.2093,
+  "lon": 3.2247,
+  "tier": 3
+ },
+ {
+  "id": "sight-37",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Windmühlen von Kinderdijk",
+  "countryId": "NLD",
+  "lat": 51.884,
+  "lon": 4.6391,
+  "tier": 3
+ },
+ {
+  "id": "sight-38",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Kleine Meerjungfrau",
+  "countryId": "DNK",
+  "lat": 55.6929,
+  "lon": 12.5993,
+  "tier": 2
+ },
+ {
+  "id": "sight-39",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Prager Burg",
+  "countryId": "CZE",
+  "lat": 50.0911,
+  "lon": 14.4016,
+  "tier": 2
+ },
+ {
+  "id": "sight-40",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Parlament in Budapest",
+  "countryId": "HUN",
+  "lat": 47.5071,
+  "lon": 19.0457,
+  "tier": 2
+ },
+ {
+  "id": "sight-41",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Salzbergwerk Wieliczka",
+  "countryId": "POL",
+  "lat": 49.9832,
+  "lon": 20.055,
+  "tier": 3
+ },
+ {
+  "id": "sight-42",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Schloss Bran",
+  "countryId": "ROU",
+  "lat": 45.5149,
+  "lon": 25.3672,
+  "tier": 3
+ },
+ {
+  "id": "sight-43",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Alte Brücke von Mostar",
+  "countryId": "BIH",
+  "lat": 43.3373,
+  "lon": 17.815,
+  "tier": 3
+ },
+ {
+  "id": "sight-44",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Altstadt von Dubrovnik",
+  "countryId": "HRV",
+  "lat": 42.6407,
+  "lon": 18.1077,
+  "tier": 2
+ },
+ {
+  "id": "sight-45",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Plitvicer Seen",
+  "countryId": "HRV",
+  "lat": 44.8654,
+  "lon": 15.582,
+  "tier": 2
+ },
+ {
+  "id": "sight-46",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Bucht von Kotor",
+  "countryId": "MNE",
+  "lat": 42.4247,
+  "lon": 18.7712,
+  "tier": 3
+ },
+ {
+  "id": "sight-47",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Roter Platz",
+  "countryId": "RUS",
+  "lat": 55.7539,
+  "lon": 37.6208,
+  "tier": 1
+ },
+ {
+  "id": "sight-48",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Geysir",
+  "countryId": "ISL",
+  "lat": 64.3104,
+  "lon": -20.3024,
+  "tier": 2
+ },
+ {
+  "id": "sight-49",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Nordkap",
+  "countryId": "NOR",
+  "lat": 71.1709,
+  "lon": 25.7838,
+  "tier": 2
+ },
+ {
+  "id": "sight-50",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Preikestolen",
+  "countryId": "NOR",
+  "lat": 58.9864,
+  "lon": 6.1904,
+  "tier": 3
+ },
+ {
+  "id": "sight-51",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Hagia Sophia",
+  "countryId": "TUR",
+  "lat": 41.0086,
+  "lon": 28.9802,
+  "tier": 1
+ },
+ {
+  "id": "sight-52",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Ephesos",
+  "countryId": "TUR",
+  "lat": 37.9395,
+  "lon": 27.3417,
+  "tier": 2
+ },
+ {
+  "id": "sight-53",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Troja",
+  "countryId": "TUR",
+  "lat": 39.9575,
+  "lon": 26.2389,
+  "tier": 2
+ },
+ {
+  "id": "sight-54",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Kappadokien (Göreme)",
+  "countryId": "TUR",
+  "lat": 38.6431,
+  "lon": 34.8289,
+  "tier": 2
+ },
+ {
+  "id": "sight-55",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Pyramiden von Gizeh",
+  "countryId": "EGY",
+  "lat": 29.9792,
+  "lon": 31.1342,
+  "tier": 1
+ },
+ {
+  "id": "sight-56",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Abu Simbel",
+  "countryId": "EGY",
+  "lat": 22.3372,
+  "lon": 31.6258,
+  "tier": 2
+ },
+ {
+  "id": "sight-57",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Tal der Könige",
+  "countryId": "EGY",
+  "lat": 25.7402,
+  "lon": 32.6014,
+  "tier": 2
+ },
+ {
+  "id": "sight-58",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Petra",
+  "countryId": "JOR",
+  "lat": 30.3285,
+  "lon": 35.4444,
+  "tier": 1
+ },
+ {
+  "id": "sight-59",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Burj Khalifa",
+  "countryId": "ARE",
+  "lat": 25.1972,
+  "lon": 55.2744,
+  "tier": 1
+ },
+ {
+  "id": "sight-60",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Persepolis",
+  "countryId": "IRN",
+  "lat": 29.9353,
+  "lon": 52.8914,
+  "tier": 2
+ },
+ {
+  "id": "sight-61",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Babylon",
+  "countryId": "IRQ",
+  "lat": 32.5364,
+  "lon": 44.4209,
+  "tier": 2
+ },
+ {
+  "id": "sight-62",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Baalbek",
+  "countryId": "LBN",
+  "lat": 34.0069,
+  "lon": 36.2039,
+  "tier": 3
+ },
+ {
+  "id": "sight-63",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Registan in Samarkand",
+  "countryId": "UZB",
+  "lat": 39.6547,
+  "lon": 66.9758,
+  "tier": 2
+ },
+ {
+  "id": "sight-64",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Taj Mahal",
+  "countryId": "IND",
+  "lat": 27.1751,
+  "lon": 78.0421,
+  "tier": 1
+ },
+ {
+  "id": "sight-65",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Goldener Tempel",
+  "countryId": "IND",
+  "lat": 31.62,
+  "lon": 74.8765,
+  "tier": 2
+ },
+ {
+  "id": "sight-66",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Mount Everest",
+  "countryId": "NPL",
+  "lat": 27.9881,
+  "lon": 86.925,
+  "tier": 1
+ },
+ {
+  "id": "sight-67",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Sigiriya",
+  "countryId": "LKA",
+  "lat": 7.957,
+  "lon": 80.7603,
+  "tier": 3
+ },
+ {
+  "id": "sight-68",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Shwedagon-Pagode",
+  "countryId": "MMR",
+  "lat": 16.7983,
+  "lon": 96.1497,
+  "tier": 3
+ },
+ {
+  "id": "sight-69",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Bagan",
+  "countryId": "MMR",
+  "lat": 21.1717,
+  "lon": 94.8585,
+  "tier": 3
+ },
+ {
+  "id": "sight-70",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Angkor Wat",
+  "countryId": "KHM",
+  "lat": 13.4125,
+  "lon": 103.867,
+  "tier": 1
+ },
+ {
+  "id": "sight-71",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Halong-Bucht",
+  "countryId": "VNM",
+  "lat": 20.9101,
+  "lon": 107.1839,
+  "tier": 2
+ },
+ {
+  "id": "sight-72",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Petronas Towers",
+  "countryId": "MYS",
+  "lat": 3.1579,
+  "lon": 101.7116,
+  "tier": 2
+ },
+ {
+  "id": "sight-73",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Marina Bay Sands",
+  "countryId": "SGP",
+  "lat": 1.2834,
+  "lon": 103.8607,
+  "tier": 2
+ },
+ {
+  "id": "sight-74",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Borobudur",
+  "countryId": "IDN",
+  "lat": -7.6079,
+  "lon": 110.2038,
+  "tier": 2
+ },
+ {
+  "id": "sight-75",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Chinesische Mauer (Badaling)",
+  "countryId": "CHN",
+  "lat": 40.359,
+  "lon": 116.02,
+  "tier": 1
+ },
+ {
+  "id": "sight-76",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Verbotene Stadt",
+  "countryId": "CHN",
+  "lat": 39.9163,
+  "lon": 116.3972,
+  "tier": 1
+ },
+ {
+  "id": "sight-77",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Terrakotta-Armee",
+  "countryId": "CHN",
+  "lat": 34.3853,
+  "lon": 109.2785,
+  "tier": 1
+ },
+ {
+  "id": "sight-78",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Potala-Palast",
+  "countryId": "CHN",
+  "lat": 29.6578,
+  "lon": 91.1169,
+  "tier": 2
+ },
+ {
+  "id": "sight-79",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Fuji",
+  "countryId": "JPN",
+  "lat": 35.3606,
+  "lon": 138.7274,
+  "tier": 1
+ },
+ {
+  "id": "sight-80",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Goldener Pavillon in Kyōto",
+  "countryId": "JPN",
+  "lat": 35.0394,
+  "lon": 135.7292,
+  "tier": 2
+ },
+ {
+  "id": "sight-81",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Friedensdenkmal Hiroshima",
+  "countryId": "JPN",
+  "lat": 34.3955,
+  "lon": 132.4536,
+  "tier": 2
+ },
+ {
+  "id": "sight-82",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Großer Buddha von Kamakura",
+  "countryId": "JPN",
+  "lat": 35.3167,
+  "lon": 139.5358,
+  "tier": 3
+ },
+ {
+  "id": "sight-83",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Palast Gyeongbokgung",
+  "countryId": "KOR",
+  "lat": 37.5796,
+  "lon": 126.977,
+  "tier": 3
+ },
+ {
+  "id": "sight-84",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Sydney Opera House",
+  "countryId": "AUS",
+  "lat": -33.8568,
+  "lon": 151.2153,
+  "tier": 1
+ },
+ {
+  "id": "sight-85",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Uluru",
+  "countryId": "AUS",
+  "lat": -25.3444,
+  "lon": 131.0369,
+  "tier": 1
+ },
+ {
+  "id": "sight-86",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Twelve Apostles",
+  "countryId": "AUS",
+  "lat": -38.6657,
+  "lon": 143.105,
+  "tier": 3
+ },
+ {
+  "id": "sight-87",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Milford Sound",
+  "countryId": "NZL",
+  "lat": -44.6414,
+  "lon": 167.8974,
+  "tier": 2
+ },
+ {
+  "id": "sight-88",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Hobbingen",
+  "countryId": "NZL",
+  "lat": -37.8721,
+  "lon": 175.6829,
+  "tier": 2
+ },
+ {
+  "id": "sight-89",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Rotorua",
+  "countryId": "NZL",
+  "lat": -38.1368,
+  "lon": 176.2497,
+  "tier": 3
+ },
+ {
+  "id": "sight-90",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Aoraki / Mount Cook",
+  "countryId": "NZL",
+  "lat": -43.595,
+  "lon": 170.1418,
+  "tier": 3
+ },
+ {
+  "id": "sight-91",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Bora Bora",
+  "countryId": "PYF",
+  "lat": -16.5004,
+  "lon": -151.7415,
+  "tier": 2
+ },
+ {
+  "id": "sight-92",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Nan Madol",
+  "countryId": "FSM",
+  "lat": 6.8442,
+  "lon": 158.3353,
+  "tier": 3
+ },
+ {
+  "id": "sight-93",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Moai der Osterinsel",
+  "countryId": "CHL",
+  "lat": -27.1127,
+  "lon": -109.3497,
+  "tier": 1
+ },
+ {
+  "id": "sight-94",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Machu Picchu",
+  "countryId": "PER",
+  "lat": -13.1631,
+  "lon": -72.545,
+  "tier": 1
+ },
+ {
+  "id": "sight-95",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Nazca-Linien",
+  "countryId": "PER",
+  "lat": -14.739,
+  "lon": -75.13,
+  "tier": 2
+ },
+ {
+  "id": "sight-96",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Cristo Redentor",
+  "countryId": "BRA",
+  "lat": -22.9519,
+  "lon": -43.2105,
+  "tier": 1
+ },
+ {
+  "id": "sight-97",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Iguazú-Wasserfälle",
+  "countryId": "ARG",
+  "lat": -25.6953,
+  "lon": -54.4367,
+  "tier": 1
+ },
+ {
+  "id": "sight-98",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Galápagos-Inseln",
+  "countryId": "ECU",
+  "lat": -0.743,
+  "lon": -90.315,
+  "tier": 2
+ },
+ {
+  "id": "sight-99",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Chichén Itzá",
+  "countryId": "MEX",
+  "lat": 20.6843,
+  "lon": -88.5678,
+  "tier": 1
+ },
+ {
+  "id": "sight-100",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Teotihuacán",
+  "countryId": "MEX",
+  "lat": 19.6925,
+  "lon": -98.8438,
+  "tier": 2
+ },
+ {
+  "id": "sight-101",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Tikal",
+  "countryId": "GTM",
+  "lat": 17.222,
+  "lon": -89.6237,
+  "tier": 2
+ },
+ {
+  "id": "sight-102",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Panamakanal",
+  "countryId": "PAN",
+  "lat": 8.9967,
+  "lon": -79.5917,
+  "tier": 2
+ },
+ {
+  "id": "sight-103",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "CN Tower",
+  "countryId": "CAN",
+  "lat": 43.6426,
+  "lon": -79.3871,
+  "tier": 2
+ },
+ {
+  "id": "sight-104",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Freiheitsstatue",
+  "countryId": "USA",
+  "stateId": "NY",
+  "lat": 40.6892,
+  "lon": -74.0445,
+  "tier": 1
+ },
+ {
+  "id": "sight-105",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Golden Gate Bridge",
+  "countryId": "USA",
+  "stateId": "CA",
+  "lat": 37.8199,
+  "lon": -122.4783,
+  "tier": 1
+ },
+ {
+  "id": "sight-106",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Grand Canyon",
+  "countryId": "USA",
+  "stateId": "AZ",
+  "lat": 36.1069,
+  "lon": -112.1129,
+  "tier": 1
+ },
+ {
+  "id": "sight-107",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Mount Rushmore",
+  "countryId": "USA",
+  "stateId": "SD",
+  "lat": 43.8791,
+  "lon": -103.4591,
+  "tier": 2
+ },
+ {
+  "id": "sight-108",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Niagarafälle",
+  "countryId": "USA",
+  "stateId": "NY",
+  "lat": 43.0828,
+  "lon": -79.0742,
+  "tier": 1
+ },
+ {
+  "id": "sight-109",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Yellowstone (Old Faithful)",
+  "countryId": "USA",
+  "stateId": "WY",
+  "lat": 44.4605,
+  "lon": -110.8281,
+  "tier": 1
+ },
+ {
+  "id": "sight-110",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Hollywood-Schriftzug",
+  "countryId": "USA",
+  "stateId": "CA",
+  "lat": 34.1341,
+  "lon": -118.3215,
+  "tier": 1
+ },
+ {
+  "id": "sight-111",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Alcatraz",
+  "countryId": "USA",
+  "stateId": "CA",
+  "lat": 37.827,
+  "lon": -122.423,
+  "tier": 2
+ },
+ {
+  "id": "sight-112",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Las Vegas Strip",
+  "countryId": "USA",
+  "stateId": "NV",
+  "lat": 36.1147,
+  "lon": -115.1728,
+  "tier": 1
+ },
+ {
+  "id": "sight-113",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Kennedy Space Center",
+  "countryId": "USA",
+  "stateId": "FL",
+  "lat": 28.5729,
+  "lon": -80.649,
+  "tier": 2
+ },
+ {
+  "id": "sight-114",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Gettysburg",
+  "countryId": "USA",
+  "stateId": "PA",
+  "lat": 39.8309,
+  "lon": -77.2311,
+  "tier": 3
+ },
+ {
+  "id": "sight-115",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Alamo",
+  "countryId": "USA",
+  "stateId": "TX",
+  "lat": 29.426,
+  "lon": -98.4861,
+  "tier": 3
+ },
+ {
+  "id": "sight-116",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Pearl Harbor",
+  "countryId": "USA",
+  "stateId": "HI",
+  "lat": 21.3649,
+  "lon": -157.9495,
+  "tier": 2
+ },
+ {
+  "id": "sight-117",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Mesa Verde",
+  "countryId": "USA",
+  "stateId": "CO",
+  "lat": 37.1838,
+  "lon": -108.4887,
+  "tier": 3
+ },
+ {
+  "id": "sight-118",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Independence Hall",
+  "countryId": "USA",
+  "stateId": "PA",
+  "lat": 39.9489,
+  "lon": -75.15,
+  "tier": 3
+ },
+ {
+  "id": "sight-119",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Weißes Haus",
+  "countryId": "USA",
+  "stateId": "DC",
+  "lat": 38.8977,
+  "lon": -77.0365,
+  "tier": 1
+ },
+ {
+  "id": "sight-120",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Victoriafälle",
+  "countryId": "ZWE",
+  "lat": -17.9243,
+  "lon": 25.8572,
+  "tier": 1
+ },
+ {
+  "id": "sight-121",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Kilimandscharo",
+  "countryId": "TZA",
+  "lat": -3.0674,
+  "lon": 37.3556,
+  "tier": 1
+ },
+ {
+  "id": "sight-122",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Tafelberg",
+  "countryId": "ZAF",
+  "lat": -33.9628,
+  "lon": 18.4098,
+  "tier": 2
+ },
+ {
+  "id": "sight-123",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Robben Island",
+  "countryId": "ZAF",
+  "lat": -33.807,
+  "lon": 18.366,
+  "tier": 3
+ },
+ {
+  "id": "sight-124",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Timbuktu",
+  "countryId": "MLI",
+  "lat": 16.7666,
+  "lon": -3.0026,
+  "tier": 2
+ },
+ {
+  "id": "sight-125",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Große Moschee von Djenné",
+  "countryId": "MLI",
+  "lat": 13.9053,
+  "lon": -4.555,
+  "tier": 3
+ },
+ {
+  "id": "sight-126",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Karthago",
+  "countryId": "TUN",
+  "lat": 36.8528,
+  "lon": 10.3233,
+  "tier": 2
+ },
+ {
+  "id": "sight-127",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Leptis Magna",
+  "countryId": "LBY",
+  "lat": 32.6383,
+  "lon": 14.2908,
+  "tier": 3
+ },
+ {
+  "id": "sight-128",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Felsenkirchen von Lalibela",
+  "countryId": "ETH",
+  "lat": 12.0317,
+  "lon": 39.0476,
+  "tier": 3
+ },
+ {
+  "id": "sight-129",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Great Zimbabwe",
+  "countryId": "ZWE",
+  "lat": -20.2675,
+  "lon": 30.9338,
+  "tier": 3
+ },
+ {
+  "id": "sight-130",
+  "type": "sight",
+  "kind": "Sehenswürdigkeit",
+  "name": "Djemaa el Fna in Marrakesch",
+  "countryId": "MAR",
+  "lat": 31.6258,
+  "lon": -7.9891,
+  "tier": 2
+ },
+ {
+  "id": "sight-131",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Serengeti",
+  "countryId": "TZA",
+  "lat": -2.45,
+  "lon": 34.8333,
+  "tier": 1
+ },
+ {
+  "id": "sight-132",
+  "type": "sight",
+  "kind": "Historischer Ort",
+  "name": "Stone Town auf Sansibar",
+  "countryId": "TZA",
+  "lat": -6.1622,
+  "lon": 39.1921,
+  "tier": 3
+ },
+ {
+  "id": "sight-133",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Ngorongoro-Krater",
+  "countryId": "TZA",
+  "lat": -3.175,
+  "lon": 35.5875,
+  "tier": 2
+ },
+ {
+  "id": "sight-134",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Okavango-Delta",
+  "countryId": "BWA",
+  "lat": -19.3,
+  "lon": 22.9,
+  "tier": 3
+ },
+ {
+  "id": "sight-135",
+  "type": "sight",
+  "kind": "Naturwunder",
+  "name": "Sossusvlei",
+  "countryId": "NAM",
+  "lat": -24.733,
+  "lon": 15.293,
+  "tier": 3
+ }
+]

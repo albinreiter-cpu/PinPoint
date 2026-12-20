@@ -2,6 +2,8 @@ import capitals from '../data/capitals.json';
 import countries from '../data/countries.json';
 import states from '../data/states.json';
 import usCapitals from '../data/us-capitals.json';
+import places from '../data/places.json';
+import { areaById } from './areas';
 import type { Category, Difficulty, DifficultyId, Region, RegionId, Target } from './types';
 
 interface CountryRecord {
@@ -37,8 +39,25 @@ const CAPITALS = capitals as CapitalRecord[];
 const STATES = states as StateRecord[];
 const US_CAPITALS = usCapitals as UsCapitalRecord[];
 
+interface PlaceRecord {
+  id: string;
+  type: 'ski' | 'sight';
+  /** Bei Sehenswürdigkeiten: „Sehenswürdigkeit“, „Historischer Ort“ oder „Naturwunder“. */
+  kind?: string;
+  name: string;
+  countryId: string;
+  stateId?: string;
+  lat: number;
+  lon: number;
+  /** 1 = sehr bekannt, 3 = eher für Kenner. */
+  tier: number;
+}
+const PLACES = places as PlaceRecord[];
+
 export const REGIONS: Region[] = [
-  { id: 'world', title: 'Welt', areaLabel: 'Länder', decayKm: 1500, view: { layer: 'countries', projection: 'naturalEarth' } },
+  // Weltkarte mit Mitte bei 11° Ost: die Naht liegt dann bei 169° West, also östlich von Samoa und Tonga,
+  // sodass Ozeanien zusammenhängend am rechten Rand liegt.
+  { id: 'world', title: 'Welt', areaLabel: 'Länder', decayKm: 1500, view: { layer: 'countries', projection: 'naturalEarth', rotate: -11 } },
   {
     id: 'europe',
     title: 'Europa',
@@ -73,8 +92,17 @@ export const REGIONS: Region[] = [
 export const CATEGORIES: { id: Category; title: (r: Region) => string }[] = [
   { id: 'capitals', title: () => 'Hauptstädte' },
   { id: 'areas', title: (r) => r.areaLabel },
-  { id: 'mixed', title: () => 'Gemischt' },
+  { id: 'mixed', title: () => 'Länder & Hauptstädte' },
+  { id: 'ski', title: () => 'Skigebiete' },
+  { id: 'sights', title: () => 'Sehenswürdigkeiten' },
 ];
+
+/** Kategorien mit zu wenigen Zielen in einer Region werden nicht angeboten. */
+const MIN_CATEGORY_POOL = 8;
+
+export function categoriesFor(regionId: RegionId) {
+  return CATEGORIES.filter((c) => targetPool(regionId, c.id, 'medium').length >= MIN_CATEGORY_POOL);
+}
 
 export const DIFFICULTIES: Difficulty[] = [
   {
@@ -180,6 +208,33 @@ function capitalTargets(region: Region): Target[] {
   }));
 }
 
+function placeTargets(region: Region, type: PlaceRecord['type']): Target[] {
+  const continent = CONTINENT[region.id];
+  return PLACES.filter((p) => p.type === type)
+    .filter((p) => {
+      if (region.id === 'usa') return p.countryId === 'USA';
+      if (!continent) return true;
+      return areaById('countries', p.countryId)?.properties.continent === continent;
+    })
+    .map((p, i) => {
+      const label = p.type === 'ski' ? 'Skigebiet' : (p.kind ?? 'Sehenswürdigkeit');
+      const country = areaById('countries', p.countryId)?.properties.name ?? '';
+      const inUsa = region.id === 'usa' && p.stateId;
+      const stateName = p.stateId === 'DC' ? 'Washington, D.C.' : areaById('states', p.stateId ?? '')?.properties.name;
+      return {
+        id: p.id,
+        name: p.name,
+        hint: `${label} · ${inUsa ? stateName : country}`,
+        lat: p.lat,
+        lon: p.lon,
+        bonusArea: inUsa
+          ? { layer: 'states' as const, id: p.stateId!, label: 'Bundesstaat getroffen' }
+          : { layer: 'countries' as const, id: p.countryId, label: 'Land getroffen' },
+        rank: p.tier * 1000 + i,
+      };
+    });
+}
+
 export function getRegion(id: RegionId): Region {
   const r = REGIONS.find((x) => x.id === id);
   if (!r) throw new Error(`Unbekannte Region: ${id}`);
@@ -204,6 +259,8 @@ export function targetPool(regionId: RegionId, category: Category, difficultyId:
   const { poolShare } = getDifficulty(difficultyId);
   if (category === 'areas') return limitPool(areaTargets(region), poolShare);
   if (category === 'capitals') return limitPool(capitalTargets(region), poolShare);
+  if (category === 'ski') return limitPool(placeTargets(region, 'ski'), poolShare);
+  if (category === 'sights') return limitPool(placeTargets(region, 'sight'), poolShare);
   return [...limitPool(areaTargets(region), poolShare), ...limitPool(capitalTargets(region), poolShare)];
 }
 

@@ -2,6 +2,8 @@
 export const MAX_ROUND_SCORE = 1000;
 /** Bonus, wenn bei einer Stadt das richtige Land bzw. der richtige Bundesstaat getroffen wurde. */
 export const AREA_BONUS = 200;
+/** So nah am Ziel gibt es den Bonus immer (Grenzen/Küsten der Karte sind vereinfacht). */
+export const BONUS_NEAR_KM = 25;
 /** Bis zu dieser Distanz gibt es die volle Punktzahl. */
 export const PERFECT_KM = 20;
 /** Distanz bei abgelaufener Zeit ohne Pin (halber Erdumfang). */

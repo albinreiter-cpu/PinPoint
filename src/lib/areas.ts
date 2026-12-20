@@ -8,6 +8,8 @@ import type { AreaLayer } from './types';
 export interface AreaProps {
   id: string;
   name: string;
+  /** Nur bei Ländern. */
+  continent?: string;
 }
 
 type AreaFeature = Feature<GeoJSON.Geometry, AreaProps>;
