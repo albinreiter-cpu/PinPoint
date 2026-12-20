@@ -2,7 +2,7 @@ import { geoContains } from 'd3-geo';
 import { areaById } from './areas';
 import { distanceToAreaKm, haversineKm } from './geo';
 import { getDifficulty, getRegion, modeKey, modeTitle, pickTargets, targetPool } from './modes';
-import { AREA_BONUS, scoreForDistance, TIMEOUT_KM } from './scoring';
+import { AREA_BONUS, BONUS_NEAR_KM, scoreForDistance, TIMEOUT_KM } from './scoring';
 import type { Category, Difficulty, DifficultyId, Guess, LatLon, Player, Region, RegionId, Round, Target } from './types';
 
 /**
@@ -32,7 +32,8 @@ export function measureGuess(point: LatLon | null, target: Target, decayKm = 150
   if (!point) return { point: null, distanceKm: TIMEOUT_KM, score: 0, bonus: 0 };
   const area = target.area ? areaById(target.area.layer, target.area.id) : undefined;
   const distanceKm = area ? distanceToAreaKm(point, area) : haversineKm(point, target);
-  const bonus = target.bonusArea && inArea(point, target.bonusArea) ? AREA_BONUS : 0;
+  // Bonus: Pin im richtigen Gebiet – oder so nah am Ziel, dass vereinfachte Küsten/Grenzen keine Rolle spielen.
+  const bonus = target.bonusArea && (inArea(point, target.bonusArea) || distanceKm <= BONUS_NEAR_KM) ? AREA_BONUS : 0;
   return { point, distanceKm, score: scoreForDistance(distanceKm, decayKm) + bonus, bonus };
 }
 

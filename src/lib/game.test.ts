@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { distanceToAreaKm, haversineKm } from './geo';
+import { distanceToAreaKm, haversineKm, recenterAcrossSeam } from './geo';
 import { AREA_BONUS, scoreForDistance } from './scoring';
 import { Game, measureGuess } from './game.svelte';
-import { CATEGORIES, DIFFICULTIES, pickTargets, REGIONS, targetPool } from './modes';
+import places from '../data/places.json';
+import { categoriesFor, DIFFICULTIES, pickTargets, REGIONS, targetPool } from './modes';
 import { areaById } from './areas';
 import type { Target } from './types';
 
@@ -59,10 +60,10 @@ describe('Bonus', () => {
 describe('modes', () => {
   it('liefert für jede Kombination Ziele mit gültigen Koordinaten und Gebieten', () => {
     for (const r of REGIONS)
-      for (const c of CATEGORIES)
+      for (const c of categoriesFor(r.id))
         for (const d of DIFFICULTIES) {
           const pool = targetPool(r.id, c.id, d.id);
-          expect(pool.length, `${r.id}/${c.id}/${d.id}`).toBeGreaterThanOrEqual(13);
+          expect(pool.length, `${r.id}/${c.id}/${d.id}`).toBeGreaterThanOrEqual(8);
           expect(new Set(pool.map((t) => t.id)).size).toBe(pool.length);
           for (const t of pool) {
             expect(Math.abs(t.lat)).toBeLessThanOrEqual(90);
@@ -78,6 +79,25 @@ describe('modes', () => {
     expect(easy.length).toBeLessThan(all.length);
     expect(easy).toContain('Deutschland');
     expect(easy).not.toContain('Liechtenstein');
+  });
+  it('bietet Skigebiete nur in Regionen mit genug Zielen an', () => {
+    expect(categoriesFor('europe').map((c) => c.id)).toContain('ski');
+    expect(categoriesFor('usa').map((c) => c.id)).toContain('ski');
+    expect(categoriesFor('africa').map((c) => c.id)).not.toContain('ski');
+    expect(categoriesFor('africa').map((c) => c.id)).toContain('sights');
+  });
+  it('hat jede Sehenswürdigkeit und jedes Skigebiet im richtigen Land bzw. Bundesstaat', () => {
+    for (const p of places as { name: string; countryId: string; stateId?: string; lat: number; lon: number }[]) {
+      const country = areaById('countries', p.countryId);
+      expect(country, p.name).toBeTruthy();
+      // Toleranz wegen vereinfachter Küsten (kleine Inseln, Hafenstädte)
+      expect(distanceToAreaKm(p, country!), p.name).toBeLessThan(40);
+      if (p.stateId) expect(distanceToAreaKm(p, areaById('states', p.stateId)!), p.name).toBeLessThan(10);
+    }
+  });
+  it('gibt den Bonus auch direkt am Ziel auf einer Insel, die die Karte nicht zeigt', () => {
+    const bora = targetPool('oceania', 'sights', 'medium').find((t) => t.name === 'Bora Bora')!;
+    expect(measureGuess({ lat: -16.5, lon: -151.74 }, bora).bonus).toBe(AREA_BONUS);
   });
   it('hat 50 Bundesstaaten und 50 Hauptstädte', () => {
     expect(targetPool('usa', 'areas', 'medium')).toHaveLength(50);
@@ -139,5 +159,21 @@ describe('Game', () => {
   it('wertet Gebiets-Ziele mit 0 km, wenn der Pin drin ist', () => {
     const t: Target = { id: 'x', name: 'Österreich', lat: 47.5, lon: 14.5, rank: 1, area: { layer: 'countries', id: 'AUT' } };
     expect(measureGuess(GRAZ, t).score).toBe(1000);
+  });
+});
+
+describe('Datumsgrenze', () => {
+  it('misst über die Datumsgrenze den kurzen Weg', () => {
+    const apia = targetPool('world', 'capitals', 'medium').find((t) => t.name === 'Apia')!;
+    const suva = { lat: -18.14, lon: 178.44 };
+    expect(measureGuess(suva, apia).distanceKm).toBeGreaterThan(1100);
+    expect(measureGuess(suva, apia).distanceKm).toBeLessThan(1200);
+  });
+  it('dreht die Karte nur, wenn Punkte auf beiden Seiten der Naht liegen', () => {
+    // Mitte 11° O → Naht bei 169° W
+    expect(recenterAcrossSeam([16, 48], 11)).toBeNull();
+    expect(recenterAcrossSeam([178, -175], 11)).toBeNull(); // Fidschi + Tonga: beide rechts der Naht
+    const c = recenterAcrossSeam([-157, 178], 11)!; // Hawaii + Fidschi: über die Naht
+    expect(c).toBeCloseTo(-169.5, 1); // Mitte zwischen 178° O und 157° W
   });
 });

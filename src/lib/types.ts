@@ -7,7 +7,7 @@ export interface LatLon {
 export type AreaLayer = 'countries' | 'states';
 
 export type RegionId = 'world' | 'europe' | 'africa' | 'asia' | 'oceania' | 'usa';
-export type Category = 'areas' | 'capitals' | 'mixed';
+export type Category = 'areas' | 'capitals' | 'mixed' | 'ski' | 'sights';
 export type DifficultyId = 'easy' | 'medium' | 'hard';
 
 /** Ein Ziel, das gesucht wird: ein Ort (Stadt) oder ein Gebiet (Land, Bundesstaat). */
