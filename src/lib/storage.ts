@@ -64,6 +64,7 @@ export interface Settings {
   category?: Category;
   difficulty?: DifficultyId;
   players?: 1 | 2;
+  online?: boolean;
   rounds?: number;
 }
 
@@ -81,4 +82,59 @@ export function saveSettings(s: Settings) {
   } catch {
     /* egal */
   }
+}
+
+const ACTIVE_ROOM_KEY = 'pinpoint.activeRoom.v1';
+const OWN_ROOMS_KEY = 'pinpoint.ownRooms.v1';
+/** So lange wird angeboten, in ein unterbrochenes Online-Duell zurückzukehren. */
+const RESUME_MS = 3 * 60 * 60 * 1000;
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    return (JSON.parse(localStorage.getItem(key) ?? 'null') as T | null) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* egal */
+  }
+}
+
+export function saveActiveRoom(code: string) {
+  writeJson(ACTIVE_ROOM_KEY, { code, at: Date.now() });
+}
+
+export function loadActiveRoom(): string | null {
+  const v = readJson<{ code: string; at: number } | null>(ACTIVE_ROOM_KEY, null);
+  return v && v.at > Date.now() - RESUME_MS ? v.code : null;
+}
+
+export function clearActiveRoom() {
+  try {
+    localStorage.removeItem(ACTIVE_ROOM_KEY);
+  } catch {
+    /* egal */
+  }
+}
+
+/** Selbst angelegte Räume merken, damit sie später aufgeräumt werden können. */
+export function rememberOwnRoom(code: string) {
+  writeJson(OWN_ROOMS_KEY, { ...readJson<Record<string, number>>(OWN_ROOMS_KEY, {}), [code]: Date.now() });
+}
+
+export function forgetOwnRoom(code: string) {
+  const rooms = readJson<Record<string, number>>(OWN_ROOMS_KEY, {});
+  delete rooms[code];
+  writeJson(OWN_ROOMS_KEY, rooms);
+}
+
+export function ownRoomsOlderThan(ms: number): string[] {
+  return Object.entries(readJson<Record<string, number>>(OWN_ROOMS_KEY, {}))
+    .filter(([, at]) => at < Date.now() - ms)
+    .map(([code]) => code);
 }

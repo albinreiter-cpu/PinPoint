@@ -1,0 +1,81 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        // Raum anlegen (auch über einen abgelaufenen, > 24 h alten) oder als Ersteller löschen.
+        ".write": "auth != null && ((newData.child('pub/host').val() === auth.uid && !newData.child('guesses').exists() && (!data.exists() || data.child('pub/created').val() < now - 86400000)) || (!newData.exists() && data.child('pub/host').val() === auth.uid))",
+        ".validate": "$code.matches(/^[A-HJKMNP-Z2-9]{5}$/)",
+        "pub": {
+          ".read": "auth != null",
+          ".validate": "newData.hasChildren(['host', 'created', 'size', 'config', 'seats'])",
+          "host": { ".validate": "newData.isString()" },
+          "created": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+          "size": { ".validate": "newData.isString() && newData.val().matches(/^[2-8]$/)" },
+          "config": {
+            ".validate": "newData.hasChildren(['region', 'category', 'difficulty', 'rounds'])",
+            "region": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "category": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "difficulty": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "rounds": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 20" },
+            "$other": { ".validate": false }
+          },
+          "seats": {
+            "$seat": {
+              // Freien Platz nehmen (nur vor Spielstart; auch den eines Mitspielers, der offline ist) oder den eigenen ändern.
+              ".write": "auth != null && data.parent().parent().child('host').exists() && ((data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)) || (newData.child('uid').val() === auth.uid && !data.parent().parent().child('current').exists() && $seat < data.parent().parent().child('size').val() && (!data.exists() || ($seat !== '0' && data.child('online').val() === false))))",
+              ".validate": "$seat.matches(/^[0-7]$/) && newData.hasChildren(['uid', 'name', 'online'])",
+              "uid": { ".validate": "newData.isString()" },
+              "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" },
+              "online": { ".validate": "newData.isBoolean()" },
+              "left": { ".validate": "newData.isBoolean()" },
+              "$other": { ".validate": false }
+            }
+          },
+          "current": {
+            ".write": "auth != null && data.parent().child('host').val() === auth.uid",
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "games": {
+            "$game": {
+              ".write": "auth != null && data.parent().parent().child('host').val() === auth.uid && !data.exists()",
+              ".validate": "$game.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['targets'])",
+              "targets": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+              "$other": { ".validate": false }
+            }
+          },
+          "progress": {
+            "$game": {
+              "$uid": {
+                ".write": "auth != null && $uid === auth.uid && data.parent().parent().parent().child('games').child($game).exists()",
+                "done": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" },
+                "ready": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20" },
+                "again": { ".validate": "newData.isBoolean()" },
+                "$other": { ".validate": false }
+              }
+            }
+          },
+          "$other": { ".validate": false }
+        },
+        "guesses": {
+          "$game": {
+            "$round": {
+              // Die Pins der anderen sieht nur, wer den eigenen schon fix gesetzt hat.
+              ".read": "auth != null && data.child(auth.uid).exists()",
+              "$uid": {
+                ".write": "auth != null && $uid === auth.uid && !data.exists() && newData.exists() && root.child('rooms').child($code).child('pub/games').child($game).exists()",
+                ".validate": "$round.matches(/^[0-9]{1,2}$/) && (newData.child('none').val() === true || newData.hasChildren(['lat', 'lon']))",
+                "lat": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+                "lon": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+                "none": { ".validate": "newData.val() === true" },
+                "$other": { ".validate": false }
+              }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

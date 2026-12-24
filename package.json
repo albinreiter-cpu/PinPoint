@@ -9,9 +9,13 @@
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run",
+    "emulators": "npx firebase-tools@16 emulators:start --only auth,database --project demo-pinpoint",
+    "dev:online": "VITE_FIREBASE_EMULATOR=1 vite",
+    "test:rules": "npx firebase-tools@16 emulators:exec --only auth,database --project demo-pinpoint \"vitest run --config vitest.rules.config.ts\"",
     "data": "node scripts/build-data.mjs"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tsconfig/svelte": "^5.0.9",
     "@types/d3-geo": "^3.1.1",
@@ -36,6 +40,7 @@
     "d3-selection": "^3.0.1",
     "d3-transition": "^3.0.2",
     "d3-zoom": "^3.0.1",
+    "firebase": "^13.5.1",
     "topojson-client": "^3.1.0"
   }
 }

@@ -8,10 +8,11 @@ import type { Category, Difficulty, DifficultyId, Guess, LatLon, Player, Region,
 /**
  * guess:    aktueller Spieler setzt seinen Pin
  * handover: Gerät an nächsten Spieler weitergeben (Hot-Seat, Pins verdeckt)
+ * waiting:  eigener Pin ist gesetzt, warten auf die anderen (Online-Duell)
  * reveal:   Auflösung der Runde
  * finished: Spielende
  */
-export type Phase = 'guess' | 'handover' | 'reveal' | 'finished';
+export type Phase = 'guess' | 'handover' | 'waiting' | 'reveal' | 'finished';
 
 export interface GameConfig {
   region: RegionId;
@@ -60,14 +61,14 @@ export class Game {
   /** Noch nicht bestätigter Pin des aktuellen Spielers. */
   pending = $state<LatLon | null>(null);
 
-  constructor(config: GameConfig, random: () => number = Math.random) {
+  constructor(config: GameConfig, random: () => number = Math.random, fixedTargets?: Target[]) {
     this.config = config;
     this.region = getRegion(config.region);
     this.difficulty = getDifficulty(config.difficulty);
     this.players = config.players;
     this.key = modeKey(config.region, config.category, config.difficulty);
     this.title = modeTitle(config.region, config.category);
-    const targets = pickTargets(targetPool(config.region, config.category, config.difficulty), config.rounds, random);
+    const targets = fixedTargets ?? pickTargets(targetPool(config.region, config.category, config.difficulty), config.rounds, random);
     this.rounds = targets.map((target) => ({ target, guesses: config.players.map(() => null) }));
   }
 
@@ -96,7 +97,7 @@ export class Game {
     this.commit(this.pending);
   }
 
-  private commit(point: LatLon | null) {
+  protected commit(point: LatLon | null) {
     this.round.guesses[this.playerIndex] = measureGuess(point, this.round.target, this.region.decayKm);
     this.pending = null;
     if (this.playerIndex < this.players.length - 1) {

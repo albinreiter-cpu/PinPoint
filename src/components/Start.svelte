@@ -2,9 +2,21 @@
   import { categoriesFor, CATEGORIES, DIFFICULTIES, getRegion, modeKey, REGIONS, targetPool } from '../lib/modes';
   import { PLAYER_COLORS, type GameConfig } from '../lib/game.svelte';
   import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
+  import { onlineAvailable } from '../lib/online/config';
+  import type { RoomConfig } from '../lib/online/room';
   import type { Category, DifficultyId, RegionId } from '../lib/types';
 
-  let { onstart }: { onstart: (c: GameConfig) => void } = $props();
+  interface Props {
+    onstart: (c: GameConfig) => void;
+    /** Online-Duell mit den gewählten Einstellungen anlegen. */
+    oncreate: (name: string, config: RoomConfig) => void;
+    /** Bildschirm zum Beitreten öffnen. */
+    onjoin: () => void;
+    /** Code eines unterbrochenen Duells. */
+    resumeCode: string | null;
+    onresume: () => void;
+  }
+  let { onstart, oncreate, onjoin, resumeCode, onresume }: Props = $props();
 
   const saved = loadPlayerNames();
   const settings = loadSettings();
@@ -17,6 +29,7 @@
     DIFFICULTIES.some((d) => d.id === settings.difficulty) ? settings.difficulty! : 'medium',
   );
   let playerCount = $state<1 | 2>(settings.players ?? 1);
+  let online = $state(onlineAvailable && !!settings.online);
   let rounds = $state(settings.rounds ?? 10);
   let names = $state([saved[0] ?? 'Spieler 1', saved[1] ?? 'Spieler 2']);
 
@@ -31,13 +44,19 @@
   const difficultyObj = $derived(DIFFICULTIES.find((d) => d.id === difficulty)!);
   const highscores = $derived(getHighscores(modeKey(region, category, difficulty)).slice(0, 5));
 
+  function setPlayers(count: 1 | 2, isOnline = false) {
+    playerCount = count;
+    online = isOnline;
+  }
+
   function go() {
     const players = names.slice(0, playerCount).map((n, i) => ({
       name: n.trim() || `Spieler ${i + 1}`,
       color: PLAYER_COLORS[i],
     }));
     savePlayerNames(names);
-    saveSettings({ region, category, difficulty, players: playerCount, rounds });
+    saveSettings({ region, category, difficulty, players: playerCount, online, rounds });
+    if (online) return oncreate(players[0].name, { region, category, difficulty, rounds });
     onstart({ region, category, difficulty, players, rounds });
   }
 </script>
@@ -50,6 +69,13 @@
       <p>Setz deinen Pin. Wer näher dran ist, gewinnt.</p>
     </div>
   </header>
+
+  {#if resumeCode}
+    <button class="primary" onclick={onresume}>Zurück ins Duell {resumeCode}</button>
+  {/if}
+  {#if onlineAvailable}
+    <button onclick={onjoin}>Online-Duell beitreten</button>
+  {/if}
 
   <section>
     <h2>Region</h2>
@@ -82,8 +108,11 @@
   <section>
     <h2>Spieler</h2>
     <div class="seg">
-      <button class={{ selected: playerCount === 1 }} onclick={() => (playerCount = 1)}>1 Spieler</button>
-      <button class={{ selected: playerCount === 2 }} onclick={() => (playerCount = 2)}>2 Spieler (ein Gerät)</button>
+      <button class={{ selected: !online && playerCount === 1 }} onclick={() => setPlayers(1)}>1 Spieler</button>
+      <button class={{ selected: !online && playerCount === 2 }} onclick={() => setPlayers(2)}>2 Spieler (ein Gerät)</button>
+      {#if onlineAvailable}
+        <button class={{ selected: online }} onclick={() => setPlayers(1, true)}>Online</button>
+      {/if}
     </div>
     <div class="names">
       {#each { length: playerCount } as _, i (i)}
@@ -104,7 +133,7 @@
     </div>
   </section>
 
-  <button class="primary start" onclick={go}>Spiel starten</button>
+  <button class="primary start" onclick={go}>{online ? 'Online-Duell erstellen' : 'Spiel starten'}</button>
 
   <section>
     <h2>Highscores · {regionObj.title}, {CATEGORIES.find((c) => c.id === category)!.title(regionObj)}, {difficultyObj.title}</h2>
