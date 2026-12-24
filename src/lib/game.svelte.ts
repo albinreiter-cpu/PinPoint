@@ -22,7 +22,7 @@ export interface GameConfig {
   rounds: number;
 }
 
-export const PLAYER_COLORS = ['#ff5a4e', '#3fa7ff'];
+export const PLAYER_COLORS = ['#ff5a4e', '#3fa7ff', '#2fbf71', '#b07cff', '#ff8c1a', '#ff6fc3', '#12b5b0', '#c08457'];
 
 function inArea(point: LatLon, area: { layer: 'countries' | 'states'; id: string }): boolean {
   const f = areaById(area.layer, area.id);
@@ -38,13 +38,19 @@ export function measureGuess(point: LatLon | null, target: Target, decayKm = 150
   return { point, distanceKm, score: scoreForDistance(distanceKm, decayKm) + bonus, bonus };
 }
 
-/** Index des Rundensiegers, oder null bei Gleichstand bzw. Einzelspieler. */
+/** Spieler mit Pin, der nächste zuerst. Wer in dieser Runde (noch) nichts gesetzt hat, fehlt. */
+export function roundRanking(round: Round): number[] {
+  return round.guesses
+    .flatMap((g, i) => (g ? [{ i, km: g.distanceKm }] : []))
+    .sort((a, b) => a.km - b.km)
+    .map((x) => x.i);
+}
+
+/** Index des Rundensiegers, oder null bei Gleichstand bzw. weniger als zwei Pins. */
 export function roundWinner(round: Round): number | null {
-  const guesses = round.guesses;
-  if (guesses.length < 2 || guesses.some((g) => !g)) return null;
-  const [a, b] = guesses as Guess[];
-  if (Math.abs(a.distanceKm - b.distanceKm) < 0.5) return null;
-  return a.distanceKm < b.distanceKm ? 0 : 1;
+  const [first, second] = roundRanking(round);
+  if (second === undefined) return null;
+  return round.guesses[second]!.distanceKm - round.guesses[first]!.distanceKm < 0.5 ? null : first;
 }
 
 export class Game {
@@ -77,6 +83,10 @@ export class Game {
   }
   get isMultiplayer() {
     return this.players.length > 1;
+  }
+  /** Ab drei Spielern zählen die Punkte statt der Rundensiege. */
+  get isParty() {
+    return this.players.length > 2;
   }
   get isLastRound() {
     return this.roundIndex === this.rounds.length - 1;
@@ -141,10 +151,22 @@ export class Game {
     });
   }
 
-  /** Gesamtsieger im 2-Spieler-Modus: meiste Rundensiege, bei Gleichstand weniger Gesamt-km. */
+  /** Spieler nach Gesamtpunkten, bei Gleichstand nach Rundensiegen (Party-Modus). */
+  standings(): number[] {
+    const t = this.totals();
+    return t.map((_, i) => i).sort((a, b) => t[b].score - t[a].score || t[b].wins - t[a].wins);
+  }
+
+  /** Gesamtsieger. Zu zweit: meiste Rundensiege, bei Gleichstand weniger Gesamt-km. Party: meiste Punkte. */
   winner(): number | null {
     if (!this.isMultiplayer) return null;
-    const [a, b] = this.totals();
+    const totals = this.totals();
+    if (this.isParty) {
+      const [first, second] = this.standings();
+      const tie = totals[first].score === totals[second].score && totals[first].wins === totals[second].wins;
+      return tie ? null : first;
+    }
+    const [a, b] = totals;
     if (a.wins !== b.wins) return a.wins > b.wins ? 0 : 1;
     if (Math.abs(a.km - b.km) < 0.5) return null;
     return a.km < b.km ? 0 : 1;

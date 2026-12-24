@@ -3,7 +3,8 @@ import type { Category, DifficultyId, RegionId } from '../types';
 /** Zeichen für Raumcodes, ohne leicht verwechselbare (0/O, 1/I/L). */
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const CODE_LENGTH = 5;
-export const DUEL_SIZE = 2;
+/** Plätze pro Raum; mehr als 8 lassen die Datenbank-Regeln nicht zu. */
+export const ROOM_SIZE = 8;
 
 export interface RoomConfig {
   region: RegionId;
@@ -63,17 +64,39 @@ export function seatList(room: RoomData): SeatEntry[] {
 export interface OnlineView {
   phase: 'guess' | 'waiting' | 'reveal' | 'finished';
   round: number;
+  /** Runden, die die anderen ohne diesen Spieler gespielt haben; sie zählen für ihn als leer. */
+  missed: number[];
 }
 
 /**
  * Leitet aus dem Fortschritt aller Spieler ab, was dieses Gerät zeigt. Es gibt keinen zentralen Spielleiter:
- * Eine Runde beginnt, sobald alle die vorige Auflösung weggetippt haben.
+ * Eine Runde beginnt, sobald alle Anwesenden die vorige Auflösung weggetippt haben.
+ *
+ * present: Spieler, auf die gewartet wird (ohne jene, die weg oder länger offline sind).
+ * minRound: Runde, die dieses Gerät schon erreicht hat; zurück geht es nie, auch wenn ein Nachzügler wiederkommt.
  */
-export function deriveView(progress: Record<string, Progress>, uids: string[], me: string, rounds: number): OnlineView {
+export function deriveView(
+  progress: Record<string, Progress>,
+  present: string[],
+  me: string,
+  rounds: number,
+  minRound = 0,
+): OnlineView {
   const ready = (uid: string) => progress[uid]?.ready ?? 0;
   const done = (uid: string) => progress[uid]?.done ?? 0;
-  if (ready(me) >= rounds) return { phase: 'finished', round: rounds - 1 };
-  const round = Math.min(rounds - 1, ...uids.map(ready));
-  if (done(me) <= round) return { phase: 'guess', round };
-  return { phase: uids.every((u) => done(u) > round) ? 'reveal' : 'waiting', round };
+  if (ready(me) >= rounds) return { phase: 'finished', round: rounds - 1, missed: [] };
+  const everyoneReady = Math.min(ready(me), ...present.map(ready));
+  // Hat jemand in einer Runde schon gesetzt, ist sie für alle eröffnet.
+  const opened = Math.max(0, ...Object.keys(progress).map(done)) - 1;
+  const round = Math.min(rounds - 1, Math.max(minRound, everyoneReady, opened));
+  const missed = Array.from({ length: Math.max(0, round - done(me)) }, (_, i) => done(me) + i);
+  if (done(me) <= round) return { phase: 'guess', round, missed };
+  return { phase: present.every((u) => done(u) > round) ? 'reveal' : 'waiting', round, missed };
+}
+
+/** Kurze Aufzählung: „Anna“, „Anna und Ben“, ab vier Namen „5 Spieler“. */
+export function listNames(list: { name: string }[]): string {
+  if (list.length > 3) return `${list.length} Spieler`;
+  const names = list.map((s) => s.name);
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} und ${names.at(-1)}`;
 }

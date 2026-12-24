@@ -25,13 +25,15 @@ import { clearActiveRoom, forgetOwnRoom, ownRoomsOlderThan, rememberOwnRoom, sav
 import type { LatLon, Target } from '../types';
 import { activeConfig, useEmulator } from './config';
 import { OnlineGame } from './game.svelte';
-import { deriveView, DUEL_SIZE, randomCode, seatList, type RoomConfig, type RoomData } from './room';
+import { deriveView, randomCode, ROOM_SIZE, seatList, type RoomConfig, type RoomData } from './room';
 
 /** Fehler mit einem Text, der direkt angezeigt werden kann. */
 export class OnlineError extends Error {}
 
 const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
 const TIMEOUT_MS = 12_000;
+/** So lange wartet eine Party auf jemanden, der offline ist. */
+export const OFFLINE_GRACE_MS = 20_000;
 
 let connection: Promise<{ db: Database; uid: string }> | null = null;
 
@@ -85,15 +87,31 @@ export class OnlineSession {
 
   readonly seats = $derived(this.room ? seatList(this.room) : []);
   readonly isHost = $derived.by(() => this.room?.host === this.uid);
+  readonly hostName = $derived.by(() => this.seats.find((s) => s.uid === this.room?.host)?.name ?? '');
   readonly others = $derived.by(() => this.seats.filter((s) => s.uid !== this.uid));
   private readonly progress = $derived(this.room?.progress?.[this.room.current ?? -1] ?? {});
   readonly wantsRematch = $derived.by(() => !!this.progress[this.uid]?.again);
   readonly rematchOffers = $derived(this.others.filter((s) => this.progress[s.uid]?.again));
-  /** Gegner, die in der aktuellen Runde schon gesetzt haben. */
-  readonly othersDone = $derived(
-    this.others.filter((s) => (this.progress[s.uid]?.done ?? 0) > (this.game?.roundIndex ?? 0)),
+  /** Mitspieler der laufenden Partie, die noch dabei sind. */
+  readonly opponents = $derived.by(() => this.others.filter((s) => !s.left && this.players.includes(s.uid)));
+  /** Mitspieler der laufenden Partie, die gegangen sind. */
+  readonly departed = $derived.by(() => this.others.filter((s) => s.left && this.players.includes(s.uid)));
+  /** Mitspieler, die in der aktuellen Runde schon gesetzt haben. */
+  readonly othersDone = $derived.by(() => this.opponents.filter((s) => this.doneRounds(s.uid) > this.roundNo));
+  /** Auf wen gerade gewartet wird: auf den Pin bzw. aufs Weitertippen. */
+  readonly pendingGuess = $derived.by(() => this.awaited.filter((s) => this.doneRounds(s.uid) <= this.roundNo));
+  readonly pendingNext = $derived.by(() =>
+    this.awaited.filter((s) => (this.progress[s.uid]?.ready ?? 0) <= this.roundNo),
   );
   readonly waitingForNext = $derived.by(() => (this.progress[this.uid]?.ready ?? 0) > (this.game?.roundIndex ?? 0));
+
+  /** Teilnehmer der laufenden Partie, Reihenfolge wie in game.players. */
+  private players = $state.raw<string[]>([]);
+  /** Länger offline: Eine Party spielt ohne sie weiter, bis sie zurück sind. */
+  private absent = $state.raw<string[]>([]);
+  private readonly awaited = $derived.by(() => this.opponents.filter((s) => !this.absent.includes(s.uid)));
+  private offlineSince = new Map<string, number>();
+  private absentTimer: ReturnType<typeof setTimeout> | undefined;
 
   private db: Database;
   private gameNo = -1;
@@ -122,7 +140,7 @@ export class OnlineSession {
             pub: {
               host: uid,
               created: serverTimestamp(),
-              size: String(DUEL_SIZE),
+              size: String(ROOM_SIZE),
               config,
               seats: { 0: { uid, name, online: true } },
             },
@@ -146,9 +164,9 @@ export class OnlineSession {
     }
     const session = new OnlineSession(db, uid, code);
     const mine = seatList(room).find((s) => s.uid === uid);
-    if (mine?.left) throw new OnlineError('Du hast dieses Duell schon verlassen.');
+    if (mine?.left) throw new OnlineError('Du hast dieses Spiel schon verlassen.');
     if (!mine) {
-      if (room.current !== undefined) throw new OnlineError('Dieses Duell läuft schon.');
+      if (room.current !== undefined) throw new OnlineError('Dieses Spiel läuft schon.');
       if (!(await session.takeSeat(room, name))) throw new OnlineError('Dieser Raum ist schon voll.');
     }
     return session.attach();
@@ -166,6 +184,14 @@ export class OnlineSession {
       }
     }
     return false;
+  }
+
+  private get roundNo() {
+    return this.game?.roundIndex ?? 0;
+  }
+
+  private doneRounds(uid: string) {
+    return this.progress[uid]?.done ?? 0;
   }
 
   private path(p: string) {
@@ -222,7 +248,7 @@ export class OnlineSession {
 
     if (room.current !== this.gameNo && !this.openGame(room, room.current)) return;
     this.updateGame();
-    if (this.isHost && this.canRematch() && this.wantsRematch && this.rematchOffers.length === this.others.length) {
+    if (this.isHost && this.canRematch() && this.wantsRematch && this.rematchOffers.length === this.opponents.length) {
       void this.startGame(room.current + 1);
     }
   }
@@ -243,7 +269,9 @@ export class OnlineSession {
     }
     this.gameNo = no;
     this.stopGuesses();
-    const seats = seatList(room);
+    // Wer den Raum vor dieser Partie verlassen hat, spielt nicht mehr mit.
+    const seats = seatList(room).filter((s) => !s.left || room.progress?.[no]?.[s.uid]);
+    this.players = seats.map((s) => s.uid);
     this.game = new OnlineGame(
       {
         region,
@@ -265,18 +293,43 @@ export class OnlineSession {
   private updateGame() {
     const game = this.game;
     if (!game) return;
-    const mine = this.progress[this.uid]?.done ?? 0;
+    const mine = this.doneRounds(this.uid);
     for (let r = 0; r < Math.min(mine, game.rounds.length); r++) this.watchGuesses(this.gameNo, r);
     const total = game.rounds.length;
-    const uids = this.seats.map((s) => s.uid);
-    const active = this.seats.filter((s) => !s.left);
-    const unfinished = uids.some((u) => (this.progress[u]?.done ?? 0) < total);
-    if (active.length < 2 && unfinished) {
+    if (!this.opponents.length && this.players.some((u) => this.doneRounds(u) < total)) {
       game.forfeit = true;
       game.phase = 'finished';
       return;
     }
-    game.apply(deriveView(this.progress, active.map((s) => s.uid), this.uid, total));
+    this.updateAbsent();
+    const present = [this.uid, ...this.awaited.map((s) => s.uid)];
+    const view = deriveView(this.progress, present, this.uid, total, game.roundIndex);
+    if (view.missed.length) this.skipRounds(this.gameNo, view.missed);
+    game.apply(
+      view,
+      this.players.flatMap((u, i) => (this.doneRounds(u) > view.round ? [i] : [])),
+    );
+  }
+
+  /** Bestimmt, wer länger offline ist. Zu zweit (oder wenn sonst niemand da wäre) wird weiter gewartet. */
+  private updateAbsent() {
+    clearTimeout(this.absentTimer);
+    const now = Date.now();
+    const offline = this.opponents.filter((s) => !s.online).map((s) => s.uid);
+    for (const uid of this.offlineSince.keys()) if (!offline.includes(uid)) this.offlineSince.delete(uid);
+    for (const uid of offline) if (!this.offlineSince.has(uid)) this.offlineSince.set(uid, now);
+    const until = offline.map((uid) => this.offlineSince.get(uid)! + OFFLINE_GRACE_MS);
+    const absent = offline.filter((_, i) => until[i] <= now);
+    const next = absent.length < this.opponents.length ? absent : [];
+    if (next.join() !== this.absent.join()) this.absent = next;
+    const upcoming = until.filter((t) => t > now);
+    if (upcoming.length) this.absentTimer = setTimeout(() => this.updateGame(), Math.min(...upcoming) - now + 50);
+  }
+
+  private skipRounds(no: number, rounds: number[]) {
+    const values: Record<string, unknown> = { [`pub/progress/${no}/${this.uid}/done`]: rounds.at(-1)! + 1 };
+    for (const r of rounds) values[`guesses/${no}/${r}/${this.uid}`] = { none: true };
+    void this.send(values);
   }
 
   private watchGuesses(no: number, round: number) {
@@ -286,8 +339,8 @@ export class OnlineSession {
       this.path(`guesses/${key}`),
       (snap) => {
         const guesses = (snap.val() ?? {}) as Record<string, { lat: number; lon: number; none?: true }>;
-        this.seats.forEach((s, i) => {
-          const g = guesses[s.uid];
+        this.players.forEach((uid, i) => {
+          const g = guesses[uid];
           if (g) this.game?.setGuess(round, i, g.none ? null : { lat: g.lat, lon: g.lon });
         });
         this.updateGame();
@@ -321,11 +374,13 @@ export class OnlineSession {
   }
 
   canStart(): boolean {
-    return this.isHost && this.seats.length >= 2 && this.seats.every((s) => s.online);
+    return this.isHost && this.others.some((s) => s.online);
   }
 
   canRematch(): boolean {
-    return this.game?.phase === 'finished' && this.others.every((s) => !s.left);
+    if (this.game?.phase !== 'finished' || !this.opponents.length) return false;
+    // Zu zweit müssen beide wollen; in einer Party startet der Ersteller die nächste Partie.
+    return !this.game.isParty || this.isHost || this.opponents.some((s) => s.uid === this.room?.host);
   }
 
   start() {
@@ -342,7 +397,12 @@ export class OnlineSession {
   }
 
   rematch() {
-    if (this.canRematch()) void this.send({ [`pub/progress/${this.gameNo}/${this.uid}/again`]: true });
+    if (!this.canRematch()) return;
+    if (this.game?.isParty) {
+      if (this.isHost) void this.startGame(this.gameNo + 1);
+      return;
+    }
+    void this.send({ [`pub/progress/${this.gameNo}/${this.uid}/again`]: true });
   }
 
   /** Verlässt den Raum endgültig. */
@@ -369,6 +429,7 @@ export class OnlineSession {
     this.closed = reason;
     clearActiveRoom();
     this.stopGuesses();
+    clearTimeout(this.absentTimer);
     for (const stop of this.stops) stop();
     this.stops = [];
   }

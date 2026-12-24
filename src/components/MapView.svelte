@@ -13,6 +13,8 @@
     color: string;
     label?: string;
     kind: 'pin' | 'target' | 'label';
+    /** Anfangsbuchstabe im Pin, wenn viele Spieler auf der Karte sind. */
+    initial?: string;
   }
 
   interface Props {
@@ -32,6 +34,8 @@
     resetKey?: string | null;
     /** Vorübergehender Mittelmeridian (nur Weltkarte), z. B. damit Pin und Ziel über die Datumsgrenze zusammen sichtbar sind. */
     centerLon?: number | null;
+    /** Anteil der Höhe, den die Auflösung unten verdeckt. */
+    bottomShare?: number;
   }
 
   let {
@@ -45,6 +49,7 @@
     fitKey = null,
     resetKey = null,
     centerLon = null,
+    bottomShare = 0.32,
   }: Props = $props();
 
   const WIDTH = 1000;
@@ -199,7 +204,7 @@
     // Oben (Frage) und unten (Ergebnis) liegen Bedienelemente über der Karte.
     const v = vb;
     const top = v.h * 0.2;
-    const bottom = v.h * 0.32;
+    const bottom = v.h * bottomShare;
     const side = v.w * 0.1;
     const w = Math.max(maxX - minX, 1);
     const h = Math.max(maxY - minY, 1);
@@ -270,7 +275,11 @@
               stroke="#fff"
               stroke-width="2"
             />
-            <circle cy="-22" r="4.5" fill="#fff" />
+            {#if m.initial}
+              <text class="initial" y="-17.5" text-anchor="middle">{m.initial}</text>
+            {:else}
+              <circle cy="-22" r="4.5" fill="#fff" />
+            {/if}
           {/if}
           {#if m.label}
             <text y={m.kind === 'target' ? 26 : m.kind === 'label' ? 5 : 16} text-anchor="middle">{m.label}</text>
@@ -343,6 +352,9 @@
   }
   .marker {
     pointer-events: none;
+  }
+  .marker text.initial {
+    stroke-width: 2.5px;
   }
   .marker text {
     font-size: 13px;

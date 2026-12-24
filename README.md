@@ -1,6 +1,6 @@
 # PinPoint
 
-Geographie-Spiel für 1–2 Spieler: Setz deinen Pin auf der Karte – wer näher dran ist, gewinnt die Runde.
+Geographie-Spiel für 1–8 Spieler: Setz deinen Pin auf der Karte – wer näher dran ist, gewinnt die Runde.
 
 **Spielen:** https://albinreiter-cpu.github.io/PinPoint/
 
@@ -27,11 +27,16 @@ Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, USA**. Gesucht w
 
 Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal gespeichert.
 
-## Online-Duell
+## Online spielen
 
-Unter „Spieler“ **Online** wählen und ein Duell erstellen, dann den Raumcode oder Link teilen. Beide sehen dieselben Ziele
-und setzen gleichzeitig ihren Pin; aufgedeckt wird, sobald beide fertig sind. Wer kurz die Verbindung verliert oder die
-App schließt, kann ins laufende Duell zurück. Danach gibt es eine Revanche im selben Raum.
+Unter „Spieler“ **2–8 Spieler (online)** wählen und ein Spiel erstellen, dann QR-Code, Raumcode oder Link teilen. Alle
+sehen dieselben Ziele und setzen gleichzeitig ihren Pin; aufgedeckt wird, sobald alle fertig sind.
+
+- **Duell (2 Spieler):** Es zählen die Rundensiege. Danach gibt es auf Wunsch beider eine Revanche.
+- **Party (3 bis 8 Spieler):** Es zählen die Punkte, mit Rangliste. Die nächste Partie startet, wer den Raum erstellt hat.
+
+Wer kurz die Verbindung verliert oder die App schließt, kann ins laufende Spiel zurück. Eine Party wartet 20 Sekunden auf
+Spieler, die offline sind, und spielt dann ohne sie weiter; versäumte Runden zählen 0 Punkte. Ein Duell wartet.
 
 Die Räume liegen in einer Firebase Realtime Database (Spark-Tarif), die Anmeldung ist anonym. Zum Einrichten:
 

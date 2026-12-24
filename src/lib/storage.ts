@@ -86,7 +86,7 @@ export function saveSettings(s: Settings) {
 
 const ACTIVE_ROOM_KEY = 'pinpoint.activeRoom.v1';
 const OWN_ROOMS_KEY = 'pinpoint.ownRooms.v1';
-/** So lange wird angeboten, in ein unterbrochenes Online-Duell zurückzukehren. */
+/** So lange wird angeboten, in ein unterbrochenes Online-Spiel zurückzukehren. */
 const RESUME_MS = 3 * 60 * 60 * 1000;
 
 function readJson<T>(key: string, fallback: T): T {
