@@ -5,20 +5,50 @@
   import { formatKm, MAX_ROUND_SCORE, AREA_BONUS } from '../lib/scoring';
   import { addHighscore } from '../lib/storage';
   import { recenterAcrossSeam } from '../lib/geo';
+  import type { OnlineSession } from '../lib/online/session.svelte';
 
-  let { game, onrestart, onquit }: { game: Game; onrestart: () => void; onquit: () => void } = $props();
+  interface Props {
+    game: Game;
+    onrestart: () => void;
+    onquit: () => void;
+    /** Nur beim Online-Duell. */
+    session?: OnlineSession | null;
+  }
+  let { game, onrestart, onquit, session = null }: Props = $props();
 
   let map: MapView;
   let highscoreRank = $state<number | null>(null);
   let savedHighscore = false;
+  let confirmQuit = $state(false);
 
   const player = $derived(game.players[game.playerIndex]);
+  /** Wer beim Online-Duell gerade fehlt bzw. worauf gewartet wird. */
+  const names = (list: { name: string }[]) => list.map((s) => s.name).join(', ');
+  const offline = $derived(session?.others.filter((s) => !s.online && !s.left) ?? []);
+  const gone = $derived(session?.others.filter((s) => s.left) ?? []);
+  const notice = $derived.by(() => {
+    if (!session || game.phase === 'finished') return null;
+    if (!session.connected) return 'Verbindung unterbrochen, wird wiederhergestellt …';
+    if (offline.length) return `${names(offline)} ist gerade offline.`;
+    if (game.phase === 'guess' && session.othersDone.length) return `${names(session.othersDone)} hat schon gesetzt.`;
+    return null;
+  });
+
+  function quit() {
+    if (session && game.phase !== 'finished') confirmQuit = true;
+    else onquit();
+  }
+
   const target = $derived(game.round.target);
   const timeLimit = $derived(game.difficulty.timeLimit);
 
   const markers = $derived.by<Marker[]>(() => {
     if (game.phase === 'guess') {
       return game.pending ? [{ point: game.pending, color: player.color, kind: 'pin' }] : [];
+    }
+    if (game.phase === 'waiting') {
+      const own = game.round.guesses[game.playerIndex]?.point;
+      return own ? [{ point: own, color: player.color, kind: 'pin' }] : [];
     }
     if (game.phase === 'reveal') {
       const list: Marker[] = [];
@@ -93,7 +123,7 @@
   });
 
   function onKey(e: KeyboardEvent) {
-    if (e.key !== 'Enter') return;
+    if (e.key !== 'Enter' || confirmQuit) return;
     if (game.phase === 'guess') game.confirm();
     else if (game.phase === 'handover') game.ready();
     else if (game.phase === 'reveal') game.next();
@@ -120,7 +150,7 @@
   </div>
 
   <div class="top">
-    <button class="icon" onclick={onquit} aria-label="Spiel beenden">✕</button>
+    <button class="icon" onclick={quit} aria-label="Spiel beenden">✕</button>
     {#if game.phase !== 'finished'}
       <div class="prompt">
         <div class="meta">
@@ -137,6 +167,7 @@
           <div class="target">{target.name}</div>
           {#if target.hint}<div class="hint">{target.hint}</div>{/if}
         {/if}
+        {#if notice}<div class="notice">{notice}</div>{/if}
         {#if remaining !== null}
           <div class={['timer', { low: remaining < 5 }]}>
             <div class="bar" style="width: {(remaining / (timeLimit ?? 1)) * 100}%"></div>
@@ -159,6 +190,10 @@
       <button class="primary wide" disabled={!game.pending} onclick={() => game.confirm()}>
         {game.pending ? 'Pin bestätigen' : 'Noch kein Pin gesetzt'}
       </button>
+    </div>
+  {:else if game.phase === 'waiting'}
+    <div class="bottom">
+      <p class="help">Dein Pin sitzt. Warte auf {names(session?.others ?? [])} …</p>
     </div>
   {:else if game.phase === 'handover'}
     <div class="overlay">
@@ -192,8 +227,12 @@
           {/if}
         {/each}
       </ul>
-      <button class="primary wide" onclick={() => game.next()}>
-        {game.isLastRound ? 'Ergebnis anzeigen' : 'Nächste Runde'}
+      <button class="primary wide" disabled={session?.waitingForNext} onclick={() => game.next()}>
+        {#if session?.waitingForNext}
+          Warte auf {names(session.others)} …
+        {:else}
+          {game.isLastRound ? 'Ergebnis anzeigen' : 'Nächste Runde'}
+        {/if}
       </button>
     </div>
   {:else if game.phase === 'finished'}
@@ -207,6 +246,9 @@
             {totals[0].score.toLocaleString('de-AT')} Punkte
           {/if}
         </h2>
+        {#if gone.length}
+          <p class="center small">{names(gone)} hat das Duell verlassen.</p>
+        {/if}
         {#if !game.isMultiplayer}
           <p class="center small">
             von {maxScore.toLocaleString('de-AT')} möglichen
@@ -236,9 +278,31 @@
             </li>
           {/each}
         </ol>
+        {#if session?.rematchOffers.length && !session.wantsRematch}
+          <p class="center">{names(session.rematchOffers)} möchte eine Revanche!</p>
+        {/if}
         <div class="row">
           <button onclick={onquit}>Menü</button>
-          <button class="primary" onclick={onrestart}>Nochmal</button>
+          {#if !session}
+            <button class="primary" onclick={onrestart}>Nochmal</button>
+          {:else if session.canRematch()}
+            <button class="primary" disabled={session.wantsRematch} onclick={() => session.rematch()}>
+              {session.wantsRematch ? `Warte auf ${names(session.others)} …` : 'Revanche'}
+            </button>
+          {/if}
+        </div>
+      </div>
+    </div>
+  {/if}
+
+  {#if confirmQuit}
+    <div class="overlay">
+      <div class="card center">
+        <h2>Duell verlassen?</h2>
+        <p>Du gibst damit auf und kannst nicht mehr zurück.</p>
+        <div class="row">
+          <button onclick={onquit}>Verlassen</button>
+          <button class="primary" onclick={() => (confirmQuit = false)}>Weiterspielen</button>
         </div>
       </div>
     </div>
@@ -296,6 +360,11 @@
   }
   .hint {
     color: var(--muted);
+  }
+  .notice {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: #ffd23f;
   }
   .timer {
     margin-top: 0.45rem;

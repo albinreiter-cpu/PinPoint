@@ -1,0 +1,375 @@
+import { initializeApp } from 'firebase/app';
+import {
+  connectAuthEmulator,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  signInAnonymously,
+  browserLocalPersistence,
+} from 'firebase/auth';
+import {
+  connectDatabaseEmulator,
+  get,
+  getDatabase,
+  onDisconnect,
+  onValue,
+  ref,
+  remove,
+  serverTimestamp,
+  set,
+  update,
+  type Database,
+} from 'firebase/database';
+import { PLAYER_COLORS } from '../game.svelte';
+import { pickTargets, targetPool } from '../modes';
+import { clearActiveRoom, forgetOwnRoom, ownRoomsOlderThan, rememberOwnRoom, saveActiveRoom } from '../storage';
+import type { LatLon, Target } from '../types';
+import { activeConfig, useEmulator } from './config';
+import { OnlineGame } from './game.svelte';
+import { deriveView, DUEL_SIZE, randomCode, seatList, type RoomConfig, type RoomData } from './room';
+
+/** Fehler mit einem Text, der direkt angezeigt werden kann. */
+export class OnlineError extends Error {}
+
+const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
+const TIMEOUT_MS = 12_000;
+
+let connection: Promise<{ db: Database; uid: string }> | null = null;
+
+function connect() {
+  connection ??= (async () => {
+    if (!activeConfig) throw new OnlineError('Der Online-Modus ist noch nicht eingerichtet.');
+    const app = initializeApp(activeConfig);
+    const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
+    const db = getDatabase(app);
+    if (useEmulator) {
+      connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+      connectDatabaseEmulator(db, '127.0.0.1', 9000);
+    }
+    await auth.authStateReady();
+    const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+    return { db, uid: user.uid };
+  })();
+  // Nach einem Fehlschlag (z. B. offline) darf der nächste Versuch neu anmelden.
+  connection.catch(() => (connection = null));
+  return connection;
+}
+
+/** Firebase wartet ohne Internet endlos; für Aktionen mit Rückmeldung brechen wir nach einer Weile ab. */
+function withTimeout<T>(p: Promise<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(
+      () => reject(new OnlineError('Keine Verbindung zum Server. Bist du online?')),
+      TIMEOUT_MS,
+    );
+    p.then(resolve, reject).finally(() => clearTimeout(t));
+  });
+}
+
+const isDenied = (e: unknown) => /permission[_ ]denied/i.test(String((e as { code?: string })?.code ?? e));
+
+export function errorText(e: unknown): string {
+  if (e instanceof OnlineError) return e.message;
+  console.error(e);
+  if (/network-request-failed/.test(String(e))) return 'Keine Verbindung zum Server. Bist du online?';
+  return 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.';
+}
+
+export class OnlineSession {
+  readonly code: string;
+  readonly uid: string;
+  room = $state.raw<RoomData | null>(null);
+  game = $state.raw<OnlineGame | null>(null);
+  connected = $state(true);
+  /** Grund, warum die Sitzung zu Ende ist (Raum geschlossen, Platz verloren). */
+  closed = $state<string | null>(null);
+
+  readonly seats = $derived(this.room ? seatList(this.room) : []);
+  readonly isHost = $derived.by(() => this.room?.host === this.uid);
+  readonly others = $derived.by(() => this.seats.filter((s) => s.uid !== this.uid));
+  private readonly progress = $derived(this.room?.progress?.[this.room.current ?? -1] ?? {});
+  readonly wantsRematch = $derived.by(() => !!this.progress[this.uid]?.again);
+  readonly rematchOffers = $derived(this.others.filter((s) => this.progress[s.uid]?.again));
+  /** Gegner, die in der aktuellen Runde schon gesetzt haben. */
+  readonly othersDone = $derived(
+    this.others.filter((s) => (this.progress[s.uid]?.done ?? 0) > (this.game?.roundIndex ?? 0)),
+  );
+  readonly waitingForNext = $derived.by(() => (this.progress[this.uid]?.ready ?? 0) > (this.game?.roundIndex ?? 0));
+
+  private db: Database;
+  private gameNo = -1;
+  private starting = false;
+  private announced = false;
+  private stops: (() => void)[] = [];
+  private guessStops = new Map<string, () => void>();
+
+  private constructor(db: Database, uid: string, code: string) {
+    this.db = db;
+    this.uid = uid;
+    this.code = code;
+  }
+
+  static async create(name: string, config: RoomConfig): Promise<OnlineSession> {
+    const { db, uid } = await withTimeout(connect());
+    for (const old of ownRoomsOlderThan(ROOM_TTL_MS)) {
+      forgetOwnRoom(old);
+      remove(ref(db, `rooms/${old}`)).catch(() => {});
+    }
+    for (let attempt = 0; ; attempt++) {
+      const code = randomCode();
+      try {
+        await withTimeout(
+          set(ref(db, `rooms/${code}`), {
+            pub: {
+              host: uid,
+              created: serverTimestamp(),
+              size: String(DUEL_SIZE),
+              config,
+              seats: { 0: { uid, name, online: true } },
+            },
+          }),
+        );
+        rememberOwnRoom(code);
+        return new OnlineSession(db, uid, code).attach();
+      } catch (e) {
+        // Abgelehnt heißt meist: Code ist schon vergeben.
+        if (!isDenied(e) || attempt >= 4) throw e;
+      }
+    }
+  }
+
+  /** Tritt einem Raum bei; wer schon einen Platz hat, kehrt ins laufende Spiel zurück. */
+  static async join(code: string, name: string): Promise<OnlineSession> {
+    const { db, uid } = await withTimeout(connect());
+    const room = (await withTimeout(get(ref(db, `rooms/${code}/pub`)))).val() as RoomData | null;
+    if (!room || room.created < Date.now() - ROOM_TTL_MS) {
+      throw new OnlineError(`Den Raum ${code} gibt es nicht (mehr). Stimmt der Code?`);
+    }
+    const session = new OnlineSession(db, uid, code);
+    const mine = seatList(room).find((s) => s.uid === uid);
+    if (mine?.left) throw new OnlineError('Du hast dieses Duell schon verlassen.');
+    if (!mine) {
+      if (room.current !== undefined) throw new OnlineError('Dieses Duell läuft schon.');
+      if (!(await session.takeSeat(room, name))) throw new OnlineError('Dieser Raum ist schon voll.');
+    }
+    return session.attach();
+  }
+
+  private async takeSeat(room: RoomData, name: string): Promise<boolean> {
+    const taken = new Map(seatList(room).map((s) => [s.index, s]));
+    for (let i = 1; i < Number(room.size); i++) {
+      if (taken.get(i)?.online) continue;
+      try {
+        await withTimeout(set(ref(this.db, `rooms/${this.code}/pub/seats/${i}`), { uid: this.uid, name, online: true }));
+        return true;
+      } catch (e) {
+        if (!isDenied(e)) throw e;
+      }
+    }
+    return false;
+  }
+
+  private path(p: string) {
+    return ref(this.db, `rooms/${this.code}/${p}`);
+  }
+
+  private get mySeat() {
+    return this.seats.find((s) => s.uid === this.uid);
+  }
+
+  private attach(): this {
+    saveActiveRoom(this.code);
+    this.stops.push(
+      onValue(
+        this.path('pub'),
+        (snap) => {
+          this.room = snap.val() as RoomData | null;
+          this.sync();
+        },
+        () => this.end('Die Verbindung zum Raum wurde beendet.'),
+      ),
+      onValue(ref(this.db, '.info/connected'), (snap) => {
+        this.connected = snap.val() === true;
+        if (this.connected) this.announce();
+      }),
+    );
+    return this;
+  }
+
+  /** Meldet diesen Spieler als online und hinterlegt am Server, was bei Verbindungsabbruch passieren soll. */
+  private announce() {
+    const seat = this.mySeat;
+    if (!seat || seat.left) return;
+    const online = this.path(`pub/seats/${seat.index}/online`);
+    onDisconnect(online)
+      .set(false)
+      .then(() => set(online, true))
+      .catch(() => {});
+  }
+
+  private sync() {
+    const room = this.room;
+    if (this.closed) return;
+    if (!room) return this.end('Der Raum wurde geschlossen.');
+    const seat = this.mySeat;
+    if (!seat) return this.end('Dein Platz wurde inzwischen vergeben.');
+    // Der erste Stand kann nach dem Verbindungsereignis kommen; außerdem kann eine alte, abgerissene
+    // Verbindung uns nachträglich auf offline setzen.
+    if (this.connected && !seat.left && (!this.announced || !seat.online)) {
+      this.announced = true;
+      this.announce();
+    }
+    if (room.current === undefined) return;
+
+    if (room.current !== this.gameNo && !this.openGame(room, room.current)) return;
+    this.updateGame();
+    if (this.isHost && this.canRematch() && this.wantsRematch && this.rematchOffers.length === this.others.length) {
+      void this.startGame(room.current + 1);
+    }
+  }
+
+  private openGame(room: RoomData, no: number): boolean {
+    const { region, category, difficulty } = room.config;
+    let targets: (Target | undefined)[] = [];
+    try {
+      // „Mittel“ enthält alle Ziele.
+      const byId = new Map(targetPool(region, category, 'medium').map((t) => [t.id, t]));
+      targets = (room.games?.[no]?.targets ?? '').split('|').map((id) => byId.get(id));
+    } catch {
+      /* unbekannter Modus: gleiche Behandlung wie unbekannte Ziele */
+    }
+    if (!targets.length || targets.some((t) => !t)) {
+      this.end('Ihr verwendet unterschiedliche Versionen. Bitte beide die App neu laden.');
+      return false;
+    }
+    this.gameNo = no;
+    this.stopGuesses();
+    const seats = seatList(room);
+    this.game = new OnlineGame(
+      {
+        region,
+        category,
+        difficulty,
+        rounds: targets.length,
+        players: seats.map((s) => ({ name: s.name, color: PLAYER_COLORS[s.index % PLAYER_COLORS.length] })),
+      },
+      targets as Target[],
+      seats.findIndex((s) => s.uid === this.uid),
+      {
+        guess: (round, point) => this.sendGuess(no, round, point),
+        ready: (n) => this.send({ [`pub/progress/${no}/${this.uid}/ready`]: n }),
+      },
+    );
+    return true;
+  }
+
+  private updateGame() {
+    const game = this.game;
+    if (!game) return;
+    const mine = this.progress[this.uid]?.done ?? 0;
+    for (let r = 0; r < Math.min(mine, game.rounds.length); r++) this.watchGuesses(this.gameNo, r);
+    const total = game.rounds.length;
+    const uids = this.seats.map((s) => s.uid);
+    const active = this.seats.filter((s) => !s.left);
+    const unfinished = uids.some((u) => (this.progress[u]?.done ?? 0) < total);
+    if (active.length < 2 && unfinished) {
+      game.forfeit = true;
+      game.phase = 'finished';
+      return;
+    }
+    game.apply(deriveView(this.progress, active.map((s) => s.uid), this.uid, total));
+  }
+
+  private watchGuesses(no: number, round: number) {
+    const key = `${no}/${round}`;
+    if (this.guessStops.has(key)) return;
+    const stop = onValue(
+      this.path(`guesses/${key}`),
+      (snap) => {
+        const guesses = (snap.val() ?? {}) as Record<string, { lat: number; lon: number; none?: true }>;
+        this.seats.forEach((s, i) => {
+          const g = guesses[s.uid];
+          if (g) this.game?.setGuess(round, i, g.none ? null : { lat: g.lat, lon: g.lon });
+        });
+        this.updateGame();
+      },
+      () => {
+        // Kann direkt nach einer Unterbrechung passieren, wenn der eigene Pin noch nicht am Server ist.
+        setTimeout(() => {
+          if (this.closed || this.gameNo !== no) return;
+          this.guessStops.delete(key);
+          this.updateGame();
+        }, 1000);
+      },
+    );
+    this.guessStops.set(key, stop);
+  }
+
+  private stopGuesses() {
+    for (const stop of this.guessStops.values()) stop();
+    this.guessStops.clear();
+  }
+
+  private send(values: Record<string, unknown>): Promise<void> {
+    return update(this.path(''), values).catch((e) => console.error('Aktion abgelehnt', e));
+  }
+
+  private sendGuess(no: number, round: number, point: LatLon | null) {
+    void this.send({
+      [`guesses/${no}/${round}/${this.uid}`]: point ? { lat: point.lat, lon: point.lon } : { none: true },
+      [`pub/progress/${no}/${this.uid}/done`]: round + 1,
+    });
+  }
+
+  canStart(): boolean {
+    return this.isHost && this.seats.length >= 2 && this.seats.every((s) => s.online);
+  }
+
+  canRematch(): boolean {
+    return this.game?.phase === 'finished' && this.others.every((s) => !s.left);
+  }
+
+  start() {
+    if (this.canStart()) void this.startGame(0);
+  }
+
+  private async startGame(no: number) {
+    if (!this.room || this.starting) return;
+    this.starting = true;
+    const { region, category, difficulty, rounds } = this.room.config;
+    const targets = pickTargets(targetPool(region, category, difficulty), rounds);
+    await this.send({ [`pub/games/${no}`]: { targets: targets.map((t) => t.id).join('|') }, 'pub/current': no });
+    this.starting = false;
+  }
+
+  rematch() {
+    if (this.canRematch()) void this.send({ [`pub/progress/${this.gameNo}/${this.uid}/again`]: true });
+  }
+
+  /** Verlässt den Raum endgültig. */
+  leave() {
+    if (this.closed) return;
+    const seat = this.mySeat;
+    const { room } = this;
+    this.end('');
+    if (!seat || !room) return;
+    const seatRef = this.path(`pub/seats/${seat.index}`);
+    void onDisconnect(this.path(`pub/seats/${seat.index}/online`)).cancel();
+    const alone = this.others.every((s) => s.left);
+    if (this.isHost && (room.current === undefined || alone)) {
+      forgetOwnRoom(this.code);
+      remove(this.path('')).catch(() => {});
+    } else if (room.current === undefined) {
+      remove(seatRef).catch(() => {});
+    } else {
+      update(seatRef, { left: true, online: false }).catch(() => {});
+    }
+  }
+
+  private end(reason: string) {
+    this.closed = reason;
+    clearActiveRoom();
+    this.stopGuesses();
+    for (const stop of this.stops) stop();
+    this.stops = [];
+  }
+}

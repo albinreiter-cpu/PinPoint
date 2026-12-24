@@ -27,7 +27,20 @@ Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, USA**. Gesucht w
 
 Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal gespeichert.
 
-Geplant: Online-Duell mit Raumcode.
+## Online-Duell
+
+Unter „Spieler“ **Online** wählen und ein Duell erstellen, dann den Raumcode oder Link teilen. Beide sehen dieselben Ziele
+und setzen gleichzeitig ihren Pin; aufgedeckt wird, sobald beide fertig sind. Wer kurz die Verbindung verliert oder die
+App schließt, kann ins laufende Duell zurück. Danach gibt es eine Revanche im selben Raum.
+
+Die Räume liegen in einer Firebase Realtime Database (Spark-Tarif), die Anmeldung ist anonym. Zum Einrichten:
+
+1. Realtime Database anlegen und unter *Authentication → Sign-in method* **Anonymous** aktivieren.
+2. Inhalt von `database.rules.json` unter *Realtime Database → Rules* einfügen und veröffentlichen.
+3. Die `firebaseConfig` der Web-App (inklusive `databaseURL`) in `src/lib/online/config.ts` eintragen. Ohne sie ist der
+   Online-Modus ausgeblendet.
+
+Räume verfallen nach 24 Stunden. Gelöscht werden sie, wenn der Ersteller als Letzter geht oder später ein neues Duell anlegt.
 
 ## Entwicklung
 
@@ -37,6 +50,9 @@ npm run dev      # Entwicklungsserver
 npm test         # Unit-Tests
 npm run check    # Typprüfung
 npm run build    # Produktions-Build nach dist/
+npm run emulators   # lokaler Firebase-Emulator (braucht Java 25)
+npm run dev:online  # Entwicklungsserver gegen den Emulator
+npm run test:rules  # Tests der Datenbank-Regeln (startet den Emulator selbst)
 npm run data     # Kartendaten neu aus Natural Earth erzeugen
 ```
 
