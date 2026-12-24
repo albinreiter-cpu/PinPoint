@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { renderSVG } from 'uqr';
   import { PLAYER_COLORS } from '../lib/game.svelte';
   import { getDifficulty, modeTitle } from '../lib/modes';
   import { CODE_LENGTH, normalizeCode } from '../lib/online/room';
@@ -24,6 +25,7 @@
 
   const config = $derived(session?.room?.config);
   const link = $derived(session ? `${location.origin}${location.pathname}?raum=${session.code}` : '');
+  const qr = $derived(link ? `data:image/svg+xml,${encodeURIComponent(renderSVG(link))}` : '');
 
   function submit(e: SubmitEvent) {
     e.preventDefault();
@@ -33,7 +35,7 @@
   }
 
   async function share() {
-    const text = `Duell in PinPoint! Raumcode: ${session!.code}`;
+    const text = `Spiel mit mir PinPoint! Raumcode: ${session!.code}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: 'PinPoint', text, url: link });
@@ -50,7 +52,7 @@
 
 <main>
   {#if !session}
-    <h1>Online-Duell beitreten</h1>
+    <h1>Online-Spiel beitreten</h1>
     <form onsubmit={submit}>
       <label>
         Raumcode
@@ -73,11 +75,11 @@
     </form>
     <button onclick={onback}>Zurück</button>
   {:else if session.closed !== null}
-    <h1>Duell beendet</h1>
+    <h1>Spiel beendet</h1>
     <p>{session.closed}</p>
     <button class="primary" onclick={onback}>Zum Menü</button>
   {:else}
-    <h1>Online-Duell</h1>
+    <h1>Online-Spiel</h1>
     {#if config}
       <p class="muted">
         {modeTitle(config.region, config.category)} · {getDifficulty(config.difficulty).title} · {config.rounds} Runden
@@ -86,8 +88,10 @@
     <div class="share">
       <span class="muted">Raumcode</span>
       <strong data-testid="code">{session.code}</strong>
+      <img src={qr} alt="QR-Code zum Beitreten" width="168" height="168" />
       <button onclick={share}>{copied ? 'Kopiert!' : 'Einladung teilen'}</button>
     </div>
+    <p class="muted">{session.seats.length} von {session.room?.size} Plätzen besetzt{session.seats.length > 2 ? ' · es zählen die Punkte' : ''}</p>
     <ul>
       {#each session.seats as s (s.index)}
         <li style="--c: {PLAYER_COLORS[s.index % PLAYER_COLORS.length]}">
@@ -95,13 +99,13 @@
           {#if !s.online}<span class="muted">offline</span>{/if}
         </li>
       {/each}
-      {#if session.seats.length < 2}<li class="muted">Warte auf deinen Gegner …</li>{/if}
+      {#if session.seats.length < 2}<li class="muted">Warte auf Mitspieler …</li>{/if}
     </ul>
     {#if !session.connected}<p class="error" role="status">Verbindung wird hergestellt …</p>{/if}
     {#if session.isHost}
-      <button class="primary" disabled={!session.canStart()} onclick={() => session.start()}>Duell starten</button>
+      <button class="primary" disabled={!session.canStart()} onclick={() => session.start()}>{session.seats.length > 2 ? `Mit ${session.seats.length} Spielern starten` : 'Spiel starten'}</button>
     {:else}
-      <p class="muted">Gleich geht’s los, {session.others[0]?.name} startet das Duell.</p>
+      <p class="muted">Gleich geht’s los, {session.hostName} startet das Spiel.</p>
     {/if}
     <button onclick={onback}>Raum verlassen</button>
   {/if}
@@ -158,6 +162,10 @@
     font-size: 2.8rem;
     letter-spacing: 0.18em;
     margin-right: -0.18em;
+  }
+  .share img {
+    border-radius: 10px;
+    background: #fff;
   }
   ul {
     list-style: none;

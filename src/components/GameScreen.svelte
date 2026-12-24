@@ -1,17 +1,19 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import MapView, { type Marker } from './MapView.svelte';
-  import { roundWinner, type Game } from '../lib/game.svelte';
+  import { roundRanking, roundWinner, type Game } from '../lib/game.svelte';
+  import type { Round } from '../lib/types';
   import { formatKm, MAX_ROUND_SCORE, AREA_BONUS } from '../lib/scoring';
   import { addHighscore } from '../lib/storage';
   import { recenterAcrossSeam } from '../lib/geo';
+  import { listNames } from '../lib/online/room';
   import type { OnlineSession } from '../lib/online/session.svelte';
 
   interface Props {
     game: Game;
     onrestart: () => void;
     onquit: () => void;
-    /** Nur beim Online-Duell. */
+    /** Nur beim Online-Spiel. */
     session?: OnlineSession | null;
   }
   let { game, onrestart, onquit, session = null }: Props = $props();
@@ -22,15 +24,17 @@
   let confirmQuit = $state(false);
 
   const player = $derived(game.players[game.playerIndex]);
-  /** Wer beim Online-Duell gerade fehlt bzw. worauf gewartet wird. */
-  const names = (list: { name: string }[]) => list.map((s) => s.name).join(', ');
-  const offline = $derived(session?.others.filter((s) => !s.online && !s.left) ?? []);
-  const gone = $derived(session?.others.filter((s) => s.left) ?? []);
+  /** Wer beim Online-Spiel gerade fehlt bzw. worauf gewartet wird. */
+  const has = (list: unknown[]) => (list.length > 1 ? 'haben' : 'hat');
+  const offline = $derived(session?.opponents.filter((s) => !s.online) ?? []);
+  const gone = $derived(session?.departed ?? []);
   const notice = $derived.by(() => {
     if (!session || game.phase === 'finished') return null;
     if (!session.connected) return 'Verbindung unterbrochen, wird wiederhergestellt …';
-    if (offline.length) return `${names(offline)} ist gerade offline.`;
-    if (game.phase === 'guess' && session.othersDone.length) return `${names(session.othersDone)} hat schon gesetzt.`;
+    if (offline.length) return `Gerade offline: ${listNames(offline)}`;
+    if (game.phase === 'guess' && session.othersDone.length) {
+      return `${listNames(session.othersDone)} ${has(session.othersDone)} schon gesetzt.`;
+    }
     return null;
   });
 
@@ -54,7 +58,7 @@
       const list: Marker[] = [];
       list.push({ point: target, color: '#ffd23f', kind: target.area ? 'label' : 'target', label: target.name });
       game.round.guesses.forEach((g, i) => {
-        if (g?.point) list.push({ point: g.point, color: game.players[i].color, kind: 'pin' });
+        if (g?.point) list.push({ point: g.point, color: game.players[i].color, kind: 'pin', initial: game.isParty ? [...game.players[i].name][0]?.toUpperCase() : undefined });
       });
       return list;
     }
@@ -83,6 +87,9 @@
     game.phase === 'handover' || game.phase === 'guess' ? `${game.roundIndex}-${game.playerIndex}-${game.phase}` : null,
   );
 
+  const inOrder = (r: Round) => r.guesses.map((g, i) => ({ i, g }));
+  const ranked = (r: Round) => roundRanking(r).map((i) => ({ i, g: r.guesses[i] }));
+  const shown = $derived(game.isParty ? ranked(game.round) : inOrder(game.round));
   const winner = $derived(game.phase === 'reveal' ? roundWinner(game.round) : null);
   const totals = $derived(game.totals());
   const overall = $derived(game.phase === 'finished' ? game.winner() : null);
@@ -140,6 +147,7 @@
       showBorders={game.difficulty.showBorders}
       {highlight}
       {centerLon}
+      bottomShare={Math.min(0.5, 0.26 + 0.03 * game.players.length)}
       interactive={game.phase === 'guess'}
       onplace={(p) => game.place(p)}
       {markers}
@@ -193,7 +201,7 @@
     </div>
   {:else if game.phase === 'waiting'}
     <div class="bottom">
-      <p class="help">Dein Pin sitzt. Warte auf {names(session?.others ?? [])} …</p>
+      <p class="help">Dein Pin sitzt. Warte auf {listNames(session?.pendingGuess ?? [])} …</p>
     </div>
   {:else if game.phase === 'handover'}
     <div class="overlay">
@@ -212,24 +220,28 @@
         </p>
       {/if}
       <ul class="results">
-        {#each game.round.guesses as g, i (i)}
+        {#each shown as { i, g } (i)}
           {#if g}
             <li style="--c: {game.players[i].color}">
               <span class="dot"></span>
               <span class="name">{game.players[i].name}</span>
               <span class="km">
                 {#if !g.point}Zeit abgelaufen{:else if target.area && g.distanceKm === 0}Getroffen!{:else}{formatKm(g.distanceKm)}{/if}
-                {#if g.bonus}<span class="bonus">+{g.bonus} {target.bonusArea?.label}</span>{/if}
+                {#if g.bonus && !game.isParty}<span class="bonus">+{g.bonus} {target.bonusArea?.label}</span>{/if}
               </span>
               <span class="pts">+{g.score}</span>
-              {#if game.isMultiplayer}<span class="wins">{totals[i].wins} 🏆</span>{/if}
+              {#if game.isParty}
+                <span class="wins total">{totals[i].score.toLocaleString('de-AT')}</span>
+              {:else if game.isMultiplayer}
+                <span class="wins">{totals[i].wins} 🏆</span>
+              {/if}
             </li>
           {/if}
         {/each}
       </ul>
       <button class="primary wide" disabled={session?.waitingForNext} onclick={() => game.next()}>
         {#if session?.waitingForNext}
-          Warte auf {names(session.others)} …
+          Warte auf {listNames(session.pendingNext)} …
         {:else}
           {game.isLastRound ? 'Ergebnis anzeigen' : 'Nächste Runde'}
         {/if}
@@ -247,7 +259,7 @@
           {/if}
         </h2>
         {#if gone.length}
-          <p class="center small">{names(gone)} hat das Duell verlassen.</p>
+          <p class="center small">{listNames(gone)} {has(gone)} das Spiel verlassen.</p>
         {/if}
         {#if !game.isMultiplayer}
           <p class="center small">
@@ -256,12 +268,15 @@
           </p>
         {:else}
           <ul class="results">
-            {#each game.players as p, i (i)}
-              <li style="--c: {p.color}">
+            {#each game.isParty ? game.standings() : game.players.map((_, i) => i) as i, place (i)}
+              <li style="--c: {game.players[i].color}">
+                {#if game.isParty}<span class="place">{['🥇', '🥈', '🥉'][place] ?? `${place + 1}.`}</span>{/if}
                 <span class="dot"></span>
-                <span class="name">{p.name}</span>
-                <span class="km">{totals[i].wins} Siege</span>
-                <span class="pts">{formatKm(totals[i].km)}</span>
+                <span class="name">{game.players[i].name}</span>
+                <span class="km">{totals[i].wins} {totals[i].wins === 1 ? 'Sieg' : 'Siege'}</span>
+                <span class="pts">
+                  {game.isParty ? totals[i].score.toLocaleString('de-AT') : formatKm(totals[i].km)}
+                </span>
               </li>
             {/each}
           </ul>
@@ -271,7 +286,8 @@
             <li>
               <div class="rline">
                 <span class="rname">{r.target.name}</span>
-                {#each r.guesses as g, i (i)}
+                {#each game.isParty ? ranked(r).slice(0, 1) : inOrder(r) as { i, g } (i)}
+                  {#if game.isParty}<span class="best" style="color: {game.players[i].color}">{game.players[i].name}</span>{/if}
                   {#if g}<span class="rkm" style="color: {game.players[i].color}">{g.point ? formatKm(g.distanceKm) : '–'}</span>{/if}
                 {/each}
               </div>
@@ -279,15 +295,19 @@
           {/each}
         </ol>
         {#if session?.rematchOffers.length && !session.wantsRematch}
-          <p class="center">{names(session.rematchOffers)} möchte eine Revanche!</p>
+          <p class="center">{listNames(session.rematchOffers)} möchte eine Revanche!</p>
         {/if}
         <div class="row">
           <button onclick={onquit}>Menü</button>
           {#if !session}
             <button class="primary" onclick={onrestart}>Nochmal</button>
+          {:else if session.canRematch() && game.isParty}
+            <button class="primary" disabled={!session.isHost} onclick={() => session.rematch()}>
+              {session.isHost ? 'Nächste Partie' : `${session.hostName} startet neu`}
+            </button>
           {:else if session.canRematch()}
             <button class="primary" disabled={session.wantsRematch} onclick={() => session.rematch()}>
-              {session.wantsRematch ? `Warte auf ${names(session.others)} …` : 'Revanche'}
+              {session.wantsRematch ? `Warte auf ${listNames(session.opponents)} …` : 'Revanche'}
             </button>
           {/if}
         </div>
@@ -298,7 +318,7 @@
   {#if confirmQuit}
     <div class="overlay">
       <div class="card center">
-        <h2>Duell verlassen?</h2>
+        <h2>Spiel verlassen?</h2>
         <p>Du gibst damit auf und kannst nicht mehr zurück.</p>
         <div class="row">
           <button onclick={onquit}>Verlassen</button>
@@ -451,6 +471,20 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
+  }
+  .total {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .place {
+    width: 1.6rem;
+    text-align: center;
+  }
+  .best {
+    max-width: 6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .dot {
     width: 12px;

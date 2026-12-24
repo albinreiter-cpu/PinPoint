@@ -7,9 +7,9 @@ export interface OnlineActions {
   ready(roundsSeen: number): void;
 }
 
-/** Spiel über zwei Geräte: Der eigene Spieler rät lokal, alles Weitere kommt über apply() aus dem Raum. */
+/** Spiel über mehrere Geräte: Der eigene Spieler rät lokal, alles Weitere kommt über apply() aus dem Raum. */
 export class OnlineGame extends Game {
-  /** Ein Gegner hat vor dem Ende aufgegeben; dieser Spieler gewinnt kampflos. */
+  /** Alle anderen haben vor dem Ende aufgegeben; dieser Spieler gewinnt kampflos. */
   forfeit = $state(false);
   private actions: OnlineActions;
 
@@ -35,14 +35,15 @@ export class OnlineGame extends Game {
     if (r && !r.guesses[player]) r.guesses[player] = measureGuess(point, r.target, this.region.decayKm);
   }
 
-  apply(view: OnlineView) {
-    // Aufdecken erst, wenn auch die Pins der anderen angekommen sind.
-    const complete = this.rounds[view.round].guesses.every((g) => g);
+  /** expected: Spieler, die in dieser Runde gesetzt haben. Aufgedeckt wird erst, wenn ihre Pins angekommen sind. */
+  apply(view: OnlineView, expected: number[]) {
+    const complete = expected.every((i) => this.rounds[view.round].guesses[i]);
     this.roundIndex = view.round;
     this.phase = view.phase === 'reveal' && !complete ? 'waiting' : view.phase;
   }
 
   override winner(): number | null {
-    return this.forfeit ? this.playerIndex : super.winner();
+    // In einer Party gilt auch dann der Punktestand.
+    return this.forfeit && !this.isParty ? this.playerIndex : super.winner();
   }
 }

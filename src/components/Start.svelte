@@ -8,11 +8,11 @@
 
   interface Props {
     onstart: (c: GameConfig) => void;
-    /** Online-Duell mit den gewählten Einstellungen anlegen. */
+    /** Online-Spiel mit den gewählten Einstellungen anlegen. */
     oncreate: (name: string, config: RoomConfig) => void;
     /** Bildschirm zum Beitreten öffnen. */
     onjoin: () => void;
-    /** Code eines unterbrochenen Duells. */
+    /** Code eines unterbrochenen Spiels. */
     resumeCode: string | null;
     onresume: () => void;
   }
@@ -71,10 +71,10 @@
   </header>
 
   {#if resumeCode}
-    <button class="primary" onclick={onresume}>Zurück ins Duell {resumeCode}</button>
+    <button class="primary" onclick={onresume}>Zurück ins Spiel {resumeCode}</button>
   {/if}
   {#if onlineAvailable}
-    <button onclick={onjoin}>Online-Duell beitreten</button>
+    <button onclick={onjoin}>Online-Spiel beitreten</button>
   {/if}
 
   <section>
@@ -111,7 +111,7 @@
       <button class={{ selected: !online && playerCount === 1 }} onclick={() => setPlayers(1)}>1 Spieler</button>
       <button class={{ selected: !online && playerCount === 2 }} onclick={() => setPlayers(2)}>2 Spieler (ein Gerät)</button>
       {#if onlineAvailable}
-        <button class={{ selected: online }} onclick={() => setPlayers(1, true)}>Online</button>
+        <button class={{ selected: online }} onclick={() => setPlayers(1, true)}>2–8 Spieler (online)</button>
       {/if}
     </div>
     <div class="names">
@@ -133,7 +133,7 @@
     </div>
   </section>
 
-  <button class="primary start" onclick={go}>{online ? 'Online-Duell erstellen' : 'Spiel starten'}</button>
+  <button class="primary start" onclick={go}>{online ? 'Online-Spiel erstellen' : 'Spiel starten'}</button>
 
   <section>
     <h2>Highscores · {regionObj.title}, {CATEGORIES.find((c) => c.id === category)!.title(regionObj)}, {difficultyObj.title}</h2>
