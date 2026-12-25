@@ -14,6 +14,8 @@
           "created": { ".validate": "newData.val() === now || newData.val() === data.val()" },
           "size": { ".validate": "newData.isString() && newData.val().matches(/^[2-8]$/)" },
           "config": {
+            // Einstellungen ändert der Ersteller, solange keine Partie läuft.
+            ".write": "auth != null && data.parent().child('host').val() === auth.uid && !data.parent().child('current').exists() && newData.exists()",
             ".validate": "newData.hasChildren(['region', 'category', 'difficulty', 'rounds'])",
             "region": { ".validate": "newData.isString() && newData.val().length <= 20" },
             "category": { ".validate": "newData.isString() && newData.val().length <= 20" },

@@ -25,7 +25,7 @@ export interface Progress {
   done?: number;
   /** Anzahl der Runden, deren Auflösung der Spieler weggetippt hat. */
   ready?: number;
-  /** Möchte eine Revanche. */
+  /** Ist nach dieser Partie in die Lobby zurückgekehrt. */
   again?: boolean;
 }
 
@@ -59,6 +59,17 @@ export function seatList(room: RoomData): SeatEntry[] {
   return Object.entries(room.seats ?? {})
     .flatMap(([i, s]) => (s ? [{ ...s, index: Number(i) }] : []))
     .sort((a, b) => a.index - b.index);
+}
+
+/** Nummer der zuletzt gestarteten Partie, -1 vor der ersten. */
+export function lastGame(room: RoomData): number {
+  return Math.max(-1, ...Object.entries(room.games ?? {}).flatMap(([no, g]) => (g ? [Number(no)] : [])));
+}
+
+/** Hat bei der letzten Partie mitgespielt und ist noch nicht in die Lobby zurückgekehrt. */
+export function isWatching(room: RoomData, uid: string): boolean {
+  const p = room.progress?.[lastGame(room)]?.[uid];
+  return !!p && !p.again;
 }
 
 export interface OnlineView {

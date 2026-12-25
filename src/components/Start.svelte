@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { categoriesFor, CATEGORIES, DIFFICULTIES, getRegion, modeKey, REGIONS, targetPool } from '../lib/modes';
+  import ModeSettings from './ModeSettings.svelte';
+  import { getDifficulty, modeKey, modeTitle, validConfig } from '../lib/modes';
   import { PLAYER_COLORS, type GameConfig } from '../lib/game.svelte';
   import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
   import { onlineAvailable } from '../lib/online/config';
   import type { RoomConfig } from '../lib/online/room';
-  import type { Category, DifficultyId, RegionId } from '../lib/types';
 
   interface Props {
     onstart: (c: GameConfig) => void;
@@ -20,29 +20,12 @@
 
   const saved = loadPlayerNames();
   const settings = loadSettings();
-  const initialRegion: RegionId = REGIONS.some((r) => r.id === settings.region) ? settings.region! : 'world';
-  let region = $state<RegionId>(initialRegion);
-  let category = $state<Category>(
-    settings.category && categoriesFor(initialRegion).some((c) => c.id === settings.category) ? settings.category : 'capitals',
-  );
-  let difficulty = $state<DifficultyId>(
-    DIFFICULTIES.some((d) => d.id === settings.difficulty) ? settings.difficulty! : 'medium',
-  );
+  let config = $state.raw<RoomConfig>(validConfig(settings));
   let playerCount = $state<1 | 2>(settings.players ?? 1);
   let online = $state(onlineAvailable && !!settings.online);
-  let rounds = $state(settings.rounds ?? 10);
   let names = $state([saved[0] ?? 'Spieler 1', saved[1] ?? 'Spieler 2']);
 
-  const regionObj = $derived(getRegion(region));
-  const categories = $derived(categoriesFor(region));
-
-  function selectRegion(id: RegionId) {
-    region = id;
-    if (!categoriesFor(id).some((c) => c.id === category)) category = 'capitals';
-  }
-  const poolSize = $derived(targetPool(region, category, difficulty).length);
-  const difficultyObj = $derived(DIFFICULTIES.find((d) => d.id === difficulty)!);
-  const highscores = $derived(getHighscores(modeKey(region, category, difficulty)).slice(0, 5));
+  const highscores = $derived(getHighscores(modeKey(config.region, config.category, config.difficulty)).slice(0, 5));
 
   function setPlayers(count: 1 | 2, isOnline = false) {
     playerCount = count;
@@ -55,9 +38,9 @@
       color: PLAYER_COLORS[i],
     }));
     savePlayerNames(names);
-    saveSettings({ region, category, difficulty, players: playerCount, online, rounds });
-    if (online) return oncreate(players[0].name, { region, category, difficulty, rounds });
-    onstart({ region, category, difficulty, players, rounds });
+    saveSettings({ ...config, players: playerCount, online });
+    if (online) return oncreate(players[0].name, config);
+    onstart({ ...config, players });
   }
 </script>
 
@@ -77,66 +60,31 @@
     <button onclick={onjoin}>Online-Spiel beitreten</button>
   {/if}
 
-  <section>
-    <h2>Region</h2>
-    <div class="chips">
-      {#each REGIONS as r (r.id)}
-        <button class={{ selected: region === r.id }} onclick={() => selectRegion(r.id)}>{r.title}</button>
-      {/each}
-    </div>
-  </section>
-
-  <section>
-    <h2>Was wird gesucht?</h2>
-    <div class="chips">
-      {#each categories as c (c.id)}
-        <button class={{ selected: category === c.id }} onclick={() => (category = c.id)}>{c.title(regionObj)}</button>
-      {/each}
-    </div>
-  </section>
-
-  <section>
-    <h2>Schwierigkeit</h2>
-    <div class="seg">
-      {#each DIFFICULTIES as d (d.id)}
-        <button class={{ selected: difficulty === d.id }} onclick={() => (difficulty = d.id)}>{d.title}</button>
-      {/each}
-    </div>
-    <p class="note">{difficultyObj.description} · {poolSize} Ziele</p>
-  </section>
-
-  <section>
-    <h2>Spieler</h2>
-    <div class="seg">
-      <button class={{ selected: !online && playerCount === 1 }} onclick={() => setPlayers(1)}>1 Spieler</button>
-      <button class={{ selected: !online && playerCount === 2 }} onclick={() => setPlayers(2)}>2 Spieler (ein Gerät)</button>
-      {#if onlineAvailable}
-        <button class={{ selected: online }} onclick={() => setPlayers(1, true)}>2–8 Spieler (online)</button>
-      {/if}
-    </div>
-    <div class="names">
-      {#each { length: playerCount } as _, i (i)}
-        <label style="--c: {PLAYER_COLORS[i]}">
-          <span class="dot"></span>
-          <input bind:value={names[i]} maxlength="16" aria-label="Name Spieler {i + 1}" />
-        </label>
-      {/each}
-    </div>
-  </section>
-
-  <section>
-    <h2>Runden</h2>
-    <div class="seg">
-      {#each [5, 10, 15] as n (n)}
-        <button class={{ selected: rounds === n }} onclick={() => (rounds = n)}>{n}</button>
-      {/each}
-    </div>
-  </section>
+  <ModeSettings {config} onchange={(c) => (config = c)}>
+    <section>
+      <h2>Spieler</h2>
+      <div class="seg">
+        <button class={{ selected: !online && playerCount === 1 }} onclick={() => setPlayers(1)}>1 Spieler</button>
+        <button class={{ selected: !online && playerCount === 2 }} onclick={() => setPlayers(2)}>2 Spieler (ein Gerät)</button>
+        {#if onlineAvailable}
+          <button class={{ selected: online }} onclick={() => setPlayers(1, true)}>2–8 Spieler (online)</button>
+        {/if}
+      </div>
+      <div class="names">
+        {#each { length: playerCount } as _, i (i)}
+          <label style="--c: {PLAYER_COLORS[i]}">
+            <span class="dot"></span>
+            <input bind:value={names[i]} maxlength="16" aria-label="Name Spieler {i + 1}" />
+          </label>
+        {/each}
+      </div>
+    </section>
+  </ModeSettings>
 
   <button class="primary start" onclick={go}>{online ? 'Online-Spiel erstellen' : 'Spiel starten'}</button>
 
   <section>
-    <h2>Highscores · {regionObj.title}, {CATEGORIES.find((c) => c.id === category)!.title(regionObj)}, {difficultyObj.title}</h2>
+    <h2>Highscores · {modeTitle(config.region, config.category)}, {getDifficulty(config.difficulty).title}</h2>
     {#if highscores.length}
       <ol class="scores">
         {#each highscores as h, i (i)}
@@ -180,15 +128,6 @@
     letter-spacing: 0.08em;
     color: var(--muted);
     margin: 0 0 0.55rem;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-  .chips button {
-    padding: 0.6rem 0.9rem;
-    border: 2px solid transparent;
   }
   .selected {
     border-color: var(--accent) !important;
