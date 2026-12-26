@@ -10,13 +10,14 @@ Geographie-Spiel für 1–8 Spieler: Setz deinen Pin auf der Karte – wer nähe
 
 ## Spielmodi
 
-Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, USA**. Gesucht werden
+Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, Mittel- & Südamerika, USA**. Gesucht werden
 **Hauptstädte**, **Länder** (in den USA: **Bundesstaaten**), beides **gemischt**, **Skigebiete** oder
 **Sehenswürdigkeiten** (inkl. historischer Orte und Naturwunder). Skigebiete gibt es nur in Regionen mit genug Zielen
 (Welt, Europa, Asien, USA).
 
 - Länder und Bundesstaaten: Pin im Gebiet = 0 km und volle Punkte, sonst zählt die Distanz zur Grenze.
 - Hauptstädte, Skigebiete und Sehenswürdigkeiten: Distanz zum Ort, plus **200 Bonuspunkte**, wenn der Pin im richtigen Land bzw. Bundesstaat liegt.
+- Zu Mittel- & Südamerika zählen auch Mexiko und die Karibik.
 - Die Weltkarte ist auf 11° Ost zentriert, damit Ozeanien zusammenhängt. Liegen Pin und Ziel trotzdem auf beiden Seiten des Kartenrands, dreht sich die Karte bei der Auflösung, sodass die Linie den kürzeren Weg zeigt.
 
 | Schwierigkeit | Ziele | Grenzen | Zeit |

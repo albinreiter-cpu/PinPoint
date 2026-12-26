@@ -6,7 +6,7 @@ export interface LatLon {
 /** Geometrie-Ebenen der Karte. */
 export type AreaLayer = 'countries' | 'states';
 
-export type RegionId = 'world' | 'europe' | 'africa' | 'asia' | 'oceania' | 'usa';
+export type RegionId = 'world' | 'europe' | 'africa' | 'asia' | 'oceania' | 'latin-america' | 'usa';
 export type Category = 'areas' | 'capitals' | 'mixed' | 'ski' | 'sights';
 export type DifficultyId = 'easy' | 'medium' | 'hard';
 
