@@ -5,9 +5,12 @@
   import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
   import { onlineAvailable } from '../lib/online/config';
   import type { RoomConfig } from '../lib/online/room';
+  import type { RegionId } from '../lib/types';
 
   interface Props {
     onstart: (c: GameConfig) => void;
+    /** Trainingsmenü für die gewählte Region öffnen. */
+    ontrain: (region: RegionId) => void;
     /** Online-Spiel mit den gewählten Einstellungen anlegen. */
     oncreate: (name: string, config: RoomConfig) => void;
     /** Bildschirm zum Beitreten öffnen. */
@@ -16,7 +19,7 @@
     resumeCode: string | null;
     onresume: () => void;
   }
-  let { onstart, oncreate, onjoin, resumeCode, onresume }: Props = $props();
+  let { onstart, ontrain, oncreate, onjoin, resumeCode, onresume }: Props = $props();
 
   const saved = loadPlayerNames();
   const settings = loadSettings();
@@ -30,6 +33,11 @@
   function setPlayers(count: 1 | 2, isOnline = false) {
     playerCount = count;
     online = isOnline;
+  }
+
+  function train() {
+    saveSettings({ ...config, players: playerCount, online });
+    ontrain(config.region);
   }
 
   function go() {
@@ -82,6 +90,7 @@
   </ModeSettings>
 
   <button class="primary start" onclick={go}>{online ? 'Online-Spiel erstellen' : 'Spiel starten'}</button>
+  <button onclick={train}>Training: Karte in Ruhe lernen</button>
 
   <section>
     <h2>Highscores · {modeTitle(config.region, config.category)}, {getDifficulty(config.difficulty).title}</h2>

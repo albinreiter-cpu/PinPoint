@@ -5,6 +5,7 @@
   import type { Round } from '../lib/types';
   import { formatKm, MAX_ROUND_SCORE, AREA_BONUS } from '../lib/scoring';
   import { addHighscore } from '../lib/storage';
+  import { isKnown, recordAnswer } from '../lib/practice';
   import { recenterAcrossSeam } from '../lib/geo';
   import { listNames } from '../lib/online/room';
   import type { OnlineSession } from '../lib/online/session.svelte';
@@ -117,6 +118,18 @@
     }, 100);
   });
   onDestroy(() => clearInterval(timer));
+
+  // Eigene Fehler fürs Training merken. Zu zweit auf einem Gerät nicht, da gehören sie nicht zu einer Person.
+  // Nur Runden, die hier gespielt wurden: Nach einem Neuladen zählt dieselbe Auflösung nicht noch einmal.
+  let openRound = -1;
+  $effect(() => {
+    if (game.isMultiplayer && !session) return;
+    if (game.phase === 'guess') openRound = game.roundIndex;
+    if (game.phase !== 'reveal' || openRound !== game.roundIndex) return;
+    openRound = -1;
+    const guess = game.round.guesses[game.playerIndex];
+    if (guess) recordAnswer(target.id, isKnown(guess, target));
+  });
 
   $effect(() => {
     if (game.phase === 'finished' && !game.isMultiplayer && !savedHighscore) {

@@ -28,6 +28,18 @@ Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, Mittel- & Südam
 
 Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal gespeichert.
 
+## Training
+
+Unter **Training** auf der Startseite lernst du die Karte ohne Punkte und Zeitlimit, in jeder Region:
+
+- **Entdecken:** Auf ein Land (in den USA auf einen Bundesstaat) tippen und den Namen sehen.
+- **Karte füllen:** Alle Länder der Region suchen, Richtige werden grün. Der Zwischenstand bleibt gespeichert.
+- **Umgekehrt raten:** Ein Land leuchtet auf, du wählst den Namen oder die Hauptstadt aus vier Antworten.
+- **Fehler wiederholen:** Übt gezielt, was du nicht gewusst hast. Nach zwei richtigen Antworten in Folge gilt ein Ort als gelernt.
+
+Gemerkt werden Fehler aus dem Training, aus Einzelspielen und aus Online-Spielen (nur die eigenen), lokal auf dem Gerät.
+Ein Land gilt als Fehler, wenn der Pin nicht darin liegt, alle anderen Ziele ab 300 km Abstand.
+
 ## Online spielen
 
 Unter „Spieler“ **2–8 Spieler (online)** wählen und ein Spiel erstellen, dann QR-Code, Raumcode oder Link teilen. Alle

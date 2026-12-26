@@ -138,3 +138,28 @@ export function ownRoomsOlderThan(ms: number): string[] {
     .filter(([, at]) => at < Date.now() - ms)
     .map(([code]) => code);
 }
+
+const MISTAKES_KEY = 'pinpoint.mistakes.v1';
+const FILL_KEY = 'pinpoint.fill.v1';
+
+export interface Mistake {
+  misses: number;
+  /** Richtige Antworten in Folge seit dem letzten Fehler. */
+  streak: number;
+}
+
+/** Gemerkte Fehler, Schlüssel = Ziel-ID. */
+export const loadMistakes = () => readJson<Record<string, Mistake>>(MISTAKES_KEY, {});
+export const saveMistakes = (m: Record<string, Mistake>) => writeJson(MISTAKES_KEY, m);
+
+/** Zwischenstand von „Karte füllen“ in einer Region (Ziel-IDs). */
+export interface FillProgress {
+  found: string[];
+  /** Nicht auf Anhieb gewusst. */
+  missed: string[];
+}
+
+const loadAllFills = () => readJson<Partial<Record<RegionId, FillProgress>>>(FILL_KEY, {});
+export const loadFill = (region: RegionId): FillProgress => loadAllFills()[region] ?? { found: [], missed: [] };
+export const saveFill = (region: RegionId, progress: FillProgress) =>
+  writeJson(FILL_KEY, { ...loadAllFills(), [region]: progress });
