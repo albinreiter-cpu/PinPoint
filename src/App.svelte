@@ -1,15 +1,20 @@
 <script lang="ts">
   import Start from './components/Start.svelte';
   import GameScreen from './components/GameScreen.svelte';
+  import TrainingScreen from './components/TrainingScreen.svelte';
   import OnlineRoom from './components/OnlineRoom.svelte';
   import { Game, type GameConfig } from './lib/game.svelte';
   import { onlineAvailable } from './lib/online/config';
   import { normalizeCode, type RoomConfig } from './lib/online/room';
   import type { OnlineSession } from './lib/online/session.svelte';
-  import { clearActiveRoom, loadActiveRoom, loadPlayerNames } from './lib/storage';
+  import type { RegionId } from './lib/types';
+  import { clearActiveRoom, loadActiveRoom, loadPlayerNames, loadSettings, saveSettings } from './lib/storage';
 
   let game = $state<Game | null>(null);
   let lastConfig: GameConfig | null = null;
+
+  /** Region des laufenden Trainings. */
+  let training = $state<RegionId | null>(null);
 
   /** Online: erst joining (Code eingeben), dann session (Lobby und Spiel). */
   let joining = $state(false);
@@ -32,6 +37,12 @@
   function start(config: GameConfig) {
     lastConfig = config;
     game = new Game(config);
+  }
+
+  /** Die Startseite zeigt danach dieselbe Region. */
+  function changeTrainingRegion(region: RegionId) {
+    training = region;
+    saveSettings({ ...loadSettings(), region });
   }
 
   async function open(action: (m: typeof import('./lib/online/session.svelte')) => Promise<OnlineSession>) {
@@ -88,9 +99,12 @@
   {#key game}
     <GameScreen {game} onrestart={() => lastConfig && start(lastConfig)} onquit={() => (game = null)} />
   {/key}
+{:else if training}
+  <TrainingScreen regionId={training} onregion={changeTrainingRegion} onquit={() => (training = null)} />
 {:else}
   <Start
     onstart={start}
+    ontrain={(region) => (training = region)}
     oncreate={create}
     onjoin={() => {
       error = null;

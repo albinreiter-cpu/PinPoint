@@ -14,7 +14,8 @@ export function haversineKm(a: LatLon, b: LatLon): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-function* positions(geometry: Geometry): Generator<Position> {
+/** Alle Stützpunkte einer Geometrie. */
+export function* positions(geometry: Geometry): Generator<Position> {
   switch (geometry.type) {
     case 'Point':
       yield geometry.coordinates;

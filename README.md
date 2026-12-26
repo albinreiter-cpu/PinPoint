@@ -28,6 +28,12 @@ Regionen: **Welt, Europa, Afrika, Asien, Australien & Ozeanien, Mittel- & Südam
 
 Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal gespeichert.
 
+## Training
+
+Mit **Training** auf der Startseite lernst du die Karte ohne Punkte und Zeitlimit: Tippe auf ein Land (in den USA auf einen
+Bundesstaat), und der Name wird angezeigt. Die Region lässt sich direkt im Training wechseln. Bei kleinen Inseln und
+Kleinstaaten genügt es, knapp daneben zu tippen.
+
 ## Online spielen
 
 Unter „Spieler“ **2–8 Spieler (online)** wählen und ein Spiel erstellen, dann QR-Code, Raumcode oder Link teilen. Alle

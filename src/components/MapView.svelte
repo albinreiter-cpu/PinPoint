@@ -6,6 +6,7 @@
   import { onMount } from 'svelte';
   import type { MultiPoint } from 'geojson';
   import { getLayer } from '../lib/areas';
+  import { pickArea, type AreaHit } from '../lib/training';
   import type { AreaLayer, LatLon, MapView } from '../lib/types';
 
   export interface Marker {
@@ -23,6 +24,8 @@
     /** Klick auf die Karte setzt einen Punkt (nur wenn interactive). */
     interactive?: boolean;
     onplace?: (p: LatLon) => void;
+    /** Klick auf die Karte wählt das Gebiet an dieser Stelle aus (Training); null = keines getroffen. */
+    onpick?: (hit: AreaHit | null) => void;
     markers?: Marker[];
     /** Linien vom Pin zum Ziel. */
     lines?: { from: LatLon; to: LatLon; color: string }[];
@@ -43,6 +46,7 @@
     showBorders = true,
     interactive = false,
     onplace,
+    onpick,
     markers = [],
     lines = [],
     highlight = null,
@@ -116,6 +120,9 @@
     return { x: (WIDTH - w) / 2, y: (HEIGHT - h) / 2, w, h };
   });
 
+  /** Im Training ist die Beschriftung das Wichtigste: dort in echten Pixeln, auch am schmalen Handy. */
+  const markerScale = $derived(onpick && clientWidth > 0 ? vb.w / clientWidth : 1);
+
   let svg: SVGSVGElement;
   let layer: SVGGElement;
   let transform = $state<ZoomTransform>(zoomIdentity);
@@ -170,7 +177,7 @@
   });
 
   function handleClick(e: MouseEvent) {
-    if (!interactive || !onplace) return;
+    if (!onpick && !(interactive && onplace)) return;
     const pt = svg.createSVGPoint();
     pt.x = e.clientX;
     pt.y = e.clientY;
@@ -183,7 +190,9 @@
     // Nur Punkte, die wirklich auf der Karte liegen (Rückprojektion muss passen).
     const back = projection(ll);
     if (!back || Math.hypot(back[0] - local.x, back[1] - local.y) > 1) return;
-    onplace({ lon: ll[0], lat: ll[1] });
+    const point = { lon: ll[0], lat: ll[1] };
+    if (onpick) onpick(pickArea(view.layer, point, projection, ctm.a));
+    else onplace?.(point);
   }
 
   function zoomTo() {
@@ -240,7 +249,7 @@
     bind:this={svg}
     viewBox="{vb.x} {vb.y} {vb.w} {vb.h}"
     preserveAspectRatio="xMidYMid meet"
-    class={{ interactive }}
+    class={{ interactive, pick: !!onpick }}
     onclick={handleClick}
     role="img"
     aria-label="Karte"
@@ -264,7 +273,7 @@
         <path d={l.d} class="line" stroke={l.color} />
       {/each}
       {#each projectedMarkers as { m, x, y }, i (i)}
-        <g transform="translate({x},{y}) scale({1 / transform.k})" class="marker">
+        <g transform="translate({x},{y}) scale({markerScale / transform.k})" class="marker">
           {#if m.kind === 'target'}
             <circle r="9" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2.5" />
             <circle r="3" fill="#1b1b1b" />
@@ -307,6 +316,9 @@
   }
   svg.interactive {
     cursor: crosshair;
+  }
+  svg.pick {
+    cursor: pointer;
   }
   .ocean {
     fill: var(--ocean);
