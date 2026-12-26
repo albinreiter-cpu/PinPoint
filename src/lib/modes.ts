@@ -87,6 +87,15 @@ export const REGIONS: Region[] = [
     decayKm: 900,
     view: { layer: 'countries', projection: 'naturalEarth', rotate: -165, bounds: [[110, -48], [-168, 12]] },
   },
+  {
+    // Mit Mexiko und der Karibik. Der Ausschnitt reicht im Westen bis zur Osterinsel und lässt oben und unten Platz,
+    // damit die Frage am breiten Bildschirm nicht Mexiko und Kuba verdeckt.
+    id: 'latin-america',
+    title: 'Mittel- & Südamerika',
+    areaLabel: 'Länder',
+    decayKm: 700,
+    view: { layer: 'countries', projection: 'naturalEarth', rotate: 75, bounds: [[-118, -66], [-34, 48]] },
+  },
   { id: 'usa', title: 'USA', areaLabel: 'Bundesstaaten', decayKm: 350, view: { layer: 'states', projection: 'albersUsa' } },
 ];
 
@@ -135,12 +144,24 @@ export const DIFFICULTIES: Difficulty[] = [
 /** „Leicht“ enthält mindestens so viele Ziele (sofern vorhanden). */
 const MIN_POOL = 15;
 
-const CONTINENT: Partial<Record<RegionId, string>> = {
-  europe: 'Europe',
-  africa: 'Africa',
-  asia: 'Asia',
-  oceania: 'Oceania',
+const CONTINENTS: Partial<Record<RegionId, string[]>> = {
+  europe: ['Europe'],
+  africa: ['Africa'],
+  asia: ['Asia'],
+  oceania: ['Oceania'],
+  'latin-america': ['North America', 'South America'],
 };
+
+/** Länder, die trotz passendem Kontinent nicht zur Region gehören. */
+const EXCLUDED: Partial<Record<RegionId, string[]>> = {
+  'latin-america': ['USA', 'CAN'],
+};
+
+function inRegion(region: Region, countryId: string, continent?: string): boolean {
+  const continents = CONTINENTS[region.id];
+  if (!continents) return true;
+  return continent !== undefined && continents.includes(continent) && !EXCLUDED[region.id]?.includes(countryId);
+}
 
 const continentHint: Record<string, string> = {
   Europe: 'Land in Europa',
@@ -168,8 +189,7 @@ function areaTargets(region: Region): Target[] {
       rank: s.rank,
     }));
   }
-  const continent = CONTINENT[region.id];
-  const list = COUNTRIES.filter((c) => !continent || c.continent === continent);
+  const list = COUNTRIES.filter((c) => inRegion(region, c.id, c.continent));
   const ranks = rankBy(list, (c) => c.pop);
   return list.map((c) => ({
     id: `country-${c.id}`,
@@ -195,8 +215,7 @@ function capitalTargets(region: Region): Target[] {
       rank: stateRank.get(c.stateId) ?? 99,
     }));
   }
-  const continent = CONTINENT[region.id];
-  const list = CAPITALS.filter((c) => !continent || c.continent === continent);
+  const list = CAPITALS.filter((c) => inRegion(region, c.countryId, c.continent));
   const ranks = rankBy(list, (c) => c.pop);
   return list.map((c) => ({
     id: c.id,
@@ -210,12 +229,10 @@ function capitalTargets(region: Region): Target[] {
 }
 
 function placeTargets(region: Region, type: PlaceRecord['type']): Target[] {
-  const continent = CONTINENT[region.id];
   return PLACES.filter((p) => p.type === type)
     .filter((p) => {
       if (region.id === 'usa') return p.countryId === 'USA';
-      if (!continent) return true;
-      return areaById('countries', p.countryId)?.properties.continent === continent;
+      return inRegion(region, p.countryId, areaById('countries', p.countryId)?.properties.continent);
     })
     .map((p, i) => {
       const label = p.type === 'ski' ? 'Skigebiet' : (p.kind ?? 'Sehenswürdigkeit');

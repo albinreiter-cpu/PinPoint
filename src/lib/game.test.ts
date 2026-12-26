@@ -99,6 +99,14 @@ describe('modes', () => {
     const bora = targetPool('oceania', 'sights', 'medium').find((t) => t.name === 'Bora Bora')!;
     expect(measureGuess({ lat: -16.5, lon: -151.74 }, bora).bonus).toBe(AREA_BONUS);
   });
+  it('umfasst in Mittel- & Südamerika auch Mexiko und die Karibik, aber nicht USA und Kanada', () => {
+    const areas = targetPool('latin-america', 'areas', 'medium').map((t) => t.name);
+    expect(areas).toHaveLength(33);
+    for (const name of ['Mexiko', 'Kuba', 'Panama', 'Brasilien', 'Chile']) expect(areas).toContain(name);
+    for (const name of ['Vereinigte Staaten', 'Kanada']) expect(areas).not.toContain(name);
+    expect(targetPool('latin-america', 'capitals', 'medium')).toHaveLength(33);
+    expect(targetPool('latin-america', 'sights', 'medium').map((t) => t.name)).toContain('Machu Picchu');
+  });
   it('hat 50 Bundesstaaten und 50 Hauptstädte', () => {
     expect(targetPool('usa', 'areas', 'medium')).toHaveLength(50);
     expect(targetPool('usa', 'capitals', 'medium')).toHaveLength(50);
