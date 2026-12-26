@@ -78,7 +78,7 @@
   }
 </script>
 
-{#if session?.game && !session.closed}
+{#if session?.game && !session.inLobby && session.closed === null}
   {#key session.game}
     <GameScreen game={session.game} {session} onrestart={() => {}} onquit={leave} />
   {/key}

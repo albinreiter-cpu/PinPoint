@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { pickTargets, REGIONS, CATEGORIES, targetPool } from '../modes';
+import { pickTargets, REGIONS, CATEGORIES, targetPool, validConfig } from '../modes';
 import { OnlineGame } from './game.svelte';
 import { roundRanking, roundWinner } from '../game.svelte';
-import { deriveView, listNames, normalizeCode, randomCode, seatList, type RoomData } from './room';
+import { deriveView, isWatching, lastGame, listNames, normalizeCode, randomCode, seatList, type RoomData } from './room';
 
 describe('Raumcode', () => {
   it('ist nach dem Vereinheitlichen unverändert', () => {
@@ -32,6 +32,26 @@ it('seatList kommt mit Array, Objekt und Lücken zurecht', () => {
   const room = (seats: unknown) => ({ seats }) as RoomData;
   expect(seatList(room([s('a'), null, s('c')])).map((x) => x.index)).toEqual([0, 2]);
   expect(seatList(room({ 1: s('b'), 0: s('a') })).map((x) => x.uid)).toEqual(['a', 'b']);
+});
+
+it('erkennt, wer nach der letzten Partie noch beim Ergebnis ist', () => {
+  const room = (r: object) => r as RoomData;
+  expect(lastGame(room({}))).toBe(-1);
+  expect(isWatching(room({}), 'a')).toBe(false);
+  // Firebase liefert Partien ab Nummer 0 als Array.
+  const r = room({ games: [{ targets: 'x' }, { targets: 'y' }], progress: [{ c: { done: 1 } }, { a: { done: 1, again: true }, b: { done: 1 } }] });
+  expect(lastGame(r)).toBe(1);
+  expect(['a', 'b', 'c'].map((u) => isWatching(r, u))).toEqual([false, true, false]);
+});
+
+it('validConfig ersetzt eine Kategorie, die es in der Region nicht gibt', () => {
+  for (const r of REGIONS)
+    for (const c of CATEGORIES) {
+      const v = validConfig({ region: r.id, category: c.id, difficulty: 'hard', rounds: 5 });
+      expect(v).toMatchObject({ region: r.id, difficulty: 'hard', rounds: 5 });
+      expect(targetPool(v.region, v.category, 'medium').length).toBeGreaterThan(0);
+    }
+  expect(validConfig({})).toEqual({ region: 'world', category: 'capitals', difficulty: 'medium', rounds: 10 });
 });
 
 describe('deriveView', () => {

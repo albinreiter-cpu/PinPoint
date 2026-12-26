@@ -101,6 +101,27 @@ describe('Spiel', () => {
     await assertSucceeds(start());
     await assertFails(as('host').ref(`${ROOM}/pub/games/0`).set({ targets: 'x' }));
   });
+  it('lässt die Einstellungen nur den Ersteller und nur in der Lobby ändern', async () => {
+    const config = { region: 'europe', category: 'areas', difficulty: 'hard', rounds: 10 };
+    const change = (uid: string, c: object | null = config) => as(uid).ref(`${ROOM}/pub/config`).set(c);
+    await assertSucceeds(change('host'));
+    await assertFails(change('guest'));
+    await assertFails(change('host', { ...config, rounds: 99 }));
+    await assertFails(change('host', null));
+    await start();
+    await assertFails(change('host'));
+  });
+  it('öffnet den Raum nach der Partie wieder', async () => {
+    await start();
+    const back = (uid: string) => ({ [`pub/progress/0/${uid}/again`]: true, 'pub/current': null });
+    await assertFails(as('guest').ref(ROOM).update(back('guest')));
+    await assertSucceeds(as('host').ref(ROOM).update(back('host')));
+    await assertSucceeds(as('guest').ref(`${ROOM}/pub/progress/0/guest/again`).set(true));
+    await assertSucceeds(as('host').ref(`${ROOM}/pub/config/rounds`).set(10));
+    await as('guest').ref(`${ROOM}/pub/seats/1`).update({ left: true, online: false });
+    await assertSucceeds(join('eve'));
+    await assertSucceeds(as('host').ref(ROOM).update({ 'pub/games/1': { targets: 'c' }, 'pub/current': 1 }));
+  });
   it('zeigt den Pin des Gegners erst nach dem eigenen', async () => {
     await start();
     await assertSucceeds(guess('host'));

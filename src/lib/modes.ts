@@ -4,6 +4,7 @@ import states from '../data/states.json';
 import usCapitals from '../data/us-capitals.json';
 import places from '../data/places.json';
 import { areaById } from './areas';
+import type { RoomConfig } from './online/room';
 import type { Category, Difficulty, DifficultyId, Region, RegionId, Target } from './types';
 
 interface CountryRecord {
@@ -274,6 +275,17 @@ export function modeTitle(regionId: RegionId, category: Category): string {
   const region = getRegion(regionId);
   const cat = CATEGORIES.find((c) => c.id === category)!;
   return `${region.title}: ${cat.title(region)}`;
+}
+
+/** Ergänzt fehlende und ersetzt unbekannte oder nicht zusammenpassende Einstellungen. */
+export function validConfig(c: Partial<RoomConfig>): RoomConfig {
+  const region = REGIONS.find((r) => r.id === c.region)?.id ?? 'world';
+  return {
+    region,
+    category: categoriesFor(region).find((x) => x.id === c.category)?.id ?? 'capitals',
+    difficulty: DIFFICULTIES.find((d) => d.id === c.difficulty)?.id ?? 'medium',
+    rounds: c.rounds ?? 10,
+  };
 }
 
 /** Zieht n zufällige, verschiedene Ziele (Fisher-Yates). */

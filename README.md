@@ -32,8 +32,11 @@ Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal 
 Unter „Spieler“ **2–8 Spieler (online)** wählen und ein Spiel erstellen, dann QR-Code, Raumcode oder Link teilen. Alle
 sehen dieselben Ziele und setzen gleichzeitig ihren Pin; aufgedeckt wird, sobald alle fertig sind.
 
-- **Duell (2 Spieler):** Es zählen die Rundensiege. Danach gibt es auf Wunsch beider eine Revanche.
-- **Party (3 bis 8 Spieler):** Es zählen die Punkte, mit Rangliste. Die nächste Partie startet, wer den Raum erstellt hat.
+- **Duell (2 Spieler):** Es zählen die Rundensiege.
+- **Party (3 bis 8 Spieler):** Es zählen die Punkte, mit Rangliste.
+
+Nach der Partie führt **Revanche** alle zurück in die Lobby desselben Raums. Wer ihn erstellt hat, kann dort die
+Einstellungen ändern und startet die nächste Partie; solange können auch neue Mitspieler einsteigen.
 
 Wer kurz die Verbindung verliert oder die App schließt, kann ins laufende Spiel zurück. Eine Party wartet 20 Sekunden auf
 Spieler, die offline sind, und spielt dann ohne sie weiter; versäumte Runden zählen 0 Punkte. Ein Duell wartet.
@@ -42,6 +45,7 @@ Die Räume liegen in einer Firebase Realtime Database (Spark-Tarif), die Anmeldu
 
 1. Realtime Database anlegen und unter *Authentication → Sign-in method* **Anonymous** aktivieren.
 2. Inhalt von `database.rules.json` unter *Realtime Database → Rules* einfügen und veröffentlichen.
+   Das ist nach jeder Änderung an dieser Datei nötig, und zwar vor dem Deployment der App.
 3. Die `firebaseConfig` der Web-App (inklusive `databaseURL`) in `src/lib/online/config.ts` eintragen. Ohne sie ist der
    Online-Modus ausgeblendet.
 

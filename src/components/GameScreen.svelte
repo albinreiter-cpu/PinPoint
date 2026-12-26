@@ -294,20 +294,18 @@
             </li>
           {/each}
         </ol>
-        {#if session?.rematchOffers.length && !session.wantsRematch}
-          <p class="center">{listNames(session.rematchOffers)} möchte eine Revanche!</p>
+        {#if session?.rematchOffers.length}
+          <p class="center">
+            {listNames(session.rematchOffers)} {session.rematchOffers.length > 1 ? 'warten' : 'wartet'} in der Lobby auf eine Revanche!
+          </p>
         {/if}
         <div class="row">
           <button onclick={onquit}>Menü</button>
           {#if !session}
             <button class="primary" onclick={onrestart}>Nochmal</button>
-          {:else if session.canRematch() && game.isParty}
-            <button class="primary" disabled={!session.isHost} onclick={() => session.rematch()}>
-              {session.isHost ? 'Nächste Partie' : `${session.hostName} startet neu`}
-            </button>
-          {:else if session.canRematch()}
-            <button class="primary" disabled={session.wantsRematch} onclick={() => session.rematch()}>
-              {session.wantsRematch ? `Warte auf ${listNames(session.opponents)} …` : 'Revanche'}
+          {:else if session.canReturn()}
+            <button class="primary" onclick={() => session.returnToLobby()}>
+              {session.opponents.length ? 'Revanche' : 'Zur Lobby'}
             </button>
           {/if}
         </div>
