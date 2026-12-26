@@ -1,8 +1,16 @@
-import { geoContains, type GeoProjection } from 'd3-geo';
+import { geoArea, geoContains, type GeoProjection } from 'd3-geo';
 import { getLayer } from './areas';
 import { positions } from './geo';
 import { targetPool } from './modes';
-import type { AreaLayer, LatLon } from './types';
+import type { Marker } from '../components/MapView.svelte';
+import type { AreaLayer, LatLon, RegionId, Target } from './types';
+
+/** Alle Trainingsarten haben dieselben Eigenschaften. */
+export interface TrainingProps {
+  regionId: RegionId;
+  onregion: (id: RegionId) => void;
+  onquit: () => void;
+}
 
 export interface AreaHit {
   layer: AreaLayer;
@@ -31,8 +39,15 @@ const SMALL_PX = 16;
 /**
  * Findet das Gebiet an der getippten Stelle. pxPerUnit = Bildschirm-Pixel pro Einheit der Projektion,
  * also abhängig vom Zoom: Je weiter hineingezoomt, desto genauer.
+ * prefer = gesuchtes Gebiet: Ist es sehr klein, gilt auch ein Tipper knapp daneben im Nachbarland.
  */
-export function pickArea(layer: AreaLayer, tap: LatLon, projection: GeoProjection, pxPerUnit: number): AreaHit | null {
+export function pickArea(
+  layer: AreaLayer,
+  tap: LatLon,
+  projection: GeoProjection,
+  pxPerUnit: number,
+  prefer?: string,
+): AreaHit | null {
   const t = projection([tap.lon, tap.lat]);
   if (!t) return null;
   let host: { id: string; size: number } | null = null;
@@ -58,6 +73,7 @@ export function pickArea(layer: AreaLayer, tap: LatLon, projection: GeoProjectio
       }
     }
     const size = Math.max(x1 - x0, y1 - y0) * pxPerUnit;
+    if (id === prefer && size < SMALL_PX && distance <= ENCLAVE_PX) return { layer, id, point, small: true };
     if (geoContains(f, [tap.lon, tap.lat])) host = { id, size };
     if (!nearest || distance < nearest.distance) nearest = { id, size, distance, point };
     if (size < SMALL_PX && (!nearestSmall || distance < nearestSmall.distance)) nearestSmall = { id, size, distance, point };
@@ -68,6 +84,17 @@ export function pickArea(layer: AreaLayer, tap: LatLon, projection: GeoProjectio
   const hit = host ? nearestSmall : nearest;
   if (!hit || hit.distance > NEAR_PX) return null;
   return { layer, id: hit.id, point: hit.point, small: hit.size < SMALL_PX };
+}
+
+/** Unter dieser Fläche (Steradiant, ca. 5000 km²) ist die Hervorhebung allein zu leicht zu übersehen. */
+const TINY_AREA = 1.2e-4;
+
+/** Markierung für ein Gebiets-Ziel: Punkt nur bei sehr kleinen Gebieten, Name nur auf Wunsch. */
+export function areaMarker(target: Target, showName = true): Marker | null {
+  const f = target.area && getLayer(target.area.layer).byId.get(target.area.id);
+  const tiny = !!f && geoArea(f) < TINY_AREA;
+  if (!tiny && !showName) return null;
+  return { point: target, color: '#ffd23f', kind: tiny ? 'target' : 'label', label: showName ? target.name : undefined };
 }
 
 /** Name und Zusatz zu einem Gebiet, z. B. „Österreich“ und „Land in Europa“. */

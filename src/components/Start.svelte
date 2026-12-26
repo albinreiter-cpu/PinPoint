@@ -1,6 +1,6 @@
 <script lang="ts">
   import ModeSettings from './ModeSettings.svelte';
-  import { getDifficulty, getRegion, modeKey, modeTitle, validConfig } from '../lib/modes';
+  import { getDifficulty, modeKey, modeTitle, validConfig } from '../lib/modes';
   import { PLAYER_COLORS, type GameConfig } from '../lib/game.svelte';
   import { getHighscores, loadPlayerNames, loadSettings, savePlayerNames, saveSettings } from '../lib/storage';
   import { onlineAvailable } from '../lib/online/config';
@@ -9,7 +9,7 @@
 
   interface Props {
     onstart: (c: GameConfig) => void;
-    /** Training in der gewählten Region: Gebiete antippen und Namen lernen. */
+    /** Trainingsmenü für die gewählte Region öffnen. */
     ontrain: (region: RegionId) => void;
     /** Online-Spiel mit den gewählten Einstellungen anlegen. */
     oncreate: (name: string, config: RoomConfig) => void;
@@ -90,7 +90,7 @@
   </ModeSettings>
 
   <button class="primary start" onclick={go}>{online ? 'Online-Spiel erstellen' : 'Spiel starten'}</button>
-  <button onclick={train}>Training: {getRegion(config.region).areaLabel} antippen und lernen</button>
+  <button onclick={train}>Training: Karte in Ruhe lernen</button>
 
   <section>
     <h2>Highscores · {modeTitle(config.region, config.category)}, {getDifficulty(config.difficulty).title}</h2>

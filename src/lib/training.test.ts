@@ -26,6 +26,12 @@ describe('Training', () => {
     expect(pick(41.95, 12.5, 20)).toBe('VAT');
     expect(pick(43.5, 11.5, 20)).toBe('ITA');
   });
+  it('lässt ein gesuchtes kleines Gebiet auch knapp daneben gelten', () => {
+    const near = (prefer?: string) => pickArea('countries', { lat: 47.15, lon: 9.35 }, world, 10, prefer)?.id;
+    expect(near()).toBe('CHE');
+    expect(near('LIE')).toBe('LIE');
+    expect(near('DEU')).toBe('CHE');
+  });
   it('hat für jedes Gebiet einen Namen', () => {
     for (const layer of ['countries', 'states'] as const)
       for (const id of getLayer(layer).byId.keys()) expect(describeArea(layer, id).name, id).toBeTruthy();

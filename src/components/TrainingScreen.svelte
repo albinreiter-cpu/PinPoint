@@ -1,150 +1,128 @@
 <script lang="ts">
-  import MapView, { type Marker } from './MapView.svelte';
-  import { getRegion, REGIONS } from '../lib/modes';
-  import { describeArea, type AreaHit } from '../lib/training';
-  import type { RegionId } from '../lib/types';
+  import TrainingExplore from './TrainingExplore.svelte';
+  import TrainingFill from './TrainingFill.svelte';
+  import TrainingQuiz from './TrainingQuiz.svelte';
+  import TrainingRepeat from './TrainingRepeat.svelte';
+  import { getRegion, REGIONS, targetPool } from '../lib/modes';
+  import { mistakesIn } from '../lib/practice';
+  import { loadFill } from '../lib/storage';
+  import type { TrainingProps } from '../lib/training';
 
-  interface Props {
-    regionId: RegionId;
-    onregion: (id: RegionId) => void;
-    onquit: () => void;
-  }
-  let { regionId, onregion, onquit }: Props = $props();
+  let { regionId, onregion, onquit }: TrainingProps = $props();
 
-  let map = $state<MapView>();
-  let hit = $state.raw<AreaHit | null>(null);
+  const MODES = { explore: TrainingExplore, fill: TrainingFill, quiz: TrainingQuiz, repeat: TrainingRepeat };
+  let mode = $state<keyof typeof MODES | null>(null);
+  const Mode = $derived(mode && MODES[mode]);
 
-  const region = $derived(getRegion(regionId));
-  const info = $derived(hit ? describeArea(hit.layer, hit.id) : null);
-  const markers = $derived<Marker[]>(
-    hit && info ? [{ point: hit.point, color: '#ffd23f', label: info.name, kind: hit.small ? 'target' : 'label' }] : [],
-  );
+  const usa = $derived(regionId === 'usa');
+  const areas = $derived(getRegion(regionId).areaLabel);
 
-  function changeRegion(e: Event & { currentTarget: HTMLSelectElement }) {
-    hit = null;
-    onregion(e.currentTarget.value as RegionId);
-  }
+  // Die Zähler werden neu gelesen, sobald das Menü wieder erscheint.
+  const mistakes = $derived(mode ? 0 : mistakesIn(regionId).length);
+  const found = $derived(mode ? 0 : loadFill(regionId).found.length);
+  const size = $derived(targetPool(regionId, 'areas', 'medium').length);
 </script>
 
-<div class="screen">
-  <div class="map">
-    {#key regionId}
-      <MapView bind:this={map} view={region.view} highlight={hit} {markers} onpick={(h) => (hit = h)} />
-    {/key}
-  </div>
+{#if Mode}
+  {#key regionId}
+    <Mode {regionId} {onregion} onquit={() => (mode = null)} />
+  {/key}
+{:else}
+  <main>
+    <header>
+      <button class="back" onclick={onquit} aria-label="Zurück zur Startseite">✕</button>
+      <div>
+        <h1>Training</h1>
+        <p>Ohne Punkte und ohne Zeitdruck.</p>
+      </div>
+    </header>
 
-  <div class="top">
-    <button class="icon" onclick={onquit} aria-label="Training beenden">✕</button>
-    <div class="panel">
-      <div class="meta">
-        <span>Training</span>
-        <select value={regionId} onchange={changeRegion} aria-label="Region">
-          {#each REGIONS as r (r.id)}
-            <option value={r.id}>{r.title}</option>
-          {/each}
-        </select>
-      </div>
-      <div aria-live="polite">
-        {#if info}
-          <div class="name">{info.name}</div>
-          <div class="hint">{info.hint}</div>
-        {:else}
-          <div class="help">Tippe auf {regionId === 'usa' ? 'einen Bundesstaat' : 'ein Land'}, um den Namen zu sehen.</div>
-        {/if}
-      </div>
+    <div class="chips">
+      {#each REGIONS as r (r.id)}
+        <button class={{ selected: regionId === r.id }} onclick={() => onregion(r.id)}>{r.title}</button>
+      {/each}
     </div>
-  </div>
 
-  <div class="zoom">
-    <button class="icon" onclick={() => map?.zoomBy(2)} aria-label="Hineinzoomen">+</button>
-    <button class="icon" onclick={() => map?.zoomBy(0.5)} aria-label="Herauszoomen">−</button>
-  </div>
-</div>
+    <button class="mode" onclick={() => (mode = 'explore')}>
+      <strong>Entdecken</strong>
+      <span>Tippe auf {usa ? 'einen Bundesstaat' : 'ein Land'} und sieh den Namen.</span>
+    </button>
+    <button class="mode" onclick={() => (mode = 'fill')}>
+      <strong>Karte füllen</strong>
+      <span>Finde alle {size} {areas}. Richtige werden grün.</span>
+      {#if found > 0}<em>{found === size ? 'Karte voll' : `${found} von ${size} gefunden`}</em>{/if}
+    </button>
+    <button class="mode" onclick={() => (mode = 'quiz')}>
+      <strong>Umgekehrt raten</strong>
+      <span>{usa ? 'Ein Bundesstaat' : 'Ein Land'} leuchtet auf: Wähle den Namen oder die Hauptstadt.</span>
+    </button>
+    <button class="mode" onclick={() => (mode = 'repeat')}>
+      <strong>Fehler wiederholen</strong>
+      <span>Übe, was du im Spiel oder Training nicht gewusst hast, bis es sitzt.</span>
+      <em>{mistakes === 0 ? 'Keine offenen Fehler' : `${mistakes} ${mistakes === 1 ? 'Ort' : 'Orte'} offen`}</em>
+    </button>
+  </main>
+{/if}
 
 <style>
-  .screen {
-    position: relative;
+  main {
     height: 100%;
-    background: var(--bg);
-  }
-  .map {
-    position: absolute;
-    inset: 0;
-  }
-  .top {
-    position: absolute;
-    top: max(0.6rem, env(safe-area-inset-top));
-    left: 0.6rem;
-    right: 0.6rem;
-    display: flex;
-    gap: 0.5rem;
-    align-items: flex-start;
-    pointer-events: none;
-  }
-  .top > * {
-    pointer-events: auto;
-  }
-  .panel {
-    flex: 1;
-    min-width: 0;
-    min-height: 6.6rem;
-    max-width: 520px;
+    overflow-y: auto;
+    max-width: 560px;
     margin: 0 auto;
-    padding: 0.6rem 0.9rem 0.7rem;
-    border-radius: 16px;
-    background: var(--panel);
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-  }
-  .meta {
+    padding: max(1.2rem, env(safe-area-inset-top)) 1.2rem max(1.5rem, env(safe-area-inset-bottom));
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
     gap: 0.8rem;
-    font-size: 0.8rem;
+  }
+  header {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  h1,
+  p {
+    margin: 0;
+  }
+  p,
+  .mode span {
     color: var(--muted);
   }
-  select {
-    /* mindestens 16px, sonst zoomt iOS beim Öffnen hinein */
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    min-width: 0;
-    padding: 0.35rem 0.6rem;
-    color: var(--text);
-    background: #1d3a4e;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 10px;
-  }
-  .name {
-    margin-top: 0.15rem;
-    font-size: 1.6rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .hint,
-  .help {
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-  .help {
-    margin-top: 0.5rem;
-  }
-  .icon {
+  .back {
     width: 44px;
     height: 44px;
     padding: 0;
-    background: var(--panel);
-    font-size: 1.2rem;
     flex: none;
   }
-  .zoom {
-    position: absolute;
-    right: 0.6rem;
-    bottom: max(0.8rem, env(safe-area-inset-bottom));
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.4rem;
+  }
+  .chips button {
+    padding: 0.6rem 0.9rem;
+    border: 2px solid transparent;
+  }
+  .chips .selected {
+    border-color: var(--accent);
+    background: rgba(255, 90, 78, 0.18);
+  }
+  .mode {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.2rem;
+    flex: none;
+    text-align: left;
+    font-weight: 400;
+  }
+  .mode strong {
+    font-size: 1.15rem;
+  }
+  .mode em {
+    font-style: normal;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ok);
   }
 </style>

@@ -30,9 +30,15 @@ Highscores (Einzelspieler) werden pro Region, Kategorie und Schwierigkeit lokal 
 
 ## Training
 
-Mit **Training** auf der Startseite lernst du die Karte ohne Punkte und Zeitlimit: Tippe auf ein Land (in den USA auf einen
-Bundesstaat), und der Name wird angezeigt. Die Region lässt sich direkt im Training wechseln. Bei kleinen Inseln und
-Kleinstaaten genügt es, knapp daneben zu tippen.
+Unter **Training** auf der Startseite lernst du die Karte ohne Punkte und Zeitlimit, in jeder Region:
+
+- **Entdecken:** Auf ein Land (in den USA auf einen Bundesstaat) tippen und den Namen sehen.
+- **Karte füllen:** Alle Länder der Region suchen, Richtige werden grün. Der Zwischenstand bleibt gespeichert.
+- **Umgekehrt raten:** Ein Land leuchtet auf, du wählst den Namen oder die Hauptstadt aus vier Antworten.
+- **Fehler wiederholen:** Übt gezielt, was du nicht gewusst hast. Nach zwei richtigen Antworten in Folge gilt ein Ort als gelernt.
+
+Gemerkt werden Fehler aus dem Training, aus Einzelspielen und aus Online-Spielen (nur die eigenen), lokal auf dem Gerät.
+Ein Land gilt als Fehler, wenn der Pin nicht darin liegt, alle anderen Ziele ab 300 km Abstand.
 
 ## Online spielen
 

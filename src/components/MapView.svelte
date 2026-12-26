@@ -25,7 +25,13 @@
     interactive?: boolean;
     onplace?: (p: LatLon) => void;
     /** Klick auf die Karte wählt das Gebiet an dieser Stelle aus (Training); null = keines getroffen. */
-    onpick?: (hit: AreaHit | null) => void;
+    onpick?: (hit: AreaHit | null, point: LatLon) => void;
+    /** Gesuchtes Gebiet: sehr kleine lassen sich dann leichter treffen. */
+    prefer?: string;
+    /** Bereits gefundene Gebiete (grün). */
+    filled?: string[];
+    /** Pins und Beschriftung in echten Pixeln statt in Karten-Einheiten, damit sie am schmalen Handy lesbar sind. */
+    pixelMarkers?: boolean;
     markers?: Marker[];
     /** Linien vom Pin zum Ziel. */
     lines?: { from: LatLon; to: LatLon; color: string }[];
@@ -47,6 +53,9 @@
     interactive = false,
     onplace,
     onpick,
+    prefer,
+    filled = [],
+    pixelMarkers = false,
     markers = [],
     lines = [],
     highlight = null,
@@ -120,8 +129,7 @@
     return { x: (WIDTH - w) / 2, y: (HEIGHT - h) / 2, w, h };
   });
 
-  /** Im Training ist die Beschriftung das Wichtigste: dort in echten Pixeln, auch am schmalen Handy. */
-  const markerScale = $derived(onpick && clientWidth > 0 ? vb.w / clientWidth : 1);
+  const markerScale = $derived(pixelMarkers && clientWidth > 0 ? vb.w / clientWidth : 1);
 
   let svg: SVGSVGElement;
   let layer: SVGGElement;
@@ -191,7 +199,7 @@
     const back = projection(ll);
     if (!back || Math.hypot(back[0] - local.x, back[1] - local.y) > 1) return;
     const point = { lon: ll[0], lat: ll[1] };
-    if (onpick) onpick(pickArea(view.layer, point, projection, ctm.a));
+    if (onpick) onpick(pickArea(view.layer, point, projection, ctm.a, prefer), point);
     else onplace?.(point);
   }
 
@@ -260,7 +268,7 @@
         <path d={map.graticulePath} class="graticule" />
       {/if}
       {#each map.areaPaths as a (a.id)}
-        <path d={a.d} class="area" />
+        <path d={a.d} class={['area', { filled: filled.includes(a.id) }]} />
       {/each}
       {#if highlightPath}
         <path d={highlightPath} class="highlight" />
@@ -335,6 +343,10 @@
     stroke: var(--land);
     stroke-width: 0.8;
     vector-effect: non-scaling-stroke;
+  }
+  .area.filled {
+    fill: var(--ok);
+    stroke: var(--ok);
   }
   .highlight {
     fill: #ffd23f;
